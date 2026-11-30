@@ -26,6 +26,7 @@ cd public && python3 -m http.server 8080
 | `data/` | Example data in YAML, three variants each: `normal`, `too_long`, `empty` (+ `en_outdated` for scientist). Hugo front-matter style. | **Reference** |
 | `i18n/` | `ui.en.yaml`, `ui.uk.yaml`: 312 identical keys, Hugo `i18n` format with plurals. | **Source of truth** for UI text, UK needs a native editor |
 | `cabinet/` | Scientist cabinet (`/login`, `/account`): 54 HTML pages in EN and `uk/`, 6 letters (HTML + TXT), `microcopy.*.yaml`, its own `README.md` (which also describes notifications, collaboration and opportunities of the React cabinet). | **Reference** |
+| `onboarding-process.md` | Back-office flow for new scientists: hidden application form, verifiers' accept/reject queue with a reason, admins fill profiles first, moderated changes. No UI drawn. | **Reference** |
 | `markdown-for-editors.md` | What editors may write in Markdown: allowed syntax, six shortcodes, what is forbidden, two languages. | **Reference** |
 | `hugo/` | Hugo partials for the live components (button, link, tag, field, scope tabs, Log in), plus `link` and `tag` shortcodes for Markdown, verified against the React markup. | **Reference** |
 | `how-it-stays-in-sync.md` | What follows the site automatically, what needs `npm run sync`, the pre-commit check and the publish command. | **Read** |

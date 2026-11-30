@@ -307,7 +307,6 @@ auth.login.show: "Show"
 auth.login.hide: "Hide"
 auth.login.submit: "Log in"
 auth.login.forgot: "Forgot password?"
-auth.login.first_time: "First time here? Log in with the one-time password from your letter."
 auth.login.no_invite_title: "Entry is by invitation only"
 auth.login.no_invite: "The cabinet is for members of a closed community."
 auth.login.errors.email_required: "Enter your email."
@@ -380,3 +379,4 @@ auth.email.link_fallback: "If the button does not work, copy this address into y
 auth.email.not_you: "If you did not ask for this letter, you can ignore it. Nothing will change, and nobody can log in without the password."
 auth.email.signature: "The Science At Risk team"
 auth.email.footer: "Science At Risk! Help for Ukrainian scientists affected by the war."
+reconstruction.fundraising_note: "Science at Risk does not collect funds and is not responsible for fundraising campaigns run by research institutions. Our role is to connect supporters with institutions in need. If you would like to help, please contact them directly."  # disclaimer on the reconstruction list and every institution page

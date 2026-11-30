@@ -339,7 +339,7 @@ button, input, select, textarea { font-family: inherit; }
 .infrastructures-card__text-right p:not(.d-md-none):not(#_):not(#__):not(#___) { font-size: var(--step-read); line-height: 1.55; }
 
 /* The label over the popular chips ("Popular requests") is one size on the scientists and the societies lists. */
-.popular-requests__text:not(#_) { font-size: var(--step-md); line-height: 1.5; }
+.popular-requests__text.popular-requests__text:not(#_) { font-family: var(--font-ui); font-size: var(--step-md); line-height: 1.5; }
 
 /* Society page: body text and links at reading size, same as the expert page. */
 .scientific-societies .content p:not(#_),
