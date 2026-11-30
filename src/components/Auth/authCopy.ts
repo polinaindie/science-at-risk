@@ -16,7 +16,6 @@ export interface AuthCopy {
     hide: string;
     submit: string;
     forgot: string;
-    firstTime: string;
     noInviteTitle: string;
     noInvite: string;
     errors: {
@@ -108,7 +107,6 @@ export const authCopy: Record<AuthLocale, AuthCopy> = {
       hide: 'Hide',
       submit: 'Log in',
       forgot: 'Forgot password?',
-      firstTime: 'First time here? Log in with the one-time password from your letter.',
       noInviteTitle: 'Entry is by invitation only',
       noInvite:
         'The cabinet is for members of a closed community.',
@@ -213,7 +211,6 @@ export const authCopy: Record<AuthLocale, AuthCopy> = {
       hide: 'Сховати',
       submit: 'Увійти',
       forgot: 'Забули пароль?',
-      firstTime: 'Вперше тут? Увійдіть з одноразовим паролем із листа.',
       noInviteTitle: 'Вхід лише за запрошенням',
       noInvite:
         'Кабінет призначений для учасників закритої спільноти.',
