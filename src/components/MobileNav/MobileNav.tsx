@@ -64,7 +64,7 @@ const defaultSocial: NavItem[] = [
   { label: 'X (Twitter)', href: 'https://twitter.com/ScienceAtRisk' },
   { label: 'Linkedin', href: 'https://www.linkedin.com/company/scienceatrisk' },
   { label: 'Facebook', href: 'https://www.facebook.com' },
-  { label: '[email protected]', href: '#', note: ['For general inquiries', 'Для загальних запитів'], email: '5b302e3528332f363a3c3a2132353e1b3c363a323775383436' },
+  { label: '[email protected]', href: '#', note: ['For general inquiries', 'Для загальних запитів'], email: '5b333e3737341b302e3528332f75383436752e3a' },
 ];
 
 /**
