@@ -27,6 +27,7 @@ body { font-family: var(--font-ui); }
 ):not(#_) {
   font-family: var(--font-text);
   font-weight: var(--font-weight-text);
+  font-size-adjust: var(--font-size-adjust-text);
   letter-spacing: 0;
 }
 
@@ -546,3 +547,6 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
   .satr-float > :is(input, textarea):not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
   .satr-float > :is(input, textarea):placeholder-shown:not(:focus) + .satr-float__label:not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
 }
+
+/* React components ask for the text role with the font-text utility: same size correction. */
+.font-text { font-size-adjust: var(--font-size-adjust-text); }

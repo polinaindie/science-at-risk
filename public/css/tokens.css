@@ -25,7 +25,7 @@
 
 /* e-Ukraine, self-hosted: Light 300 (file e-ukraine.*) and Bold 700. There is no 400 cut. Paths are relative to this file. */
 @font-face { font-family: "e-Ukraine"; font-weight: 300; font-style: normal; font-display: swap;
-  src: url("../fonts/e-ukraine/e-ukraine.woff2") format("woff2"), url("../fonts/e-ukraine/e-ukraine.woff") format("woff"), url("../fonts/e-ukraine/e-ukraine.otf") format("opentype"); }
+  src: url("../fonts/e-ukraine/e-ukraine.woff") format("woff"), url("../fonts/e-ukraine/e-ukraine.otf") format("opentype"); }
 @font-face { font-family: "e-Ukraine"; font-weight: 700; font-style: normal; font-display: swap;
   src: url("../fonts/e-ukraine/e-Ukraine-Bold.woff2") format("woff2"), url("../fonts/e-ukraine/e-Ukraine-Bold.woff") format("woff"), url("../fonts/e-ukraine/e-Ukraine-Bold.otf") format("opentype"); }
 
@@ -100,6 +100,7 @@
   --font-heading: var(--font-serif);
   --font-text: var(--font-sans);
   --font-ui: var(--font-mono);
+  --font-size-adjust-text: 0.52; /* e-Ukraine has a taller x-height and wider letters than IBM Plex Mono: at the same px it reads ~12% bigger. This keeps its x-height at the old look. */
   --font-weight-text: var(--font-weight-light);                       /* e-Ukraine Light: the running-text weight */
   --font-weight-light: 300;                                         /* IBM Plex Mono body, field text, IBM Plex labels */
   --font-weight-normal: 400;                                        /* everything else */
