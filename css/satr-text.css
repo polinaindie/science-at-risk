@@ -368,8 +368,8 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
 .story .col-md-9 > h2:first-child + :is(.paragraph, .story-lead):not(#_):not(#__) {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: var(--step-lg);
   line-height: 1.5;
+  font-size: calc((var(--step-lg) + var(--step-xl)) / 2); /* between the old lead size and the h3 size */
   margin-bottom: 1.5em;
 }
 /* The share line at the foot of a story: its label and the links at md, like the other small text of the page. */
