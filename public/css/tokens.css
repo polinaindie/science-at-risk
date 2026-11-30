@@ -23,10 +23,12 @@
 /* 1. ROOT SIZE: see satr-base.css (html 112.5% = 18px). It is a separate file so a page can take the tokens without
       changing its root size (the scientist profile pages still run on 16px; open question 36). */
 
-/* e-Ukraine, self-hosted: Light 300 (file e-ukraine.*) and Bold 700. There is no 400 cut. Paths are relative to this file. */
-@font-face { font-family: "e-Ukraine"; font-weight: 300; font-style: normal; font-display: swap;
+/* size-adjust 82%: e-Ukraine has a taller x-height and wider letters than IBM Plex Mono, so at the same px it read ~20% bigger; this scales the
+   glyphs themselves, so EVERY element set in it follows, whatever its selector. Raise it to make the text larger (100% = native).
+   e-Ukraine, self-hosted: Light 300 (file e-ukraine.*) and Bold 700. There is no 400 cut. Paths are relative to this file. */
+@font-face { font-family: "e-Ukraine"; font-weight: 300; font-style: normal; font-display: swap; size-adjust: 82%;
   src: url("../fonts/e-ukraine/e-ukraine.woff") format("woff"), url("../fonts/e-ukraine/e-ukraine.otf") format("opentype"); }
-@font-face { font-family: "e-Ukraine"; font-weight: 700; font-style: normal; font-display: swap;
+@font-face { font-family: "e-Ukraine"; font-weight: 700; font-style: normal; font-display: swap; size-adjust: 82%;
   src: url("../fonts/e-ukraine/e-Ukraine-Bold.woff2") format("woff2"), url("../fonts/e-ukraine/e-Ukraine-Bold.woff") format("woff"), url("../fonts/e-ukraine/e-Ukraine-Bold.otf") format("opentype"); }
 
 :root {
@@ -100,7 +102,6 @@
   --font-heading: var(--font-serif);
   --font-text: var(--font-sans);
   --font-ui: var(--font-mono);
-  --font-size-adjust-text: 0.48; /* e-Ukraine has a taller x-height and wider letters than IBM Plex Mono: at the same px it reads ~12% bigger. Native is 0.586 (no correction); 0.48 is ~18% under that. */
   --font-weight-text: var(--font-weight-light);                       /* e-Ukraine Light: the running-text weight */
   --font-weight-light: 300;                                         /* IBM Plex Mono body, field text, IBM Plex labels */
   --font-weight-normal: 400;                                        /* everything else */
