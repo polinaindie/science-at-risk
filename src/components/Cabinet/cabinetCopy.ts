@@ -87,12 +87,13 @@ export interface CabinetCopy {
     addActivity: string;
     fromAccount: string;
     errors: Record<'required' | 'nameEn' | 'orcid' | 'linkedin' | 'facebook' | 'url' | 'year' | 'email' | 'consent', string>;
-    experience: { year: string; position: string; place: string; yearHint: string; positionHint: string; placeHint: string; addJob: string; addExpert: string };
+    experience: { year: string; position: string; place: string; yearHint: string; positionHint: string; placeHint: string; addJob: string; addExpert: string; expertLimit: string };
     publication: {
       titles: [string, string, string];
       fields: Record<'title' | 'authors' | 'journal' | 'year' | 'pages' | 'role' | 'url', string>;
       hints: Record<'authors' | 'pages' | 'url', string>;
-      roles: Record<'author' | 'lead' | 'coauthor', string>;
+      roles: Record<'author' | 'lead' | 'coauthor' | 'other', string>;
+      roleOther: string;
       remove: string;
       preview: string;
       roleIs: string;
@@ -346,12 +347,13 @@ const en: CabinetCopy = {
       email: 'This does not look like an email address.',
       consent: 'We cannot go on without this confirmation.',
     },
-    experience: { year: 'Year', position: 'Position', place: 'Place of work', yearHint: '2021 or 2018–2021', positionHint: 'Head of department', placeHint: 'Kharkiv University', addJob: 'Add a place of work', addExpert: 'Add a role' },
+    experience: { year: 'Year', position: 'Position', place: 'Place of work', yearHint: '2021 or 2018–2021', positionHint: 'Head of department', placeHint: 'Kharkiv University', addJob: 'Add a place of work', addExpert: 'Add a role', expertLimit: 'Up to 7 items. Keep the most important ones.' },
     publication: {
       titles: ['The most important publication', 'Second important publication', 'Third important publication'],
       fields: { title: 'Title of the publication', authors: 'Authors', journal: 'Journal or publisher', year: 'Year', pages: 'Pages', role: 'Your role', url: 'Link to the publication' },
-      hints: { authors: 'Pavlyuk N., Dmytriv G.', pages: 'For example: 1–13', url: 'Where it can be read or found. A DOI link works.' },
-      roles: { author: 'Author', lead: 'Lead author', coauthor: 'Co-author' },
+      hints: { authors: 'Pavlyuk N., Dmytriv G.', pages: 'For example: 1–13', url: 'Where it can be read or found. A DOI link works. Without a link, a publication cannot be added.' },
+      roles: { author: 'Author', lead: 'Lead author', coauthor: 'Co-author', other: 'Other' },
+      roleOther: 'Describe your role',
       remove: 'Remove',
       preview: 'How it will look on the site:',
       roleIs: 'Role',
@@ -372,7 +374,7 @@ const en: CabinetCopy = {
       email: 'Email',
       nameHint: 'Surname First name',
       emailHint: 'name@university.edu.ua',
-      privateNote: 'Not published on the site.',
+      privateNote: 'Not published on the site. These details are only used to verify your profile.',
     },
     consents: {
       personalData: 'I consent to the processing of my personal data in accordance with the Law of Ukraine “On Personal Data Protection”',
@@ -695,12 +697,12 @@ const uk: CabinetCopy = {
     required: '* обов’язкове поле',
     example: 'Наприклад:',
     groups: { photo: 'Фото', contacts: 'Контактні дані', science: 'Науковий профіль', publications: 'Основні наукові публікації (від 1 до 3)', keywords: 'Галузі знань та спеціальності', societies: 'Наукові товариства', links: 'Контакти й посилання', recommenders: 'Рекомендації', consents: 'Два підтвердження' },
-    fields: { photoChange: 'Змінити фото', photoAdd: 'Додати фото', nameUk: 'Прізвище, ім’я, по батькові', nameEn: 'Прізвище та ім’я англійською', email: 'Адреса електронної пошти', phone: 'Номер мобільного телефону', orcid: 'Посилання на ORCID', facebook: 'Посилання на Facebook', linkedin: 'Посилання на LinkedIn', degree: 'Науковий ступінь', degreeOther: 'Вкажіть, який саме ступінь', activityOther: 'Вкажіть, яка саме діяльність', rank: 'Вчене звання', institution: 'Офіційна повна назва установи', languages: 'Іноземні мови', activity: 'Суть основної діяльності', area: 'Сфера наукових досліджень', experience: 'Професійний досвід', expert: 'Досвід експертної діяльності', field: 'Галузь знань і спеціальність', extraFields: 'Запропонувати іншу галузь або спеціальність', act1: 'Додаткова діяльність 1', act2: 'Додаткова діяльність 2', act3: 'Додаткова діяльність 3', extraActivities: 'Інша додаткова діяльність', scienceProjects: 'Наукові проєкти', otherProjects: 'Інші проєкти', societies: 'Наукові товариства' },
+    fields: { photoChange: 'Змінити фото', photoAdd: 'Додати фото', nameUk: 'Прізвище, ім’я, по батькові', nameEn: 'Прізвище та ім’я англійською', email: 'Адреса електронної пошти', phone: 'Номер мобільного телефону', orcid: 'Посилання на ORCID', facebook: 'Посилання на Facebook', linkedin: 'Посилання на LinkedIn', degree: 'Науковий ступінь', degreeOther: 'Вкажіть, який саме ступінь', activityOther: 'Вкажіть, яка саме діяльність', rank: 'Вчене звання', institution: 'Офіційна повна назва установи', languages: 'Іноземні мови, якими можете вести професійне спілкування', activity: 'Суть основної діяльності', area: 'Сфера наукових досліджень', experience: 'Професійний досвід', expert: 'Досвід експертної діяльності', field: 'Галузь знань і спеціальність', extraFields: 'Запропонувати іншу галузь або спеціальність', act1: 'Додаткова діяльність 1', act2: 'Додаткова діяльність 2', act3: 'Додаткова діяльність 3', extraActivities: 'Інша додаткова діяльність', scienceProjects: 'Наукові проєкти', otherProjects: 'Інші проєкти', societies: 'Наукові товариства' },
     societies: { hint: 'Позначте товариства, до яких ви належите; профіль матиме посилання на їхні сторінки на сайті.', search: 'Пошук серед товариств', none: 'Нічого не знайдено.', selected: (n) => `Обрано: ${n}` },
     picker: { otherOption: 'Немає у переліку', otherLabel: 'Ваша галузь або спеціальність', otherHint: 'Редактори розглянуть її перед додаванням.', field: 'Галузь знань', select: 'Оберіть', specialties: 'Спеціальності', specialtiesHint: 'Позначте одну або кілька.', firstField: 'Спочатку оберіть галузь знань.', addField: 'Додати галузь', moreTitle: (n) => `Ще одна галузь ${n}`, removeField: 'Прибрати цю галузь', extraHint: 'Немає у переліку? Напишіть свою галузь тут, редактори розглянуть її перед додаванням.', errField: 'Оберіть галузь знань зі списку.', errSpecialty: 'Оберіть хоча б одну спеціальність.' },
     linkRemove: { aria: 'Видалити посилання', title: 'Видалити це посилання?', text: (l) => `${l} зникне з вашого профілю після надсилання.`, confirm: 'Видалити' },
     photoRemove: 'Прибрати фото',
-    hints: { photo: 'Квадратне фото, JPEG або PNG, до 10 MB. Бажано 420×420 px, однотонний фон.', phone: 'На сайті не публікується.', email: 'Береться з вашого акаунта. Щоб поредагувати, напишіть нам на email.', nameUk: 'Береться з вашого акаунта. Щоб поредагувати, напишіть нам на email.', nameUkFill: 'Прізвище, ім’я, по батькові. Наприклад: Шевченко Володимир Вікторович.', activity: 'Кілька речень від першої особи; редактори складуть з них текст для вашої сторінки. Наприклад: «Я аспірантка у галузі дослідницької політики в Лундському університеті (Швеція). Мене цікавить тема керування сучасними дослідницькими інфраструктурами.»', area: 'Список через крапку з комою; подвійний пробіл поставить її за вас. З нього редактори складуть текст для вашої сторінки. Наприклад: гемологічне вивчення самоцвітів України; особливості ціноутворення і визначення вартості коштовного каміння; експертиза і діагностика дорогоцінного каміння.', experience: 'Один рядок на посаду: «рік – посада, місце роботи».', expert: 'У тому самому форматі.', field: 'За переліком галузей і спеціальностей.' },
+    hints: { photo: 'Квадратне фото, JPEG або PNG, до 10 MB. Бажано 420×420 px, однотонний фон.', phone: 'На сайті не публікується.', email: 'Пошта, яку ви вказали під час реєстрації. Щоб замінити її, напишіть нам на email.', nameUk: 'Береться з вашого акаунта. Щоб відредагувати, напишіть нам на email.', nameUkFill: 'Прізвище, ім’я, по батькові. Наприклад: Шевченко Володимир Вікторович.', activity: 'Кілька речень від першої особи; редактори складуть з них текст для вашої сторінки. Наприклад: «Я аспірантка у галузі дослідницької політики в Лундському університеті (Швеція). Мене цікавить тема керування сучасними дослідницькими інфраструктурами.»', area: 'Список через крапку з комою; подвійний пробіл поставить її за вас. З нього редактори складуть текст для вашої сторінки. Наприклад: гемологічне вивчення самоцвітів України; особливості ціноутворення і визначення вартості коштовного каміння; експертиза і діагностика дорогоцінного каміння.', experience: 'Один рядок на посаду: «рік – посада, місце роботи».', expert: 'У тому самому форматі.', field: 'За переліком галузей і спеціальностей.' },
     options: { degree: ['Кандидат наук / Доктор філософії', 'Доктор наук', 'Інше'], rank: ['Немає', 'Доцент', 'Старший дослідник', 'Професор'], activity: ['Популяризація науки / наукові комунікації', 'Політики в галузі науки', 'Програмування', 'Публічні виступи', 'Написання книжок', 'Нетворкінг', 'Менеджмент проєктів', 'Підприємництво', 'Написання грантових заявок / фандрейзинг', 'Патентування', 'Комерціалізація наукових винаходів', 'Наукова етика', 'Академічна доброчесність', 'Робота з базами даних', 'Викладання', 'Інше'] },
     select: 'Оберіть',
     addPublication: 'Додати публікацію',
@@ -717,12 +719,13 @@ const uk: CabinetCopy = {
       email: 'Це не схоже на адресу електронної пошти.',
       consent: 'Без цього підтвердження ми не можемо рухатися далі.',
     },
-    experience: { year: 'Рік', position: 'Посада', place: 'Місце роботи', yearHint: '2021 або 2018–2021', positionHint: 'Завідувач кафедри', placeHint: 'ХНУ імені В. Н. Каразіна', addJob: 'Додати місце роботи', addExpert: 'Додати діяльність' },
+    experience: { year: 'Рік', position: 'Посада', place: 'Місце роботи', yearHint: '2021 або 2018–2021', positionHint: 'Завідувач кафедри', placeHint: 'ХНУ імені В. Н. Каразіна', addJob: 'Додати місце роботи', addExpert: 'Додати діяльність', expertLimit: 'До 7 пунктів. Залиште найважливіші.' },
     publication: {
       titles: ['Найважливіша публікація', 'Друга важлива публікація', 'Третя важлива публікація'],
       fields: { title: 'Назва публікації', authors: 'Автори', journal: 'Журнал або видавництво', year: 'Рік', pages: 'Сторінки', role: 'Ваша роль', url: 'Посилання на публікацію' },
-      hints: { authors: 'Pavlyuk N., Dmytriv G.', pages: 'Наприклад: 1–13', url: 'Де її можна прочитати чи знайти. Підійде посилання на DOI.' },
-      roles: { author: 'Автор', lead: 'Провідний автор', coauthor: 'Співавтор' },
+      hints: { authors: 'Pavlyuk N., Dmytriv G.', pages: 'Наприклад: 1–13', url: 'Де її можна прочитати чи знайти. Підійде посилання на DOI. Без посилання публікацію не додати.' },
+      roles: { author: 'Автор(ка)', lead: 'Провідний(а) автор(ка)', coauthor: 'Співавтор(ка)', other: 'Інше' },
+      roleOther: 'Вкажіть, яка саме роль',
       remove: 'Прибрати',
       preview: 'Так це побачать на сайті:',
       roleIs: 'Роль',
@@ -743,7 +746,7 @@ const uk: CabinetCopy = {
       email: 'Електронна пошта',
       nameHint: 'Прізвище Ім’я',
       emailHint: 'name@university.edu.ua',
-      privateNote: 'На сайті не публікується.',
+      privateNote: 'На сайті не публікується. Ці дані потрібні лише для перевірки вашого профілю.',
     },
     consents: {
       personalData: 'Я надаю згоду на обробку моїх персональних даних відповідно до Закону України «Про захист персональних даних»',
@@ -986,7 +989,7 @@ const uk: CabinetCopy = {
       start: 'Почати',
     },
     steps: {
-      about: { title: 'Про вас', lede: 'Ваше ім’я так, як воно буде на сайті, фото і спосіб зв’язку.' },
+      about: { title: 'Основна інформація та контакти', lede: 'Ваше ім’я, фото і спосіб зв’язку.' },
       work: { title: 'Де ви працюєте', lede: 'Науковий ступінь, звання й установа, а також мови, якими ви можете спілкуватися з іноземними партнерами та журналістами.' },
       activity: { title: 'Чим ви займаєтесь', lede: 'Два короткі тексти своїми словами. Редактори складуть з них текст для вашої сторінки.' },
       field: { title: 'Ваша галузь', lede: 'Оберіть галузь і спеціальності зі списку. За ними вас знаходитимуть партнери та журналісти, тому приділіть цьому кілька хвилин.' },
@@ -1013,7 +1016,7 @@ const uk: CabinetCopy = {
       send: 'Надіслати команді',
       sending: 'Надсилаємо',
       blocked: 'Щоб надіслати, заповніть обов’язкові поля й надайте обидві згоди.',
-      missing: { about: 'Про вас', work: 'Де ви працюєте', activity: 'Чим ви займаєтесь', field: 'Ваша галузь', career: 'Ваш шлях', publications: 'Основні публікації', recommenders: 'Рекомендації' },
+      missing: { about: 'Основна інформація та контакти', work: 'Де ви працюєте', activity: 'Чим ви займаєтесь', field: 'Ваша галузь', career: 'Ваш шлях', publications: 'Основні публікації', recommenders: 'Рекомендації' },
     },
     exited: {
       title: 'Збережено. Повертайтеся, коли зручно',

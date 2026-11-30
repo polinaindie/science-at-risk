@@ -28,7 +28,7 @@ const experienceOk = (rows: ProfileData['experience']) => {
 };
 
 const publicationOk = (p: ProfileData['publications'][number]) =>
-  has(p.title) && has(p.authors) && has(p.journal) && isYear(p.year) && (!has(p.url) || isUrl(p.url));
+  has(p.title) && has(p.authors) && has(p.journal) && isYear(p.year) && has(p.url) && isUrl(p.url) && (p.role !== 'other' || has(p.roleOther ?? ''));
 
 /**
  * Is one part of the profile complete and well-formed? The edit form, every
@@ -50,7 +50,7 @@ export function isSectionValid(d: ProfileData, id: FormSection, o: ValidateOptio
     case 'languages':
       return has(d.languages);
     case 'links':
-      return (['orcid', 'linkedin', 'facebook'] as const).every((k) => isProfileLink(k, d[k]));
+      return has(d.orcid) && (['orcid', 'linkedin', 'facebook'] as const).every((k) => isProfileLink(k, d[k]));
     case 'activity':
       return has(d.activity);
     case 'area':
@@ -74,7 +74,7 @@ export function isSectionValid(d: ProfileData, id: FormSection, o: ValidateOptio
     case 'scienceProjects':
     case 'otherProjects':
       return d[id].every(
-        (r) => isProjectEmpty(r) || (has(r.title) && has(r.description) && has(r.role) && (!has(r.url) || isUrl(r.url))),
+        (r) => isProjectEmpty(r) || (has(r.title) && has(r.description) && has(r.role) && has(r.url) && isUrl(r.url)),
       );
     case 'societies':
       return true;

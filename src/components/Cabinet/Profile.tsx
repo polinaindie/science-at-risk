@@ -573,7 +573,7 @@ export function ProfileView({
                       ) : null}
                       {x.role ? (
                         <p className={`m-0 mt-4 ${SITE_SMALL}`}>
-                          {pub.roleIs}: {pub.roles[x.role]}
+                          {pub.roleIs}: {x.role === 'other' && x.roleOther ? x.roleOther : pub.roles[x.role]}
                         </p>
                       ) : null}
                     </div>
@@ -683,6 +683,7 @@ const REQUIRED: (keyof ProfileData)[] = [
   'nameEn',
   'institution',
   'languages',
+  'orcid',
   'activity',
   'researchArea',
   'field',
@@ -768,7 +769,8 @@ export function ProfileEditForm({
     });
     if (!p.year.trim()) out.year = t.errors.required;
     else if (!isYear(p.year)) out.year = t.errors.year;
-    if (p.url.trim() && !isUrl(p.url)) out.url = t.errors.url;
+    if (!p.url.trim()) out.url = t.errors.required;
+    else if (!isUrl(p.url)) out.url = t.errors.url;
     return out;
   };
 
@@ -788,7 +790,7 @@ export function ProfileEditForm({
     const r = draft[key][i] ?? emptyProject;
     const out: Partial<Record<keyof Project, string>> = {};
     if (isProjectEmpty(r)) return out;
-    (['title', 'description', 'role'] as const).forEach((k) => {
+    (['title', 'description', 'role', 'url'] as const).forEach((k) => {
       if (!r[k].trim()) out[k] = t.errors.required;
     });
     if (r.url.trim() && !isUrl(r.url)) out.url = t.errors.url;
@@ -889,6 +891,8 @@ export function ProfileEditForm({
   const experienceRows = (key: 'experience' | 'expertExperience', title: string, addLabel: string) => {
     const list = draft[key];
     const rows: ExperienceItem[] = list.length ? list : [{ ...emptyExperience }];
+    const max = 7;
+    const atLimit = max > 0 && rows.length >= max;
     const change = (i: number, patch: Partial<ExperienceItem>) => {
       const next = rows.map((r) => ({ ...r }));
       next[i] = { ...next[i], ...patch };
@@ -943,9 +947,17 @@ export function ProfileEditForm({
           );
         })}
         <div>
-          <Button variant="bordered" type="button" onClick={() => set(key, [...rows, { ...emptyExperience }])}>
+          <Button
+            variant="bordered"
+            type="button"
+            disabled={atLimit}
+            onClick={() => set(key, [...rows, { ...emptyExperience }])}
+          >
             + {addLabel}
           </Button>
+          {max ? (
+            <p className="mt-2 font-ui text-[14px] leading-[1.45] text-brand-muted">{t.experience.expertLimit}</p>
+          ) : null}
         </div>
       </div>
     );
@@ -979,7 +991,7 @@ export function ProfileEditForm({
                 />
               ) : (
                 <TextField
-                  label={pr.fields[part] + (part === 'url' ? '' : ' *')}
+                  label={pr.fields[part] + ' *'}
                   value={r[part]}
                   type={part === 'url' ? 'url' : undefined}
                   onChange={(e) => change(i, { [part]: e.currentTarget.value })}
@@ -1244,7 +1256,7 @@ export function ProfileEditForm({
             const field = (k: 'title' | 'authors' | 'journal' | 'year' | 'pages' | 'url', note?: string) => (
               <div>
                 <TextField
-                  label={pub.fields[k] + (i === 0 && k !== 'pages' && k !== 'url' ? ' *' : '')}
+                  label={pub.fields[k] + (i === 0 && k !== 'pages' ? ' *' : '')}
                   value={cur[k]}
                   onChange={(e) => {
                     let v = e.currentTarget.value;
@@ -1283,7 +1295,7 @@ export function ProfileEditForm({
                 </div>
                 <FieldSelect
                   label={pub.fields.role}
-                  options={(['author', 'lead', 'coauthor'] as const).map((r) => ({
+                  options={(['author', 'lead', 'coauthor', 'other'] as const).map((r) => ({
                     value: r,
                     label: pub.roles[r],
                   }))}
@@ -1291,6 +1303,18 @@ export function ProfileEditForm({
                   onChange={(v) => setPub(i, { role: v as Publication['role'] })}
                   placeholder={t.select}
                 />
+                {cur.role === 'other' ? (
+                  <div>
+                    <TextField
+                      label={pub.roleOther + ' *'}
+                      value={cur.roleOther ?? ''}
+                      onChange={(e) => setPub(i, { roleOther: e.currentTarget.value })}
+                      aria-invalid={tried && !(cur.roleOther ?? '').trim() ? true : undefined}
+                      className="max-w-none"
+                    />
+                    {err(tried && !(cur.roleOther ?? '').trim() && t.errors.required)}
+                  </div>
+                ) : null}
                 {field('url', pub.hints.url)}
               </div>
             );
@@ -1447,6 +1471,9 @@ export function ProfileEditForm({
 
         {on('recommenders') ? (
           <Group bare={!!want} title={t.groups.recommenders} note={t.recommenders.lede}>
+            <p className="m-0 border-l-4 border-brand-black pl-4 font-ui text-[length:var(--text-ui)] leading-[1.5]">
+              {t.recommenders.privateNote}
+            </p>
             {[0, 1, 2].map((i) => {
               const r = recAt(i);
               const issue = recIssues(i);
@@ -1484,7 +1511,6 @@ export function ProfileEditForm({
                 </div>
               );
             })}
-            <p className="font-ui text-breadcrumbs text-brand-muted">{t.recommenders.privateNote}</p>
           </Group>
         ) : null}
 

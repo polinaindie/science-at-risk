@@ -143,7 +143,7 @@ const jobs = (lines: string): ExperienceItem[] =>
   });
 
 /** How the scientist took part; the label comes from the copy file. */
-export type PublicationRole = 'author' | 'lead' | 'coauthor';
+export type PublicationRole = 'author' | 'lead' | 'coauthor' | 'other';
 
 /** One key publication, a field per part so nothing has to be parsed later. */
 export interface Publication {
@@ -153,6 +153,8 @@ export interface Publication {
   year: string;
   pages: string;
   role: PublicationRole | '';
+  /** Written by hand when the role is "other". */
+  roleOther?: string;
   url: string;
 }
 
