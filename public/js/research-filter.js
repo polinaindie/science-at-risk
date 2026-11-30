@@ -31,7 +31,14 @@
         /* the file is in newest-first order, and that is the order on the page */
         var DOCS = data.docs;
         var PEOPLE = data.people || {};
-        var isNew = function (d) { return d['new'] === true; };
+        /* "Recent": a document published in the last six months (the date in research-index.json does it, no flag to keep up) */
+        var RECENT_MONTHS = 6;
+        var isNew = function (d) {
+            var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d.date || '');
+            if (!m) return false;
+            var edge = new Date(); edge.setMonth(edge.getMonth() - RECENT_MONTHS);
+            return new Date(+m[1], +m[2] - 1, +m[3]) >= edge;
+        };
         var chosen = readUrl();
 
         var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -130,7 +137,7 @@
                    "New" still has the line there, only for the file type, and it is hidden from tablet up */
                 '<div class="research-card__meta' + (d.date || isNew(d) ? '' : ' research-card__meta--pdf-only') + '">' +
                 (d.date ? '<time class="research-card__date" datetime="' + esc(d.date) + '">' + esc(fmtDate(d.date)) + '</time>' : '') +
-                (isNew(d) ? '<span class="tag research-card__new">' + esc(t['new']) + '</span>' : '') +
+                (isNew(d) ? '<span class="tag research-card__new">' + esc(t.recent) + '</span>' : '') +
                 '<span class="research-card__pdf" aria-hidden="true">' + esc(t.pdf) + '</span>' +
                 '</div>' +
                 '<h2 class="paper-card__title"><span>' + esc(d.title) + '</span></h2>' +
