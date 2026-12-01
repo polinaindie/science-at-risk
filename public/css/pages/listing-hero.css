@@ -193,7 +193,7 @@
     gap: var(--space-2);
     padding: var(--space-1) 14px;
     border-radius: 0;
-    font-family: var(--font-text, "IBM Plex Mono", monospace);
+    font-family: var(--font-ui, "IBM Plex Mono", monospace);
     font-size: 0.8889rem;
     font-weight: var(--font-weight-text);
     line-height: 1.3333rem;

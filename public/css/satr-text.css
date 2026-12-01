@@ -1,8 +1,9 @@
 /*
  * satr-text.css — the type roles applied to the static pages. Needs tokens.css linked first.
  *
- * Three roles (defined in tokens.css): heading = Noto Serif, text = IBM Plex Mono, ui = IBM Plex Mono.
- *   - the page default is `ui`; every running-text element below is `text`;
+ * Three roles (defined in tokens.css): heading = Noto Serif, ui = IBM Plex Mono, text = e-Ukraine. Since 2026-12-01 `text` is used only for
+ * the body of an article (stories, research articles) and for the text typed into a field; everything else is `ui`.
+ *   - the page default is `ui`; only the article body and the typed text below are `text`;
  *   - sizes are NOT changed here, only the family, the weight and the tracking, so layouts keep their rhythm;
  *   - `:not(#_)` raises specificity above the page stylesheets (some of them nest three classes) without !important.
  *     It is a shim for the mirrored pages: in Hugo templates use the role variable on the component itself.
@@ -11,16 +12,8 @@
 body { font-family: var(--font-ui); }
 
 :is(
-  .paragraph, .story-lead, .paper-lead, .expertParagraph--lead,
-  .main-text, .help-form__text, .project-card__text,
-  .story-card__text, .storyAside__text, .storyAside__text-wrap, .stories__text,
-  .infrastructure__text, .infrastructure__sec-text,
-  .infrastructures__text-left, .infrastructures__text-right,
-  .infrastructures-card__text, .infrastructures-card__text-left, .infrastructures-card__text-right,
-  .aside__lang-text, .popular-requests__text, .nothing__text,
-  .card-work__texts, [class*="-hero__text"], .expertParagraph, .infra-plate__purpose, .infra-help-note,
-  .satr-auth__lede, .satr-auth p, .person-card__position,
-  .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
+  .page.story :is(.paragraph, .story-lead),
+  .page.paper :is(.paragraph, .paper-lead, .paper__section-text),
   input, textarea, select
 ):not(#_) {
   font-family: var(--font-text);
@@ -37,6 +30,25 @@ body { font-family: var(--font-ui); }
   font-family: var(--font-ui);
   font-weight: var(--font-weight-normal);
   letter-spacing: var(--tracking-tight);
+}
+
+/* Everything else that used to be running text is `ui` (IBM Plex Mono) too. Decided 2026-12-01: e-Ukraine is for the body of an
+   article (stories and research articles) and for the text typed into a field, nothing else. Longer lines than a card line,
+   so the tracking stays 0. */
+:is(
+  .page:not(.story):not(.paper) .paragraph, .main-text, .help-form__text, .project-card__text,
+  .story-card__text, .storyAside__text, .storyAside__text-wrap, .stories__text,
+  .infrastructure__text, .infrastructure__sec-text,
+  .infrastructures__text-left, .infrastructures__text-right,
+  .infrastructures-card__text, .infrastructures-card__text-left, .infrastructures-card__text-right,
+  .aside__lang-text, .popular-requests__text, .nothing__text, .card-work__texts, [class*="-hero__text"],
+  .expertParagraph, .infra-plate__purpose, .infra-help-note, .satr-auth__lede, .satr-auth p, .person-card__position,
+  .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
+  .stats__label, .stats__source, .directions__text, .team__role
+):not(#_):not(#__) {
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0;
 }
 
 /* Bold inside running text stays bold (IBM Plex Mono has a real 700). */

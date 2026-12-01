@@ -76,7 +76,7 @@ export function ExpertCard({
             </p>
           ) : null}
           {description ? (
-            <p className="mb-6 max-w-[840px] font-text text-text2-mobile md:text-text2-desktop">
+            <p className="mb-6 max-w-[840px] font-ui text-text2-mobile md:text-text2-desktop">
               {description}
             </p>
           ) : null}

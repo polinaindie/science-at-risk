@@ -1,48 +1,348 @@
 {
   "$comment": "THE source of the Science at Risk type library. Edit here, then run `npm run type` (python3 scripts/build-type-scale.py). Everything else is generated: public/css/type-scale*.css, public/css/type-styles.css, public/handoff/typography.tokens.json, src/tokens/typography.generated.ts.",
   "root": 18,
-  "viewport": { "min": 375, "max": 1280 },
-  "families": {
-    "heading": { "font": "Noto Serif", "stack": "\"Noto Serif\", serif", "weights": [400], "use": "titles, names, big numbers" },
-    "text":    { "font": "e-Ukraine", "stack": "\"e-Ukraine\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif", "weights": [300, 700], "use": "everything read as sentences" },
-    "ui":      { "font": "IBM Plex Mono", "stack": "\"IBM Plex Mono\", monospace", "weights": [400, 700], "use": "everything operated or scanned: nav, buttons, chips, labels, short card lines, dates, counts" }
+  "viewport": {
+    "min": 375,
+    "max": 1280
   },
-  "tracking": { "display": "-0.02em", "tight": "-0.03em", "normal": "0" },
+  "families": {
+    "heading": {
+      "font": "Noto Serif",
+      "stack": "\"Noto Serif\", serif",
+      "weights": [
+        400
+      ],
+      "use": "titles, names, big numbers"
+    },
+    "text": {
+      "font": "e-Ukraine",
+      "stack": "\"e-Ukraine\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "weights": [
+        300,
+        700
+      ],
+      "use": "the body of an article (stories, research articles) and the text typed into a field. Nothing else."
+    },
+    "ui": {
+      "font": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", monospace",
+      "weights": [
+        400,
+        700
+      ],
+      "use": "everything else: nav, buttons, chips, labels, card lines, ledes and descriptions, profile text, dates, counts"
+    }
+  },
+  "tracking": {
+    "display": "-0.02em",
+    "tight": "-0.03em",
+    "normal": "0"
+  },
   "steps": {
-    "xs":    { "size": [14, 15], "lh": [22, 22], "ls": "0" },
-    "sm":    { "size": [15, 16], "lh": [24, 26], "ls": "0" },
-    "md":    { "size": [16, 18], "lh": [24, 28], "ls": "0" },
-    "read":  { "size": [18, 20], "lh": [28, 30], "ls": "0" },
-    "lg":    { "size": [20, 22], "lh": [28, 28], "ls": "-0.03em" },
-    "xl":    { "size": [24, 28], "lh": [30, 34], "ls": "-0.02em" },
-    "2xl":   { "size": [28, 36], "lh": [34, 42], "ls": "-0.02em" },
-    "3xl":   { "size": [36, 48], "lh": [42, 54], "ls": "-0.02em" },
-    "name":  { "size": [26, 32], "lh": [32, 38], "ls": "-0.02em" },
-    "h1":    { "size": [32, 72], "lh": [38, 76], "ls": "-0.02em", "maxVw": 1440 },
-    "h2":    { "size": [20, 36], "lh": [28, 42], "ls": "-0.02em" },
-    "h3":    { "size": [15, 22], "lh": [20, 28], "ls": "-0.03em" },
-    "text1": { "size": [14, 18], "lh": [20, 28], "ls": "-0.03em" },
-    "text2": { "size": [14, 16], "lh": [22, 26], "ls": "0" },
-    "tab":   { "size": [20, 24], "lh": [28, 32], "ls": "normal" }
+    "xs": {
+      "size": [
+        14,
+        15
+      ],
+      "lh": [
+        22,
+        22
+      ],
+      "ls": "0"
+    },
+    "sm": {
+      "size": [
+        15,
+        16
+      ],
+      "lh": [
+        24,
+        26
+      ],
+      "ls": "0"
+    },
+    "md": {
+      "size": [
+        16,
+        18
+      ],
+      "lh": [
+        24,
+        28
+      ],
+      "ls": "0"
+    },
+    "read": {
+      "size": [
+        18,
+        20
+      ],
+      "lh": [
+        28,
+        30
+      ],
+      "ls": "0"
+    },
+    "lg": {
+      "size": [
+        20,
+        22
+      ],
+      "lh": [
+        28,
+        28
+      ],
+      "ls": "-0.03em"
+    },
+    "xl": {
+      "size": [
+        24,
+        28
+      ],
+      "lh": [
+        30,
+        34
+      ],
+      "ls": "-0.02em"
+    },
+    "2xl": {
+      "size": [
+        28,
+        36
+      ],
+      "lh": [
+        34,
+        42
+      ],
+      "ls": "-0.02em"
+    },
+    "3xl": {
+      "size": [
+        36,
+        48
+      ],
+      "lh": [
+        42,
+        54
+      ],
+      "ls": "-0.02em"
+    },
+    "name": {
+      "size": [
+        26,
+        32
+      ],
+      "lh": [
+        32,
+        38
+      ],
+      "ls": "-0.02em"
+    },
+    "h1": {
+      "size": [
+        32,
+        72
+      ],
+      "lh": [
+        38,
+        76
+      ],
+      "ls": "-0.02em",
+      "maxVw": 1440
+    },
+    "h2": {
+      "size": [
+        20,
+        36
+      ],
+      "lh": [
+        28,
+        42
+      ],
+      "ls": "-0.02em"
+    },
+    "h3": {
+      "size": [
+        15,
+        22
+      ],
+      "lh": [
+        20,
+        28
+      ],
+      "ls": "-0.03em"
+    },
+    "text1": {
+      "size": [
+        14,
+        18
+      ],
+      "lh": [
+        20,
+        28
+      ],
+      "ls": "-0.03em"
+    },
+    "text2": {
+      "size": [
+        14,
+        16
+      ],
+      "lh": [
+        22,
+        26
+      ],
+      "ls": "0"
+    },
+    "tab": {
+      "size": [
+        20,
+        24
+      ],
+      "lh": [
+        28,
+        32
+      ],
+      "ls": "normal"
+    }
   },
   "styles": {
-    "heading-1":      { "family": "heading", "step": "h1",   "weight": 400, "use": "page title (lists, stories, about, research article, society); the footer's \"Want to help?\"" },
-    "heading-entity": { "family": "heading", "step": "3xl",  "weight": 400, "use": "title of a profile or detail page and of utility pages (scientist, infrastructure, log in)" },
-    "heading-2":      { "family": "heading", "step": "h2",   "weight": 400, "use": "section title (Research field, Other stories, form titles)" },
-    "heading-3":      { "family": "heading", "step": "xl",   "weight": 400, "use": "sub-section and card title; block subtitles (\"The project is supported by:\", \"Required amount\" headings, footer subtitles)" },
-    "name":           { "family": "heading", "step": "name", "weight": 400, "use": "a person's name on a card" },
-    "stat":           { "family": "heading", "step": "3xl",  "weight": 400, "use": "big statistic numbers (15%, 88.2%, 72.9%)" },
-    "display-404":    { "family": "heading", "fixed": { "size": ["clamp", 120, 160], "lh": ["clamp", 140, 180], "ls": "-0.02em" }, "weight": 400, "use": "the 404 numerals only" },
-    "text-read":      { "family": "text", "step": "read", "weight": 300, "use": "reading text: story and research body, card descriptions, profile text, lead paragraphs" },
-    "text-body":      { "family": "text", "step": "md",   "weight": 300, "use": "secondary running text: notes, hints under a paragraph" },
-    "field-value":    { "family": "text", "step": "read", "weight": 300, "use": "text the user types into a field" },
-    "ui-nav":         { "family": "ui", "fixed": { "size": 22, "lh": 28, "ls": "-0.03em" }, "weight": 400, "use": "header menu and pagination: 22px at every width" },
-    "ui-button":      { "family": "ui", "step": "md",   "ls": "-0.03em", "weight": 400, "use": "buttons, links in the interface" },
-    "ui-label":       { "family": "ui", "step": "text1", "weight": 400, "use": "a label above a value (\"Required amount\"), a floating field label, h4-style captions" },
-    "ui-meta":        { "family": "ui", "step": "md",   "ls": "-0.03em", "weight": 400, "use": "short lines in a card: institution, position, place, year" },
-    "ui-chip":        { "family": "ui", "fixed": { "size": 16, "lh": 24, "ls": "-0.03em" }, "weight": 400, "use": "chips and tags" },
-    "ui-small":       { "family": "ui", "step": "xs",   "ls": "-0.03em", "weight": 400, "use": "counters, error text, dates, fine print" },
-    "ui-breadcrumbs": { "family": "ui", "fixed": { "size": 14, "lh": 19.6, "ls": "-0.03em" }, "weight": 400, "use": "the breadcrumb trail: 14px at every width" }
+    "heading-1": {
+      "family": "heading",
+      "step": "h1",
+      "weight": 400,
+      "use": "page title (lists, stories, about, research article, society); the footer's \"Want to help?\""
+    },
+    "heading-entity": {
+      "family": "heading",
+      "step": "3xl",
+      "weight": 400,
+      "use": "title of a profile or detail page and of utility pages (scientist, infrastructure, log in)"
+    },
+    "heading-2": {
+      "family": "heading",
+      "step": "h2",
+      "weight": 400,
+      "use": "section title (Research field, Other stories, form titles)"
+    },
+    "heading-3": {
+      "family": "heading",
+      "step": "xl",
+      "weight": 400,
+      "use": "sub-section and card title; block subtitles (\"The project is supported by:\", \"Required amount\" headings, footer subtitles)"
+    },
+    "name": {
+      "family": "heading",
+      "step": "name",
+      "weight": 400,
+      "use": "a person's name on a card"
+    },
+    "stat": {
+      "family": "heading",
+      "step": "3xl",
+      "weight": 400,
+      "use": "big statistic numbers (15%, 88.2%, 72.9%)"
+    },
+    "display-404": {
+      "family": "heading",
+      "fixed": {
+        "size": [
+          "clamp",
+          120,
+          160
+        ],
+        "lh": [
+          "clamp",
+          140,
+          180
+        ],
+        "ls": "-0.02em"
+      },
+      "weight": 400,
+      "use": "the 404 numerals only"
+    },
+    "text-read": {
+      "family": "text",
+      "step": "read",
+      "weight": 300,
+      "use": "article body: story and research article text"
+    },
+    "text-body": {
+      "family": "text",
+      "step": "md",
+      "weight": 300,
+      "use": "secondary article text: footnotes, notes and credit lines inside an article"
+    },
+    "field-value": {
+      "family": "text",
+      "step": "read",
+      "weight": 300,
+      "use": "text the user types into a field"
+    },
+    "ui-nav": {
+      "family": "ui",
+      "fixed": {
+        "size": 22,
+        "lh": 28,
+        "ls": "-0.03em"
+      },
+      "weight": 400,
+      "use": "header menu and pagination: 22px at every width"
+    },
+    "ui-button": {
+      "family": "ui",
+      "step": "md",
+      "ls": "-0.03em",
+      "weight": 400,
+      "use": "buttons, links in the interface"
+    },
+    "ui-label": {
+      "family": "ui",
+      "step": "text1",
+      "weight": 400,
+      "use": "a label above a value (\"Required amount\"), a floating field label, h4-style captions"
+    },
+    "ui-meta": {
+      "family": "ui",
+      "step": "md",
+      "ls": "-0.03em",
+      "weight": 400,
+      "use": "short lines in a card: institution, position, place, year"
+    },
+    "ui-chip": {
+      "family": "ui",
+      "fixed": {
+        "size": 16,
+        "lh": 24,
+        "ls": "-0.03em"
+      },
+      "weight": 400,
+      "use": "chips and tags"
+    },
+    "ui-small": {
+      "family": "ui",
+      "step": "xs",
+      "ls": "-0.03em",
+      "weight": 400,
+      "use": "counters, error text, dates, fine print"
+    },
+    "ui-breadcrumbs": {
+      "family": "ui",
+      "fixed": {
+        "size": 14,
+        "lh": 19.6,
+        "ls": "-0.03em"
+      },
+      "weight": 400,
+      "use": "the breadcrumb trail: 14px at every width"
+    },
+    "ui-text": {
+      "family": "ui",
+      "step": "read",
+      "ls": "0",
+      "weight": 400,
+      "use": "short running text outside articles: ledes, card descriptions, profile text, hints (tracking 0, 18 to 20px)"
+    }
   },
   "decisions": [
     "2026-12-01: IBM Plex Mono 400 and 700 only; Noto Serif 400 only; e-Ukraine 300 and 700.",
@@ -50,6 +350,7 @@
     "2026-12-01: short lines in cards (institution, position) are ui (Plex); the typed text in a field is text (e-Ukraine), its label ui (Plex).",
     "2026-12-01: big statistic numbers are Noto Serif (stat); sub-headings and block subtitles are Noto Serif (heading-3), not Plex.",
     "2026-12-01: breadcrumbs 14px fixed; header menu and pagination 22px fixed; 404 numerals have their own display token.",
-    "2026-12-01: the Home deck keeps its --satr-fit scaling, so Home sizes can be fractional on screen."
+    "2026-12-01: the Home deck keeps its --satr-fit scaling, so Home sizes can be fractional on screen.",
+    "2026-12-01: e-Ukraine (role text) is used only for the body of an article and for typed field text; every other sentence, lede and description is ui (IBM Plex Mono)."
   ]
 }

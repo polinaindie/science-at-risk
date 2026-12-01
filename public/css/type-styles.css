@@ -90,6 +90,11 @@
   --type-ui-breadcrumbs-size: 14px;
   --type-ui-breadcrumbs-lh: 19.6px;
   --type-ui-breadcrumbs-ls: -0.03em;
+  --type-ui-text-font: var(--font-ui);
+  --type-ui-text-weight: 400;
+  --type-ui-text-size: var(--step-read);
+  --type-ui-text-lh: var(--step-read-lh);
+  --type-ui-text-ls: 0;
 }
 
 /* page title (lists, stories, about, research article, society); the footer's "Want to help?" */
@@ -106,9 +111,9 @@
 .type-stat { font-family: var(--type-stat-font); font-weight: var(--type-stat-weight); font-size: var(--type-stat-size); line-height: var(--type-stat-lh); letter-spacing: var(--type-stat-ls); }
 /* the 404 numerals only */
 .type-display-404 { font-family: var(--type-display-404-font); font-weight: var(--type-display-404-weight); font-size: var(--type-display-404-size); line-height: var(--type-display-404-lh); letter-spacing: var(--type-display-404-ls); }
-/* reading text: story and research body, card descriptions, profile text, lead paragraphs */
+/* article body: story and research article text */
 .type-text-read { font-family: var(--type-text-read-font); font-weight: var(--type-text-read-weight); font-size: var(--type-text-read-size); line-height: var(--type-text-read-lh); letter-spacing: var(--type-text-read-ls); }
-/* secondary running text: notes, hints under a paragraph */
+/* secondary article text: footnotes, notes and credit lines inside an article */
 .type-text-body { font-family: var(--type-text-body-font); font-weight: var(--type-text-body-weight); font-size: var(--type-text-body-size); line-height: var(--type-text-body-lh); letter-spacing: var(--type-text-body-ls); }
 /* text the user types into a field */
 .type-field-value { font-family: var(--type-field-value-font); font-weight: var(--type-field-value-weight); font-size: var(--type-field-value-size); line-height: var(--type-field-value-lh); letter-spacing: var(--type-field-value-ls); }
@@ -126,3 +131,5 @@
 .type-ui-small { font-family: var(--type-ui-small-font); font-weight: var(--type-ui-small-weight); font-size: var(--type-ui-small-size); line-height: var(--type-ui-small-lh); letter-spacing: var(--type-ui-small-ls); }
 /* the breadcrumb trail: 14px at every width */
 .type-ui-breadcrumbs { font-family: var(--type-ui-breadcrumbs-font); font-weight: var(--type-ui-breadcrumbs-weight); font-size: var(--type-ui-breadcrumbs-size); line-height: var(--type-ui-breadcrumbs-lh); letter-spacing: var(--type-ui-breadcrumbs-ls); }
+/* short running text outside articles: ledes, card descriptions, profile text, hints (tracking 0, 18 to 20px) */
+.type-ui-text { font-family: var(--type-ui-text-font); font-weight: var(--type-ui-text-weight); font-size: var(--type-ui-text-size); line-height: var(--type-ui-text-lh); letter-spacing: var(--type-ui-text-ls); }

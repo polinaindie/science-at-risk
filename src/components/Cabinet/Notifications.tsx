@@ -199,7 +199,7 @@ export function NotificationCard({
                 {isRequest ? n.senderEmail : t.teamName}
               </p>
               <div className="mt-5">
-                <div className={`flex flex-col gap-4 font-text text-[length:calc((var(--step-read)+var(--step-lg))/2)] leading-[1.5] ${WRAP}`}>
+                <div className={`flex flex-col gap-4 font-ui text-[length:calc((var(--step-read)+var(--step-lg))/2)] leading-[1.5] ${WRAP}`}>
                   {(n.body || (isRequest ? t.requestText : ''))
                     .split(/\s*\n\s*/)
                     .filter(Boolean)
@@ -234,7 +234,7 @@ export function NotificationCard({
                 </div>
               </div>
               <div
-                className={`mt-4 font-text text-[length:calc((var(--step-read)+var(--step-lg))/2)] leading-[1.5] ${WRAP}`}
+                className={`mt-4 font-ui text-[length:calc((var(--step-read)+var(--step-lg))/2)] leading-[1.5] ${WRAP}`}
               >
                 {n.kind === 'colleague' ? (
                   <>

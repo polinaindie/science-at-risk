@@ -39,15 +39,15 @@ import { societies, societyBySlug, societyName } from './societies';
 /** Every heading inside the profile, left column and right: 24px. */
 const H4 = 'font-heading font-normal text-[length:var(--st-h2)] leading-[var(--st-h2-lh)] tracking-[-0.02em]';
 /** The site's running text on an expert's page: IBM Plex Mono, 16 on a phone and 18 above. */
-const SITE_P = 'font-text text-[length:var(--st-read)] leading-[var(--st-read-lh)]';
+const SITE_P = 'font-ui text-[length:var(--st-read)] leading-[var(--st-read-lh)]';
 /** The small text in the site's project and publication cards: IBM Plex Mono, 15. */
-const SITE_SMALL = 'font-text text-[length:var(--text-ui)] leading-[1.55]';
+const SITE_SMALL = 'font-ui text-[length:var(--text-ui)] leading-[1.55]';
 /** A project's or publication's title: serif, 20 on a phone and 22 above. */
 const CARD_TITLE = 'm-0 font-heading font-normal text-[length:var(--st-xl)] leading-[var(--st-xl-lh)]';
 /** The post is IBM Plex Mono 16, the place it belongs to is IBM Plex Mono: the same on every profile. */
-const POST = 'font-text text-[length:var(--st-read)] leading-[var(--st-read-lh)]';
+const POST = 'font-ui text-[length:var(--st-read)] leading-[var(--st-read-lh)]';
 const PLACE = 'font-ui text-[length:var(--text-ui)] leading-[1.55]';
-const PARA = 'font-text text-text2-mobile md:text-text2-desktop';
+const PARA = 'font-ui text-text2-mobile md:text-text2-desktop';
 
 /* ------------------------------------------------------------------ view */
 
@@ -1517,7 +1517,7 @@ export function ProfileEditForm({
         {on('consents') ? (
           <Group bare={!!want} title={t.groups.consents}>
             <div>
-              <label className="flex cursor-pointer items-start gap-3 font-text text-text2-mobile md:text-text2-desktop">
+              <label className="flex cursor-pointer items-start gap-3 font-ui text-text2-mobile md:text-text2-desktop">
                 <input
                   type="checkbox"
                   checked={draft.consents.personalData}
@@ -1530,10 +1530,10 @@ export function ProfileEditForm({
               {err(tried && !draft.consents.personalData && t.errors.consent)}
             </div>
             <fieldset className="m-0 min-w-0 border-0 p-0">
-              <legend className="font-text text-text2-mobile md:text-text2-desktop">{t.consents.publish} *</legend>
+              <legend className="font-ui text-text2-mobile md:text-text2-desktop">{t.consents.publish} *</legend>
               <div className="mt-4 flex flex-wrap gap-6">
                 {(['yes', 'no'] as const).map((v) => (
-                  <label key={v} className="flex cursor-pointer items-center gap-3 font-text text-text2-mobile md:text-text2-desktop">
+                  <label key={v} className="flex cursor-pointer items-center gap-3 font-ui text-text2-mobile md:text-text2-desktop">
                     <input
                       type="radio"
                       name="consent-publish"
@@ -1751,7 +1751,7 @@ function SocietyPicker({
             {shown.length ? (
               shown.map((x) => (
                 <li key={x.slug} role="option" aria-selected={value.includes(x.slug)}>
-                  <label className="flex cursor-pointer items-start gap-3 px-4 py-2.5 font-text text-[length:var(--text-ui)] leading-[1.5] hover:bg-brand-black/5">
+                  <label className="flex cursor-pointer items-start gap-3 px-4 py-2.5 font-ui text-[length:var(--text-ui)] leading-[1.5] hover:bg-brand-black/5">
                     <input
                       type="checkbox"
                       checked={value.includes(x.slug)}

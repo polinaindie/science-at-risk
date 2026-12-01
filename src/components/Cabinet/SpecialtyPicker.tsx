@@ -82,7 +82,7 @@ export function SpecialtyPicker({
         </div>
       ) : (
       <div role="group" aria-label={labels.specialties}>
-        <p className="mb-3 font-text text-[length:var(--step-xs)] leading-[var(--step-xs-lh)] text-brand-muted">
+        <p className="mb-3 font-ui text-[length:var(--step-xs)] leading-[var(--step-xs-lh)] text-brand-muted">
           {labels.specialties}
           {requiredMark}
         </p>

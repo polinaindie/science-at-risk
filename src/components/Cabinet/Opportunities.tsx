@@ -10,10 +10,10 @@ export function CourseCard({ locale, course }: { locale: CabinetLocale; course: 
     <article className="flex flex-col gap-6 border-b-2 border-brand-black py-6 md:flex-row md:items-end md:justify-between md:py-8">
       <div className="min-w-0 md:max-w-[70%]">
         <h3 className="font-heading text-h2-mobile md:text-h2-desktop">{course.title}</h3>
-        <p className="mt-3 font-text text-text1-mobile text-brand-muted">
+        <p className="mt-3 font-ui text-text1-mobile text-brand-muted">
           {t.provider}: <span className="text-brand-black">{course.provider}</span>
         </p>
-        <p className="mt-3 font-text text-text1-mobile md:text-text1-desktop">{course.description}</p>
+        <p className="mt-3 font-ui text-text1-mobile md:text-text1-desktop">{course.description}</p>
       </div>
       <div className="flex justify-end md:shrink-0">
         <a href={course.href} target="_blank" rel="noopener noreferrer" className="shrink-0 no-underline">
@@ -74,7 +74,7 @@ export function GrantCard({
           ) : null}
           <h3 className="font-heading text-h2-mobile md:text-h2-desktop">{grant.title}</h3>
           {grant.description ? (
-            <p className="m-0 mt-3 font-text text-text1-mobile md:text-text1-desktop">{grant.description}</p>
+            <p className="m-0 mt-3 font-ui text-text1-mobile md:text-text1-desktop">{grant.description}</p>
           ) : null}
           <div className="mt-4">
             <ul aria-label={fields.length > 1 ? t.fields : t.field} className="m-0 flex list-none flex-wrap gap-2 p-0">

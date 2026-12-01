@@ -36,8 +36,8 @@
 /* ---- post: the same faces as the Experience list, by what each line is ---- */
 .expert-id .paragraph,
 .expert-card__content .expert-card__subtitle {
-    font-family: var(--font-text, "IBM Plex Mono", monospace);
-    font-weight: var(--font-weight-text);
+    font-family: var(--font-ui, "IBM Plex Mono", monospace);
+    font-weight: var(--font-weight-normal);
     font-size: var(--t-md);
     line-height: 1.4444rem;
     letter-spacing: 0;
@@ -71,8 +71,8 @@
 /* On a card the institution is set in IBM Plex Mono like the post above it (the profile page keeps the mono). */
 /* ...and in the post's own colour. */
 .expert-card__content .expert-card__subtitle + .expert-card__text {
-    font-family: var(--font-text, "IBM Plex Mono", monospace);
-    font-weight: var(--font-weight-text);
+    font-family: var(--font-ui, "IBM Plex Mono", monospace);
+    font-weight: var(--font-weight-normal);
     color: var(--color-black);
     text-align: justify; /* the lines run flush to both edges of the card's text column */
     text-justify: inter-word;

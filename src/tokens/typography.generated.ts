@@ -66,13 +66,13 @@ export const typeStyles: TypeStyle[] = [
     id: "text-read", role: "text", font: "e-Ukraine", weight: 300, step: "read",
     mobile: { size: 18, lineHeight: 28, letterSpacing: "0" },
     desktop: { size: 20, lineHeight: 30, letterSpacing: "0" },
-    use: "reading text: story and research body, card descriptions, profile text, lead paragraphs", className: "type-text-read",
+    use: "article body: story and research article text", className: "type-text-read",
   },
   {
     id: "text-body", role: "text", font: "e-Ukraine", weight: 300, step: "md",
     mobile: { size: 16, lineHeight: 24, letterSpacing: "0" },
     desktop: { size: 18, lineHeight: 28, letterSpacing: "0" },
-    use: "secondary running text: notes, hints under a paragraph", className: "type-text-body",
+    use: "secondary article text: footnotes, notes and credit lines inside an article", className: "type-text-body",
   },
   {
     id: "field-value", role: "text", font: "e-Ukraine", weight: 300, step: "read",
@@ -122,6 +122,12 @@ export const typeStyles: TypeStyle[] = [
     desktop: { size: 14, lineHeight: 19.6, letterSpacing: "-0.03em" },
     use: "the breadcrumb trail: 14px at every width", className: "type-ui-breadcrumbs",
   },
+  {
+    id: "ui-text", role: "ui", font: "IBM Plex Mono", weight: 400, step: "read",
+    mobile: { size: 18, lineHeight: 28, letterSpacing: "0" },
+    desktop: { size: 20, lineHeight: 30, letterSpacing: "0" },
+    use: "short running text outside articles: ledes, card descriptions, profile text, hints (tracking 0, 18 to 20px)", className: "type-ui-text",
+  },
 ];
 
 export const typeDecisions: string[] = [
@@ -130,5 +136,6 @@ export const typeDecisions: string[] = [
   "2026-12-01: short lines in cards (institution, position) are ui (Plex); the typed text in a field is text (e-Ukraine), its label ui (Plex).",
   "2026-12-01: big statistic numbers are Noto Serif (stat); sub-headings and block subtitles are Noto Serif (heading-3), not Plex.",
   "2026-12-01: breadcrumbs 14px fixed; header menu and pagination 22px fixed; 404 numerals have their own display token.",
-  "2026-12-01: the Home deck keeps its --satr-fit scaling, so Home sizes can be fractional on screen."
+  "2026-12-01: the Home deck keeps its --satr-fit scaling, so Home sizes can be fractional on screen.",
+  "2026-12-01: e-Ukraine (role text) is used only for the body of an article and for typed field text; every other sentence, lede and description is ui (IBM Plex Mono)."
 ];

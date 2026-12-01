@@ -59,7 +59,7 @@ export function PaperCard({
             <p className="mt-4 font-ui text-text1-desktop">{description}</p>
           ) : null}
           {usefulFor ? (
-            <p className="mt-3 font-text text-text2-mobile md:text-text2-desktop">
+            <p className="mt-3 font-ui text-text2-mobile md:text-text2-desktop">
               <span className="font-ui text-breadcrumbs text-brand-muted">Useful for: </span>
               {usefulFor}
             </p>

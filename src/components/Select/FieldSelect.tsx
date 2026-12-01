@@ -85,7 +85,7 @@ export function FieldSelect({
                   onChange?.(o.value);
                   close();
                 }}
-                className={`w-full border-0 bg-transparent px-2 py-2 text-left font-text text-[length:var(--step-read)] leading-[var(--step-read-lh)] text-brand-black hover:bg-brand-accent-blue ${
+                className={`w-full border-0 bg-transparent px-2 py-2 text-left font-ui text-[length:var(--step-read)] leading-[var(--step-read-lh)] text-brand-black hover:bg-brand-accent-blue ${
                   o.value === value ? 'font-bold' : ''
                 }`}
               >
