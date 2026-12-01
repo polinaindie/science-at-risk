@@ -23,7 +23,7 @@ const args = new Set(process.argv.slice(2));
 
 // Generated, mirrored or the place where the library itself is defined: not checked.
 const SKIP = new Set([
-  'public/css/style.min.css', 'public/css/normalize.css', 'public/css/satr-chrome.css', 'public/css/tokens.css',
+  'public/css/style.min.css', 'public/css/normalize.css', 'public/css/satr-base.css', /* the root size is defined here, once */ 'public/css/satr-chrome.css', 'public/css/tokens.css',
   'public/css/type-scale.css', 'public/css/type-scale-static.css', 'public/css/type-styles.css',
   'src/styles/fonts.css', 'src/tokens/typography.generated.ts', 'src/tokens/colors.ts',
 ]);

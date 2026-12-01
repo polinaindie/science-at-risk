@@ -102,7 +102,7 @@ def resolve(sid, s):
             css = {"size": fluid(lo, hi), "lh": fluid(llo, lhi), "ls": ls_val}
             px = {"mobile": {"size": lo, "lineHeight": llo}, "desktop": {"size": hi, "lineHeight": lhi}}
         else:
-            css = {"size": f"{f['size']}px", "lh": f"{num(f['lh'])}px", "ls": ls_val}
+            css = {"size": rem(f["size"]), "lh": rem(f["lh"]), "ls": ls_val}   # rem, so a fixed style grows with the root on large desktops too
             px = {"mobile": {"size": f["size"], "lineHeight": f["lh"]}, "desktop": {"size": f["size"], "lineHeight": f["lh"]}}
         vw = MAX_VW
     for k in ("mobile", "desktop"):
