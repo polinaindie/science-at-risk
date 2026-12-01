@@ -97,7 +97,7 @@ scientists.title: "Find partners in Ukrainian science"  # UK: homeCopy.ts scient
 scientists.scope_aria: "Search in"
 scientists.scope_scientists: "Scientists"
 scientists.scope_societies: "Societies"
-scientists.search_placeholder: "Enter name, scientific field or speciality"  # UK home block has a shorter one: "Введіть наукову галузь або ім’я"
+scientists.search_placeholder: "Enter scientific field or name"  # the same as the home block
 scientists.search_button: "Find scientists"
 scientists.popular: "Popular specialities"  # home block uses "Популярні запити" (Popular requests)
 scientists.popular_requests: "Popular requests"
@@ -120,7 +120,7 @@ scientists.all_link: "To the full database of scientists"
 # Societies list (public/societies.html, public/js/societies-filter.js)
 # ----------------------------------------------------------------------
 societies.title: "Find partners in Ukrainian science"
-societies.search_placeholder: "Society name or domain, e.g. Medicine"  # UK home block: "Введіть галузь або назву товариства"
+societies.search_placeholder: "Enter field or society name"  # the same as the home block
 societies.search_button: "Find societies"
 societies.popular: "Popular domains"
 societies.domain_aria: "Domains"

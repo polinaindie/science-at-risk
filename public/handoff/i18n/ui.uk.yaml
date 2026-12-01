@@ -97,7 +97,7 @@ scientists.title: "Знайдіть партнерів в українській
 scientists.scope_aria: "Шукати серед"
 scientists.scope_scientists: "Науковці"
 scientists.scope_societies: "Товариства"
-scientists.search_placeholder: "Введіть ім’я, наукову галузь або спеціальність"  # DRAFT-UK
+scientists.search_placeholder: "Введіть наукову галузь або ім’я"  # as the home block
 scientists.search_button: "Знайти науковців"
 scientists.popular: "Популярні спеціальності"  # DRAFT-UK
 scientists.popular_requests: "Популярні запити"
@@ -122,7 +122,7 @@ scientists.all_link: "До повної бази науковців"
 # Societies list (public/societies.html, public/js/societies-filter.js)
 # ----------------------------------------------------------------------
 societies.title: "Знайдіть партнерів в українській науці"
-societies.search_placeholder: "Назва товариства або галузь, наприклад: Медицина"  # DRAFT-UK
+societies.search_placeholder: "Введіть галузь або назву товариства"  # as the home block
 societies.search_button: "Знайти товариства"
 societies.popular: "Популярні галузі"
 societies.domain_aria: "Галузі"  # DRAFT-UK
