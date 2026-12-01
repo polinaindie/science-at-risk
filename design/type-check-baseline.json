@@ -1,13 +1,13 @@
 {
   "_note": "Type-token violations allowed today, per file. A commit may not raise a number; lower them and run `node scripts/check-type-tokens.mjs --update`.",
-  "total": 112,
+  "total": 105,
   "files": {
     "public/css/pages/expert-entities.css": 1,
     "public/css/pages/infrastructure-page.css": 6,
     "public/css/pages/listing-hero.css": 8,
     "public/css/pages/research-article.css": 2,
     "public/css/pages/research-filter.css": 4,
-    "public/css/pages/search-field.css": 13,
+    "public/css/pages/search-field.css": 6,
     "public/css/pages/society.css": 3,
     "public/css/pages/stories-tags.css": 1,
     "public/css/pages/story-footnotes.css": 1,

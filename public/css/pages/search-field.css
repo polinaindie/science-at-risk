@@ -1,11 +1,14 @@
-/* The search field of the home page (src/styles/globals.css `.satr-float`, and the form in HomePageV6) on the static pages:
-   a floating label inside the field, mono type, a 2px rule under the row and a black squircle button. */
+/* The search field of the home page, on the static pages: THE SAME numbers as the React component (the form in
+   src/sandbox/HomePageV6/HomeScientistsBlock.tsx and `.satr-float--hero` in public/css/satr-components.css), so a list page and the
+   home read as one component. Spacing is Tailwind's on the 18px root (1rem = 18px): gap-6 = 1.5rem, pb-3 = 0.75rem.
+   Under 1024px the label rests 25px down inside the field at 22px (16px on the narrowest phones); from 1024px it rests on the line at
+   18px next to the button. Focus or text lifts it, scaled, and it stays lifted. */
 
 .search-field {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
+    gap: 1.5rem;
+    margin-top: 1rem;
     font-family: var(--font-ui, "IBM Plex Mono", monospace);
 }
 
@@ -14,9 +17,8 @@
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
-        gap: var(--space-3);
-        margin-top: var(--space-3);
-        padding-bottom: var(--space-3); /* from the typed text (and the button) down to the rule */
+        margin-top: 1.5rem;
+        padding-bottom: 0.75rem; /* from the field (and the button) down to the rule */
         border-bottom: 2px solid var(--color-black);
     }
 }
@@ -26,7 +28,7 @@
     display: block;
     min-width: 0;
     flex: 1;
-    padding-bottom: 12px;
+    padding-bottom: 0.75rem;
     border-bottom: 2px solid var(--color-black);
 }
 
@@ -34,15 +36,11 @@
     .search-field .satr-float { padding-bottom: 0; border-bottom: 0; }
 }
 
-/* The type of the field follows scienceatrisk.org's own rules, read off its stylesheet (root 18px):
-     typed text   IBM Plex Mono  15px/20px  ->  16px/19px from 768px  ->  22px/26px from 1280px
-     hint (label) IBM Plex Mono Light  13px/18px  ->  22px/26px from 768px
-     hint raised  12px/16px  ->  18px/26px from 768px, moved 25px up (the field's own 25px of padding is its room)
-   The hint changes size as it rises (the transition runs the size and the move together, 0.5s). */
+/* the typed text: e-Ukraine (the text typed into a field is `text`); the label: IBM Plex Mono (`ui`) */
 .search-field .satr-float > input {
     width: 100%;
     box-sizing: border-box;
-    padding: 1.3889rem 0 0;
+    padding: 25px 0 0;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -50,9 +48,9 @@
     -webkit-appearance: none;
     outline: none;
     font-family: var(--font-text, "IBM Plex Mono", monospace);
-    font-size: 0.8333rem;
+    font-size: clamp(16px, 4.8vw, 22px); /* never under 16px: below it iOS zooms the page in on focus */
     font-weight: var(--font-weight-text);
-    line-height: 1.1111rem;
+    line-height: 1.75rem;
     color: var(--color-black);
 }
 
@@ -64,50 +62,42 @@
     left: 0;
     right: 0;
     max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap; /* one line: a long hint is cut short, not wrapped over the rule */
     pointer-events: none;
+    transform-origin: 0 0;
     font-family: var(--font-ui, "IBM Plex Mono", monospace);
-    font-size: 0.7222rem;
+    font-size: clamp(16px, 4.8vw, 22px);
     font-weight: 400;
-    line-height: 1rem;
-    color: var(--color-grey-700); /* the live site's 40% black is 2.6:1 on this blue; this is the lightest grey that reaches AA */
-    transition: 0.5s;
+    line-height: 28px;
+    color: var(--color-grey-700); /* the live site's 40% black is 2.6:1 on the blue; this grey reaches AA */
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
 }
 
 .search-field .satr-float > input:focus + .satr-float__label,
 .search-field .satr-float > input:not(:placeholder-shown) + .satr-float__label {
-    font-size: 0.6667rem;
-    line-height: 0.8889rem;
-    transform: translateY(-25px);
+    transform: translateY(-25px) scale(0.8182); /* 18px out of 22 */
 }
 
-@media (min-width: 768px) {
-    /* the typed text and the hint share one centre line (26px high, as the hint is), and the field stands 11px up, so
-       that line is the centre of the 48px button beside it */
-    .search-field .satr-float { margin-bottom: 11px; }
-    .search-field .satr-float > input { font-size: 0.8889rem; line-height: 1.4444rem; }
-    .search-field .satr-float > .satr-float__label { font-size: 1.2222rem; line-height: 1.4444rem; }
+@media (min-width: 1024px) {
+    .search-field .satr-float > input { padding-top: 0; font-size: 1.125rem; }
+    .search-field .satr-float > .satr-float__label { top: 0; font-size: 18px; }
     .search-field .satr-float > input:focus + .satr-float__label,
-    .search-field .satr-float > input:not(:placeholder-shown) + .satr-float__label { font-size: 1rem; line-height: 1.4444rem; }
-}
-
-@media (min-width: 1280px) {
-    .search-field .satr-float > input { font-size: 1.2222rem; line-height: 1.4444rem; }
+    .search-field .satr-float > input:not(:placeholder-shown) + .satr-float__label { transform: translateY(-24px) scale(0.7778); }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .search-field .satr-float > .satr-float__label { transition: none; }
 }
 
+/* The button is the same black squircle as the home's: 47px high, 9px 22.5px, 18px/28px. */
 .search-field .btn {
     flex-shrink: 0;
     min-height: 47px;
-    padding: 9px 22px;
+    padding: 9px 22.5px;
+    border: 0;
+    border-radius: 15px;
     font-family: var(--font-ui, "IBM Plex Mono", monospace);
-    font-size: 1rem;
-    line-height: 1.5556rem;
+    font-size: 18px;
+    line-height: 28px;
 }
 
 /* The button is full width under the field on a phone. */
@@ -138,13 +128,4 @@
 @media (min-width: 768px) {
     /* the button is 48px and stands on the bottom of the row, the × is 32px: 8px up puts its centre on the button's */
     .search-field__clear { margin-bottom: 8px; }
-}
-
-/* 1920px and up: the typed text and the hint grow by a fifth with the rest of the page's text (rem is the root's 18px and does not follow the scale). */
-@media (min-width: 1920px) {
-    .search-field .satr-float > input { font-size: 1.4667rem; line-height: 1.7333rem; }
-    .search-field .satr-float > .satr-float__label { font-size: 1.4667rem; line-height: 1.7333rem; }
-    .search-field .satr-float > input:focus + .satr-float__label,
-    .search-field .satr-float > input:not(:placeholder-shown) + .satr-float__label { font-size: 1.2rem; line-height: 1.7333rem; }
-    .search-field .btn { font-size: 1.2rem; }
 }
