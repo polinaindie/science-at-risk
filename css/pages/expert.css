@@ -147,7 +147,7 @@
     font-weight: 400;
 }
 
-/* IBM Plex Mono ships Light (300) and Bold (700) only; its 400 file does not load, so 400 renders heavy. */
+/* Running text: e-Ukraine Light 300 (the role `text`). IBM Plex Mono is loaded in 400 and 700 only. */
 .project-card__text {
     font-size: var(--text-ui);
     font-weight: 300;
@@ -292,7 +292,7 @@
     /* who (name, degree, institution), then the links 24px below */
     .aside-mini__name { font-family: var(--font-heading, "Noto Serif", serif); font-weight: 400; font-size: var(--t-xl); line-height: 1.15; letter-spacing: -0.02em; }
     .aside-mini__line { font-size: var(--t-sm); line-height: 1.5; margin-top: var(--s2); }
-    .aside-mini__name + .aside-mini__line { font-family: var(--font-text, "IBM Plex Mono", monospace); font-weight: var(--font-weight-text); line-height: 1.3333rem; }
+    .aside-mini__name + .aside-mini__line { font-family: var(--font-ui, "IBM Plex Mono", monospace); font-weight: var(--font-weight-normal); line-height: 1.3333rem; }
     .aside-mini__place { font-family: var(--font-ui, "IBM Plex Mono", monospace); font-weight: 400; font-size: var(--t-xs); line-height: 1.2222rem; margin-top: 4px; color: var(--color-black); }
 }
 
@@ -304,7 +304,7 @@
 .exp-list { order: 5; list-style: none; margin: var(--s1) 0 0; padding: 0; display: grid; gap: var(--s3); max-width: 62ch; }
 .exp-item { display: grid; grid-template-columns: var(--exp-year-w, 6ch) minmax(0, 1fr); column-gap: var(--s2); }
 .exp-year { font-family: var(--font-ui, "IBM Plex Mono", monospace); font-size: var(--step-read); line-height: 1.5; padding-top: 2px; }
-.exp-pos { display: block; font-family: var(--font-text, "IBM Plex Mono", monospace); font-weight: var(--font-weight-text); font-size: var(--step-read); line-height: 1.5; }
+.exp-pos { display: block; font-family: var(--font-ui, "IBM Plex Mono", monospace); font-weight: var(--font-weight-normal); font-size: var(--step-read); line-height: 1.5; }
 .exp-place { display: block; margin-top: 4px; font-family: var(--font-ui, "IBM Plex Mono", monospace); font-size: var(--text-ui); line-height: 1.55; color: var(--color-black); }
 
 @media (min-width: 768px) {

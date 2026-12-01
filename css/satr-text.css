@@ -1,8 +1,10 @@
 /*
  * satr-text.css — the type roles applied to the static pages. Needs tokens.css linked first.
  *
- * Three roles (defined in tokens.css): heading = Noto Serif, text = IBM Plex Mono, ui = IBM Plex Mono.
- *   - the page default is `ui`; every running-text element below is `text`;
+ * Three roles (defined in tokens.css): heading = Noto Serif, ui = IBM Plex Mono, text = e-Ukraine. Since 2026-12-01 `text` is used only for
+ * the body of an article (stories, research articles), the prose of a scientist's page and of a society's page, the descriptions on their cards, and for the text
+ * typed into a field; everything else is `ui`.
+ *   - the page default is `ui`; only the article body and the typed text below are `text`;
  *   - sizes are NOT changed here, only the family, the weight and the tracking, so layouts keep their rhythm;
  *   - `:not(#_)` raises specificity above the page stylesheets (some of them nest three classes) without !important.
  *     It is a shim for the mirrored pages: in Hugo templates use the role variable on the component itself.
@@ -11,22 +13,48 @@
 body { font-family: var(--font-ui); }
 
 :is(
-  .paragraph, .story-lead, .paper-lead, .expertParagraph--lead,
-  .main-text, .help-form__text, .project-card__text,
-  .expert-card__text, .expert-card__subtitle,
-  .story-card__text, .storyAside__text, .storyAside__text-wrap, .stories__text,
-  .infrastructure__text, .infrastructure__sec-text,
-  .infrastructures__text-left, .infrastructures__text-right,
-  .infrastructures-card__text, .infrastructures-card__text-left, .infrastructures-card__text-right,
-  .paper-card__text, .paper-card__right-text, .paper-aside__text,
-  .aside__lang-text, .popular-requests__text, .nothing__text, .list-card__text,
-  .card-work__texts, [class*="-hero__text"], .expertParagraph, .infra-plate__purpose, .infra-help-note,
-  .satr-auth__lede, .satr-auth p, .person-card__position, .exp-place,
-  .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
+  .page.story :is(.paragraph, .story-lead),
+  .page.paper :is(.paragraph, .paper-lead, .paper__section-text),
+  .directions__text, /* About, "Directions of work": kept in e-Ukraine on purpose */
+  .page.expert :is(.expertParagraph, .expertParagraph--lead, .project-card__text, .aside__lang-text), /* a scientist's research text, publications and working languages */
+  .expert-card__content .paragraph, /* the description on a scientist's card */
+  .story-card__text, /* the description on a story's card */
+  .paper-card__text, /* the authors line on a research card */
+  .infrastructures-card__text, /* the description on a society's and an infrastructure's card */
+  .infrastructure__text, .infrastructure__sec-text, /* the prose on an institution's page */
   input, textarea, select
 ):not(#_) {
   font-family: var(--font-text);
   font-weight: var(--font-weight-text);
+  letter-spacing: 0;
+}
+
+/* Short lines in a card or a profile (institution, position, place, file type, authors) are `ui` (IBM Plex Mono), not running text
+   (decided 2026-12-01; library styles ui-meta / ui-small). Sizes stay; only the family, weight and tracking change. */
+:is(
+  .expert-card__text, .expert-card__subtitle, .paper-card__right-text, .paper-aside__text,
+  .list-card__text, .exp-place, .exp-pos, .aside-mini__line, .expert__affiliation, .research-card__author
+):not(#_):not(#__) {
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Everything else that used to be running text is `ui` (IBM Plex Mono) too. Decided 2026-12-01: e-Ukraine is for the body of an
+   article (stories and research articles) and for the text typed into a field, nothing else. Longer lines than a card line,
+   so the tracking stays 0. */
+:is(
+  .page:not(.story):not(.paper) .paragraph:not(.expert-card__content *), .main-text, .help-form__text,
+  .storyAside__text, .storyAside__text-wrap, .stories__text,
+  .infrastructures__text-left, .infrastructures__text-right,
+  .infrastructures-card__text-left, .infrastructures-card__text-right,
+  .popular-requests__text, .nothing__text, .card-work__texts, [class*="-hero__text"],
+  .infra-plate__purpose, .infra-help-note, .satr-auth__lede, .satr-auth p, .person-card__position,
+  .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
+  .stats__label, .stats__source, .team__role
+):not(#_):not(#__) {
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-normal);
   letter-spacing: 0;
 }
 
@@ -76,7 +104,7 @@ button, input, select, textarea { font-family: inherit; }
   line-height: 1.55;
 }
 @media (max-width: 767px) {
-  :is(.hero__list-link, .hover--underline, .expert-card__tag, .infrastructures__text-left, .satr-float__label):not(.satr-chrome *):not(#_) { font-size: max(14px, 0.7778rem); }
+  :is(.hero__list-link, .hover--underline, .expert-card__tag, .infrastructures__text-left, .satr-float__label):not(.satr-chrome *):not(.search-field *):not(#_) { font-size: max(14px, 0.7778rem); }
   :is(.paragraph, p, li, .content) a:not(.satr-chrome *):not(#_) { font-size: max(14px, 1em); }
   a[href^="mailto:"]:not(.satr-chrome *):not(#_) { font-size: max(14px, 1em); }
 }
@@ -260,6 +288,8 @@ button, input, select, textarea { font-family: inherit; }
 .story .col-md-9 .footnote-ref a:not(#_) {
   display: inline; padding: 0 0.12em; text-decoration: none; line-height: 1; color: inherit; font-weight: 700;
 }
+/* Noto Serif is loaded in 400 only (decided 2026-12-01): a footnote number inside a heading stays 400 instead of a synthesised bold. */
+:is(h1, h2, h3, h4) .footnote-ref a:not(#_):not(#__) { font-weight: 400; }
 .story .col-md-9 .footnote-ref a:hover:not(#_), .story .col-md-9 .footnote-ref a:focus-visible:not(#_) { background: var(--color-yellow); }
 /* the page has a bar on top: the target must not hide under it */
 :is(.footnotes li, .footnote-ref a)[id] { scroll-margin-top: calc(68px + 2rem); }
@@ -351,9 +381,8 @@ button, input, select, textarea { font-family: inherit; }
 /* Buttons (.btn, black and white): one size everywhere, a step of the type scale. */
 .btn.btn.btn:not(.satr-chrome *):not(#_) { font-size: var(--step-md); }
 
-/* Research page: the lede and the card's author line follow the other pages (lede and links at reading size, text at md). */
+/* Research page: the lede follows the other pages (reading size); the card's author line is text at md, linked authors too. */
 .papers-hero__text.papers-hero__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
-a.research-card__author.research-card__author.research-card__author:not(.satr-chrome *):not(#_) { font-size: var(--step-read); line-height: 1.5; }
 .paper-card__text.paper-card__text:not(#_) { font-size: var(--step-md); line-height: 1.55; }
 
 /* Stories list: the card text at md (as on the research cards), the date at the fixed UI size (as the research card's date),
@@ -427,7 +456,11 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
 .infrastructure__sec-title.infrastructure__sec-title:not(#_), .person-card__position.person-card__position:not(#_) { font-size: var(--text-ui); line-height: 1.3; }
 .help-form__text.help-form__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
 .infra-plate__purpose.infra-plate__purpose:not(#_):not(#__), .infra-help-note.infra-help-note:not(#_):not(#__) { font-size: var(--text-ui); line-height: 1.55; } /* the plate's purpose and the help note: small text, 16px like the label */
-.column__err-text.column__err-text:not(#_), .column__counter.column__counter:not(#_) { font-size: max(14px, 0.7778rem); line-height: 1.4; }
+.column__err-text.column__err-text:not(#_), .column__counter.column__counter:not(#_) { font-size: var(--step-xs); line-height: 1.4; } /* small labels: --step-xs (14 to 15px), decided 2026-12-01. --step-xs, not --text-small: the 1920px override redeclares --step-xs on .page, and an alias on :root would not follow it */
+/* Big display sizes outside the scale (decided 2026-12-01): the 404 numerals have their own token; the live .font-small / .font-mini utilities are the 3xl / 2xl steps. */
+.errors__title.errors__title:not(#_) { font-size: var(--text-display-404); line-height: var(--text-display-404-lh); }
+.font-small.font-small:not(#_) { font-size: var(--step-3xl) !important; line-height: var(--step-3xl-lh) !important; }
+.font-mini.font-mini:not(#_) { font-size: var(--step-2xl) !important; line-height: var(--step-2xl-lh) !important; }
 .page.infrastructure { padding-bottom: 45px; } /* 51px of its own below the last line + 45 = the 96px gap before the footer, as on the lists */
 
 /* Infrastructure page: every running text is the story's body text (reading size, 1.55, a one-em gap between paragraphs). */
@@ -441,7 +474,6 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
     --step-xl: 1.8667rem; --step-2xl: 2.4rem; --step-3xl: 3.2rem; --step-name: 2.1333rem; --step-text2: 1.0667rem; --text-ui: 19.2px;
   }
   :is(.page.infrastructure, .page.infrastructures) :is(.tag, .expert-card__tag):not(.satr-chrome *):not(#_) { font-size: var(--step-md); }
-  .page.infrastructure :is(.column__err-text, .column__counter):not(#_) { font-size: var(--step-xs); }
 }
 
 /* The full name under the infrastructure title: a softer grey and closer to the title. */
@@ -451,6 +483,9 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
 /* Buttons: one height everywhere, 48px (the search buttons on the scientists and societies lists were already). The close cross, the filter chips and the gallery arrows are not buttons of this kind. */
 .btn:not(.help-form__btn-close):not(.research-filter__tag):not(.satr-chrome *):not(#_), .paper-card__link-btn:not(#_) { min-height: 48px; box-sizing: border-box; }
 .paper-card__btn.paper-card__btn:not(#_) { height: 48px; }
+/* A linked author is the same text as an author without a link. */
+a.research-card__author.research-card__author.research-card__author:not(.satr-chrome *):not(#_):not(#__):not(#___), .paper-card__text a.hover:not(#_):not(#__):not(#___) { font: inherit; letter-spacing: inherit; }
+.paper-card__link-btn.paper-card__link-btn:not(#_) { display: flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
 /* The full name under the title is the line of an expert's institution: 16px, black. */
 .infra-fullname.infra-fullname:not(#_):not(#__) { font-size: var(--text-ui); line-height: 1.4; color: var(--color-black); }
 .infra-fullname.infra-fullname:not(#_):not(#__) { margin-top: 12px; }
@@ -545,4 +580,17 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
 @media (min-width: 1920px) {
   .satr-float > :is(input, textarea):not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
   .satr-float > :is(input, textarea):placeholder-shown:not(:focus) + .satr-float__label:not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
+}
+
+/* Weights (decided 2026-12-01): IBM Plex Mono is loaded in 400 and 700 only, so a label set in Plex is 400, not Light.
+   The Light 300 weight belongs to e-Ukraine (the `text` role), where it is the only text weight. */
+.satr-float__label:is(.font-ukraine, .font-mono, .font-ui):not(#_),
+.popular-requests__text.popular-requests__text:not(#_),
+.loader__text.loader__text:not(#_) { font-weight: var(--font-weight-normal); }
+
+/* The amount ("Required amount" and the sum) stands at the right edge of the card on every card, from a tablet up. */
+@media (min-width: 768px) {
+  .infrastructures-card__right, .infrastructures__right { padding-left: 0; justify-content: flex-end; text-align: right; }
+  .infrastructures-card__right [class*="infrastructures__text-"], .infrastructures__right [class*="infrastructures__text-"], .infrastructures-card__text-right, .infrastructures-card__text-right p { text-align: right; }
+  .infrastructures-card__right { align-items: flex-end; }
 }
