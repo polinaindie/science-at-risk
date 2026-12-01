@@ -20,10 +20,10 @@ Components never name a font. They ask for a **role**; the role is defined once 
 | Role | Variable | Tailwind class (React) | Font | Use for |
 |---|---|---|---|---|
 | heading | `--font-heading` | `font-heading` | Noto Serif 400 | h1–h4, person names, big numbers, pull quotes |
-| text | `--font-text` (+ `--font-weight-text`) | `font-text` | e-Ukraine Light 300 | **only** the body of an article (stories, research articles) and the text typed into a field |
+| text | `--font-text` (+ `--font-weight-text`) | `font-text` | e-Ukraine Light 300 | **only** the body of an article (stories, research articles), the prose paragraphs of a scientist's page and of a society's page, and the text typed into a field |
 | ui | `--font-ui` | `font-ui` | IBM Plex Mono | everything else: nav, buttons, chips, tags, labels, breadcrumbs, dates, counts, card lines, ledes, descriptions, profile text, hints, errors |
 
-Rule of thumb (decided 2026-12-01): only an article's body and what the user types are `text`; every other line, however long, is `ui`.
+Rule of thumb (decided 2026-12-01): only an article's body, the prose paragraphs of a scientist's or a society's page, and what the user types are `text`; every other line is `ui`.
 The families themselves (`--font-serif`, `--font-ukraine`, `--font-mono`) are primitives: only `tokens.css` and the
 role definitions refer to them.
 

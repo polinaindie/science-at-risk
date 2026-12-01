@@ -111,7 +111,7 @@
 .type-stat { font-family: var(--type-stat-font); font-weight: var(--type-stat-weight); font-size: var(--type-stat-size); line-height: var(--type-stat-lh); letter-spacing: var(--type-stat-ls); }
 /* the 404 numerals only */
 .type-display-404 { font-family: var(--type-display-404-font); font-weight: var(--type-display-404-weight); font-size: var(--type-display-404-size); line-height: var(--type-display-404-lh); letter-spacing: var(--type-display-404-ls); }
-/* article body: story and research article text */
+/* article body and the prose of scientist and society pages: story and research article text, a scientist's research text and publications, a society's description */
 .type-text-read { font-family: var(--type-text-read-font); font-weight: var(--type-text-read-weight); font-size: var(--type-text-read-size); line-height: var(--type-text-read-lh); letter-spacing: var(--type-text-read-ls); }
 /* secondary article text: footnotes, notes and credit lines inside an article */
 .type-text-body { font-family: var(--type-text-body-font); font-weight: var(--type-text-body-weight); font-size: var(--type-text-body-size); line-height: var(--type-text-body-lh); letter-spacing: var(--type-text-body-ls); }

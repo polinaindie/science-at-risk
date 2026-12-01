@@ -21,7 +21,7 @@
 .scientific-societies .content li,
 .scientific-societies .content table {
     margin-bottom: var(--space-1);
-    font-family: var(--font-ui, "IBM Plex Mono", monospace);
+    font-family: var(--font-text, "IBM Plex Mono", monospace); /* the prose of a society page is e-Ukraine (decided 2026-12-01) */
     color: var(--color-black);
     font-weight: var(--font-weight-text);
     font-size: var(--text-ui);

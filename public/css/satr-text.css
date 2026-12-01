@@ -2,7 +2,8 @@
  * satr-text.css — the type roles applied to the static pages. Needs tokens.css linked first.
  *
  * Three roles (defined in tokens.css): heading = Noto Serif, ui = IBM Plex Mono, text = e-Ukraine. Since 2026-12-01 `text` is used only for
- * the body of an article (stories, research articles) and for the text typed into a field; everything else is `ui`.
+ * the body of an article (stories, research articles), the prose of a scientist's page and of a society's page, and for the text typed
+ * into a field; everything else is `ui`.
  *   - the page default is `ui`; only the article body and the typed text below are `text`;
  *   - sizes are NOT changed here, only the family, the weight and the tracking, so layouts keep their rhythm;
  *   - `:not(#_)` raises specificity above the page stylesheets (some of them nest three classes) without !important.
@@ -15,6 +16,7 @@ body { font-family: var(--font-ui); }
   .page.story :is(.paragraph, .story-lead),
   .page.paper :is(.paragraph, .paper-lead, .paper__section-text),
   .directions__text, /* About, "Directions of work": kept in e-Ukraine on purpose */
+  .page.expert :is(.expertParagraph, .expertParagraph--lead, .project-card__text), /* a scientist's research text and publications */
   input, textarea, select
 ):not(#_) {
   font-family: var(--font-text);
@@ -37,13 +39,13 @@ body { font-family: var(--font-ui); }
    article (stories and research articles) and for the text typed into a field, nothing else. Longer lines than a card line,
    so the tracking stays 0. */
 :is(
-  .page:not(.story):not(.paper) .paragraph, .main-text, .help-form__text, .project-card__text,
+  .page:not(.story):not(.paper) .paragraph, .main-text, .help-form__text,
   .story-card__text, .storyAside__text, .storyAside__text-wrap, .stories__text,
   .infrastructure__text, .infrastructure__sec-text,
   .infrastructures__text-left, .infrastructures__text-right,
   .infrastructures-card__text, .infrastructures-card__text-left, .infrastructures-card__text-right,
   .aside__lang-text, .popular-requests__text, .nothing__text, .card-work__texts, [class*="-hero__text"],
-  .expertParagraph, .infra-plate__purpose, .infra-help-note, .satr-auth__lede, .satr-auth p, .person-card__position,
+  .infra-plate__purpose, .infra-help-note, .satr-auth__lede, .satr-auth p, .person-card__position,
   .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
   .stats__label, .stats__source, .team__role
 ):not(#_):not(#__) {

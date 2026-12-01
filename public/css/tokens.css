@@ -91,8 +91,8 @@
   --font-sans: "e-Ukraine", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; /* [G] running text. Light 300 + Bold 700 only (@font-face above) */
   /* ---- FONT ROLES — the site has THREE families: Noto Serif, e-Ukraine and IBM Plex Mono. Components ask for a role, never a family. ----
        heading : Noto Serif, 400        h1-h4, names on cards, big numbers, pull quotes, block subtitles
-       text    : e-Ukraine Light, 300   ONLY the body of an article (stories, research articles) and the text typed into a
-                                        field. Nothing else is set in it (decided 2026-12-01). Bold inside = e-Ukraine 700.
+       text    : e-Ukraine Light, 300   ONLY the body of an article (stories, research articles), the prose of a scientist's page
+                                        and of a society's page, and the text typed into a field. Nothing else (decided 2026-12-01). Bold inside = e-Ukraine 700.
                                         e-Ukraine has no 400 cut: 300 and 700 only. Keep 16px minimum (18px for article body),
                                         line-height 1.5 minimum (1.65 for articles), tracking 0, lines of about 60-70 characters.
        ui      : IBM Plex Mono          everything else: nav, buttons, chips, tags, labels, breadcrumbs, dates, counts,
