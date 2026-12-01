@@ -14,6 +14,7 @@ body { font-family: var(--font-ui); }
 :is(
   .page.story :is(.paragraph, .story-lead),
   .page.paper :is(.paragraph, .paper-lead, .paper__section-text),
+  .directions__text, /* About, "Directions of work": kept in e-Ukraine on purpose */
   input, textarea, select
 ):not(#_) {
   font-family: var(--font-text);
@@ -44,7 +45,7 @@ body { font-family: var(--font-ui); }
   .aside__lang-text, .popular-requests__text, .nothing__text, .card-work__texts, [class*="-hero__text"],
   .expertParagraph, .infra-plate__purpose, .infra-help-note, .satr-auth__lede, .satr-auth p, .person-card__position,
   .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
-  .stats__label, .stats__source, .directions__text, .team__role
+  .stats__label, .stats__source, .team__role
 ):not(#_):not(#__) {
   font-family: var(--font-ui);
   font-weight: var(--font-weight-normal);
