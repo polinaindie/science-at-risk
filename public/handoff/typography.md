@@ -9,6 +9,8 @@
 | `public/handoff/typography.tokens.json` | resolved values (px at phone and desktop, families, weights, usage) for Hugo/Go |
 | `src/tokens/typography.generated.ts` | the same for React and the Storybook page *Foundations / Typography* |
 
+**Guard (pre-commit):** `scripts/check-type-tokens.mjs` (also `npm run type:check`) fails a commit that adds a hand-written font size (`font-size: 17px`, `text-[17px]`, `fontSize: 17`) or a family name (`font-family: "Noto Serif"`, `font-serif`, `font-mono`, `font-ukraine`) to a stylesheet or component. The 112 that already exist are recorded in `design/type-check-baseline.json`: nothing new may be added, and each one you remove can be locked in with `node scripts/check-type-tokens.mjs --update`. `node scripts/check-type-tokens.mjs --list` shows them all.
+
 A component asks for a style (`class="type-ui-meta"`) and never writes a size or a family. Change a value in the JSON, run `npm run type`.
 
 # Three roles

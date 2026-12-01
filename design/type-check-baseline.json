@@ -1,0 +1,31 @@
+{
+  "_note": "Type-token violations allowed today, per file. A commit may not raise a number; lower them and run `node scripts/check-type-tokens.mjs --update`.",
+  "total": 112,
+  "files": {
+    "public/css/pages/expert-entities.css": 1,
+    "public/css/pages/infrastructure-page.css": 6,
+    "public/css/pages/listing-hero.css": 8,
+    "public/css/pages/research-article.css": 2,
+    "public/css/pages/research-filter.css": 4,
+    "public/css/pages/search-field.css": 13,
+    "public/css/pages/society.css": 3,
+    "public/css/pages/stories-tags.css": 1,
+    "public/css/pages/story-footnotes.css": 1,
+    "public/css/pages/story-text.css": 5,
+    "public/css/satr-auth.css": 3,
+    "public/css/satr-components.css": 3,
+    "public/css/satr-squircle.css": 2,
+    "public/css/satr-text.css": 8,
+    "src/components/Auth/InvitationEmail.tsx": 11,
+    "src/components/Cabinet/Profile.tsx": 10,
+    "src/components/Colors/Colors.tsx": 1,
+    "src/components/ExpertAside/ExpertAside.tsx": 1,
+    "src/components/Gallery/Gallery.tsx": 1,
+    "src/components/SearchHero/SearchHero.tsx": 1,
+    "src/components/SiteHeader/SiteHeader.tsx": 7,
+    "src/sandbox/HomeHeroV4Final/HomeHeroV4Final.tsx": 15,
+    "src/sandbox/HomePageV6/HomePageV6.tsx": 1,
+    "src/sandbox/HomePageV6/HomeScientistsBlock.tsx": 3,
+    "src/styles/globals.css": 1
+  }
+}

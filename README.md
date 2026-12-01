@@ -26,7 +26,7 @@ The site is **this repository**, branch `typography-unify` (later `main`). Nothi
 | Edit | this repo: `src/` (React), `public/` (static pages, `public/css`, tokens in `public/css/tokens.css`) |
 | Run locally | `npm run dev` → **http://localhost:5173/** (the local twin of the published site) |
 | Published | https://polinaindie.github.io/science-at-risk/ (the `gh-pages` branch, built from the committed state by `npm run publish:pages`) |
-| Type library (sizes, families, styles) | `design/typography.json`, then `npm run type` |
+| Type library (sizes, families, styles) | `design/typography.json`, then `npm run type`; pre-commit refuses new hand-written sizes/families (`npm run type:check`) |
 | Design system / components | `npm run storybook` → http://localhost:6006/ |
 
 The published site and `localhost:5173` run the same code. There is no other local server to start: no `dist/` preview, no

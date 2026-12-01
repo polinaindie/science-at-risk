@@ -28,6 +28,7 @@ const run = (label, script, args = []) => {
 let ok = true;
 if (check) {
   ok = run('type library', 'build-type.mjs', ['--check']) && ok;
+  ok = run('type tokens (no new hand-written sizes or families)', 'check-type-tokens.mjs') && ok;
   ok = run('static pages (header, footer)', 'build-chrome.mjs', ['--check']) && ok;
   ok = run('hand-off specimens', 'build-handoff.mjs', ['--check']) && ok;
   ok = run('Hugo partials match React', 'verify-hugo-partials.mjs') && ok;

@@ -32,7 +32,7 @@ export function Typography({ sampleText = '', roles = 'all', width = 'desktop' }
     <div className="flex flex-col gap-16 bg-brand-white p-8 text-brand-black">
       {shown.map((role) => (
         <section key={role} aria-labelledby={`type-${role}`} className="flex flex-col gap-8">
-          <h2 id={`type-${role}`} className="font-ui text-[1.125rem] text-brand-muted">
+          <h2 id={`type-${role}`} className="type-ui-label text-brand-muted">
             {ROLE_TITLE[role]}
           </h2>
           <ul className="m-0 flex list-none flex-col gap-10 p-0">
@@ -42,11 +42,11 @@ export function Typography({ sampleText = '', roles = 'all', width = 'desktop' }
                 <li key={s.id} className="grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] md:gap-10">
                   <p className={`m-0 ${s.className}`}>{sampleText || s.id}</p>
                   <div>
-                    <p className="m-0 font-ui text-[1rem] text-brand-black">
+                    <p className="m-0 type-ui-chip text-brand-black">
                       <code>.{s.className}</code>
                     </p>
-                    <p className="m-0 mt-1 font-ui text-[0.875rem] text-brand-muted">{spec(s, width)}</p>
-                    <p className="m-0 mt-1 font-ui text-[0.875rem] text-brand-muted">{s.use}</p>
+                    <p className="m-0 mt-1 type-ui-small text-brand-muted">{spec(s, width)}</p>
+                    <p className="m-0 mt-1 type-ui-small text-brand-muted">{s.use}</p>
                   </div>
                 </li>
               ))}
@@ -54,10 +54,10 @@ export function Typography({ sampleText = '', roles = 'all', width = 'desktop' }
         </section>
       ))}
       <section aria-labelledby="type-decisions" className="flex flex-col gap-3">
-        <h2 id="type-decisions" className="font-ui text-[1.125rem] text-brand-muted">
+        <h2 id="type-decisions" className="type-ui-label text-brand-muted">
           Decisions
         </h2>
-        <ul className="m-0 list-disc pl-5 font-ui text-[0.875rem] text-brand-black">
+        <ul className="m-0 list-disc pl-5 type-ui-small text-brand-black">
           {typeDecisions.map((d) => (
             <li key={d}>{d}</li>
           ))}
