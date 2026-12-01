@@ -260,6 +260,8 @@ button, input, select, textarea { font-family: inherit; }
 .story .col-md-9 .footnote-ref a:not(#_) {
   display: inline; padding: 0 0.12em; text-decoration: none; line-height: 1; color: inherit; font-weight: 700;
 }
+/* Noto Serif is loaded in 400 only (decided 2026-12-01): a footnote number inside a heading stays 400 instead of a synthesised bold. */
+:is(h1, h2, h3, h4) .footnote-ref a:not(#_):not(#__) { font-weight: 400; }
 .story .col-md-9 .footnote-ref a:hover:not(#_), .story .col-md-9 .footnote-ref a:focus-visible:not(#_) { background: var(--color-yellow); }
 /* the page has a bar on top: the target must not hide under it */
 :is(.footnotes li, .footnote-ref a)[id] { scroll-margin-top: calc(68px + 2rem); }
