@@ -343,7 +343,7 @@ export function HomeScientistsBlock({
               className="items-end"
               render={(m) => (
                 <>
-                  <p className={`m-0 font-text text-brand-black ${fitTextClass}`}>{m.note}</p>
+                  <p className={`m-0 font-ui text-brand-black ${fitTextClass}`}>{m.note}</p>
                   <Link href={m.noteHref} className="mt-6">
                     {m.noteLinkLabel}
                   </Link>
