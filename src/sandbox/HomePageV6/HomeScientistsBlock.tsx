@@ -170,7 +170,7 @@ function PopularTags({ label, tags }: { label: string; tags: HomeScientistsTag[]
 
   return (
     <div ref={boxRef} className="max-w-full md:ml-auto" style={{ width }}>
-      <p className="mb-3 font-text text-text1-mobile text-brand-black md:text-[1rem] md:leading-[1.5rem]">
+      <p className="mb-3 font-ui text-text1-mobile text-brand-black md:text-[1rem] md:leading-[1.5rem]">
         {label}
       </p>
       <div ref={listRef} className="flex flex-wrap gap-2.5" role="list">
