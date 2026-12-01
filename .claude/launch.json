@@ -55,7 +55,7 @@
       "runtimeExecutable": "sh",
       "runtimeArgs": [
         "-c",
-        "python3 -m http.server \"$PORT\" --directory public"
+        "python3 scripts/serve-public.py \"$PORT\""
       ],
       "port": 8125,
       "autoPort": true
