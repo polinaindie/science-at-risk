@@ -35,7 +35,7 @@ STEPS = {
     "tab":  (20, 24, 28, 32, "normal"),
 }
 
-ROOT = 16  # px: what 1rem is on the page that reads the file (the static pages' old stylesheet sets html to 18px)
+ROOT = 18  # px: what 1rem is on the page that reads the file. Every page runs on html = 18px (React and static), so both outputs use 18.
 
 def rem(px): return f"{px / ROOT:.4f}".rstrip("0").rstrip(".") + "rem"
 
@@ -69,5 +69,5 @@ def build(path, root, note):
     print("ok", path, len(STEPS), "steps")
 
 
-build("public/css/type-scale.css", 16, "1rem = 16px here (the React app).")
+build("public/css/type-scale.css", 18, "1rem = 18px here too (the React app): both files give the same px, so a step is the same size on every page.")
 build("public/css/type-scale-static.css", 18, "1rem = 18px here: the static pages' main stylesheet sets html to 18px.")
