@@ -151,7 +151,7 @@
      popular requests -> edge of the block   56px (the main stylesheet gave 80)  40px on a phone
    Above the text the gap is the larger one, so the tabs, the field and the requests read as one group. */
 .search-hero ._searchScientists,
-.search-hero ._searchSocieties { margin-top: 32px; }
+.search-hero ._searchSocieties { margin-top: 1rem; } /* the home's mt-4 */
 @media (min-width: 768px) {
     /* the same gap as the home (mt-6 = 1.5rem): the raised hint (24px up) rises into it and stays clear of the tabs */
     .search-hero ._searchScientists,
