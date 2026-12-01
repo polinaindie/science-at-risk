@@ -10,14 +10,14 @@ const meta = {
     docs: {
       description: {
         component:
-          'Typography scale from Figma node 292:1454 (SAtR UI concept). Desktop and mobile sizes for H1–H3, Text 1–2, and Breadcrumbs.',
+          'The type library: three roles (heading, text, ui), 17 text styles, one fluid scale. Generated from design/typography.json; change the source, then run npm run type.',
       },
     },
   },
   argTypes: {
     sampleText: {
       control: 'text',
-      description: 'Override sample labels (defaults to style name: H1, H2, …)',
+      description: 'Override the sample text (defaults to the style name)',
     },
   },
 } satisfies Meta<typeof Typography>;
@@ -28,13 +28,13 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     sampleText: '',
-    columns: 'both',
+    width: 'desktop',
   },
 };
 
 export const Desktop: Story = {
   args: {
-    columns: ['desktop'],
+    width: 'desktop',
   },
   globals: {
     viewport: { value: 'desktop', isRotated: false },
@@ -43,7 +43,7 @@ export const Desktop: Story = {
 
 export const Mobile: Story = {
   args: {
-    columns: ['mobile'],
+    width: 'mobile',
   },
   globals: {
     viewport: { value: 'mobile', isRotated: false },
@@ -53,6 +53,6 @@ export const Mobile: Story = {
 export const CustomSample: Story = {
   args: {
     sampleText: 'Science at risk',
-    columns: 'both',
+    width: 'desktop',
   },
 };

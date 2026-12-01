@@ -1,4 +1,17 @@
-# Typography: three roles
+# Typography: one library
+
+**One source: `design/typography.json`** (families and weights, the fluid scale, 17 named text styles, decisions). `npm run type` generates everything from it, and `npm run sync -- --check` (the pre-commit hook) fails if anything is out of date:
+
+| Generated file | For |
+|---|---|
+| `public/css/type-scale.css`, `type-scale-static.css` | `--step-*` (size, `-lh`, `-ls`), identical, 1rem = 18px |
+| `public/css/type-styles.css` | one class per style, `.type-heading-1` … `.type-ui-breadcrumbs`, and `--type-<style>-font/-weight/-size/-lh/-ls` |
+| `public/handoff/typography.tokens.json` | resolved values (px at phone and desktop, families, weights, usage) for Hugo/Go |
+| `src/tokens/typography.generated.ts` | the same for React and the Storybook page *Foundations / Typography* |
+
+A component asks for a style (`class="type-ui-meta"`) and never writes a size or a family. Change a value in the JSON, run `npm run type`.
+
+# Three roles
 
 Components never name a font. They ask for a **role**; the role is defined once in `../css/tokens.css`.
 
