@@ -13,21 +13,30 @@ body { font-family: var(--font-ui); }
 :is(
   .paragraph, .story-lead, .paper-lead, .expertParagraph--lead,
   .main-text, .help-form__text, .project-card__text,
-  .expert-card__text, .expert-card__subtitle,
   .story-card__text, .storyAside__text, .storyAside__text-wrap, .stories__text,
   .infrastructure__text, .infrastructure__sec-text,
   .infrastructures__text-left, .infrastructures__text-right,
   .infrastructures-card__text, .infrastructures-card__text-left, .infrastructures-card__text-right,
-  .paper-card__text, .paper-card__right-text, .paper-aside__text,
-  .aside__lang-text, .popular-requests__text, .nothing__text, .list-card__text,
+  .aside__lang-text, .popular-requests__text, .nothing__text,
   .card-work__texts, [class*="-hero__text"], .expertParagraph, .infra-plate__purpose, .infra-help-note,
-  .satr-auth__lede, .satr-auth p, .person-card__position, .exp-place,
+  .satr-auth__lede, .satr-auth p, .person-card__position,
   .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
   input, textarea, select
 ):not(#_) {
   font-family: var(--font-text);
   font-weight: var(--font-weight-text);
   letter-spacing: 0;
+}
+
+/* Short lines in a card or a profile (institution, position, place, file type, authors) are `ui` (IBM Plex Mono), not running text
+   (decided 2026-12-01; library styles ui-meta / ui-small). Sizes stay; only the family, weight and tracking change. */
+:is(
+  .expert-card__text, .expert-card__subtitle, .paper-card__text, .paper-card__right-text, .paper-aside__text,
+  .list-card__text, .exp-place, .exp-pos, .aside-mini__line, .expert__affiliation, .research-card__author
+):not(#_):not(#__) {
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--tracking-tight);
 }
 
 /* Bold inside running text stays bold (IBM Plex Mono has a real 700). */

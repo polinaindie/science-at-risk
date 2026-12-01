@@ -112,7 +112,7 @@ export function TextField({
       )}
       <label
         htmlFor={fieldId}
-        className={`satr-float__label font-text ${disabled ? disabledText : muted}`}
+        className={`satr-float__label font-ui ${disabled ? disabledText : muted}`}
       >
         {label}
       </label>

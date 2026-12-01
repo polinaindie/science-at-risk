@@ -89,14 +89,14 @@ export function InfrastructuresCard({
                   {domain}
                 </Tag>
               ) : (
-                <p className="font-text text-text2-desktop">{domain}</p>
+                <p className="font-ui text-text2-desktop">{domain}</p>
               )}
             </div>
           ) : null}
           {amount ? (
             <div className="md:min-w-[140px] md:text-right">
               <p className={labelClass}>{amountLabel}</p>
-              <p className="font-text text-text2-desktop">{amount}</p>
+              <p className="font-ui text-text2-desktop">{amount}</p>
             </div>
           ) : null}
         </div>

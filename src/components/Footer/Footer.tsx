@@ -50,7 +50,7 @@ const partnersFor = (locale: FooterLocale): FooterPartner[] =>
  *  measure — the reference caps them at 280px so a supporter's full legal name
  *  breaks into a stack rather than running the width of the screen. */
 const RIGHT_TITLE =
-  'mb-4 max-w-[280px] font-ui text-h3-mobile text-white xl:max-w-[383px] xl:text-h3-desktop min-[1440px]:max-w-[280px]';
+  'mb-4 max-w-[280px] font-heading text-heading-3 text-white xl:max-w-[383px] min-[1440px]:max-w-[280px]';
 const RIGHT_LINK =
   'satr-hover-underline satr-hover-underline--white mt-4 block font-ui text-h3-mobile text-white no-underline xl:text-h3-desktop';
 
@@ -112,7 +112,7 @@ export function Footer({
               the grid — the fields stay a readable measure however wide the
               screen gets. */}
           <div className="w-full md:max-w-[360px] lg:max-w-[460px] xl:max-w-[486px] min-[1440px]:max-w-[530px]">
-            <p className="font-text text-h3-mobile text-white md:text-h3-desktop">{subtitle}</p>
+            <p className="font-heading text-heading-3 text-white">{subtitle}</p>
 
             <form className="mt-8" onSubmit={handleSubmit} noValidate>
               {/* Name and email share a line from `lg` up, as they do there. */}

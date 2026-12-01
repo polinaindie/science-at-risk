@@ -317,7 +317,7 @@ export function HomeScientistsBlock({
             />
             {/* Wraps rather than truncates: a reader who widens the letter
                 spacing still gets the whole label, not an ellipsis. */}
-            <span className="satr-float__label max-w-full font-text text-brand-muted">
+            <span className="satr-float__label max-w-full font-ui text-brand-muted">
               {mode.placeholder}
             </span>
           </label>

@@ -131,6 +131,10 @@
   --heading-2: var(--step-h2);        --heading-2-lh: var(--step-h2-lh);        --heading-2-ls: var(--step-h2-ls);
   --heading-3: var(--step-xl);        --heading-3-lh: var(--step-xl-lh);        --heading-3-ls: var(--step-xl-ls);
 
+  /* The header/footer components use the Tailwind utility text-heading-3, which reads these names; the React app defines them in
+     globals.css @theme, the static pages get them here (without them the footer subtitle fell back to the 18px chrome base). */
+  --text-heading-3: var(--heading-3);   --text-heading-3--line-height: var(--heading-3-lh);   --text-heading-3--letter-spacing: var(--heading-3-ls);
+
   /* ---- semantic text roles: component CSS uses these (size / line-height / tracking come as a trio) ---- */
   --text-h1: var(--step-h1);              --text-h1-lh: var(--step-h1-lh);           --text-h1-ls: var(--step-h1-ls);
   --text-h2: var(--step-h2);              --text-h2-lh: var(--step-h2-lh);           --text-h2-ls: var(--step-h2-ls);

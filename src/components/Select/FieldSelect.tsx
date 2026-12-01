@@ -45,7 +45,7 @@ export function FieldSelect({
 
   return (
     <div ref={root} className={`relative w-full ${className}`.trim()} onBlur={onBlur} onKeyDown={onKey}>
-      <span id={`${id}-label`} className="block font-text text-[length:calc(var(--step-read)*0.7778)] leading-[var(--step-read-lh)] text-brand-muted">
+      <span id={`${id}-label`} className="block font-ui text-[length:calc(var(--step-read)*0.7778)] leading-[var(--step-read-lh)] text-brand-muted">
         {label}
       </span>
       <button

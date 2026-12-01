@@ -69,7 +69,7 @@ export function PaperCard({
           ) : null}
         </div>
         <div className="flex items-start gap-4 md:w-3/12 md:justify-end">
-          <p className="font-text text-text2-desktop">{fileType}</p>
+          <p className="font-ui text-text2-desktop">{fileType}</p>
         </div>
       </div>
       <div className="absolute bottom-[26px] right-0 z-20 hidden gap-3 opacity-0 transition-opacity group-hover:opacity-100 md:flex">
