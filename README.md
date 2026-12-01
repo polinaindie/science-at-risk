@@ -17,12 +17,28 @@ npm run storybook
 
 Open [http://localhost:6006](http://localhost:6006).
 
+## One source of truth
+
+The site is **this repository**, branch `typography-unify` (later `main`). Nothing else is a copy to edit.
+
+| What | Where |
+|---|---|
+| Edit | this repo: `src/` (React), `public/` (static pages, `public/css`, tokens in `public/css/tokens.css`) |
+| Run locally | `npm run dev` → **http://localhost:5173/** (the local twin of the published site) |
+| Published | https://polinaindie.github.io/science-at-risk/ (the `gh-pages` branch, built from the committed state by `npm run publish:pages`) |
+| Design system / components | `npm run storybook` → http://localhost:6006/ |
+
+The published site and `localhost:5173` run the same code. There is no other local server to start: no `dist/` preview, no
+mirror, no `live-site/`. (They were removed on 2026-12-01 because an old build on another port showed outdated type sizes.)
+`~/Sartr/sartr-ui` is a different repo and is not the source of this site.
+
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
 | `npm run storybook` | Dev Storybook on port 6006 |
-| `npm run build-storybook` | Static build → `storybook-static/` |
+| `npm run build-storybook` | Static Storybook build (output is not kept in the repo) |
+| `npm run dev` | The site on port 5173 |
 | `npm run typecheck` | TypeScript check |
 
 ## Structure
@@ -36,17 +52,7 @@ public/
   fonts/          # IBM Plex Mono
   assets/ui/      # Figma exports (squircles, icons)
   assets/mirror/  # Sample photos for Storybook demos
-scienceatrisk.org/  # Full offline mirror of the live site
 ```
-
-## Browse the site mirror locally
-
-```bash
-cd scienceatrisk.org/scienceatrisk.org
-python3 -m http.server 8080
-```
-
-Then open [http://localhost:8080/](http://localhost:8080/).
 
 ## Foundations (Figma)
 
