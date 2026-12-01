@@ -1,0 +1,127 @@
+selector,family,weight,live_mobile,live_desktop,lh_mobile,lh_desktop,step,step_mobile,step_desktop,d_mobile,d_desktop
+.errors__title,,800,120.0,160.0,140.0,180.0,--step-h1,32,72,-88.0,-88.0
+.errors__main-title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.errors__title.small,,,40.0,72.0,44.0,82.0,--step-h1,32,72,-8.0,0.0
+.expert__header,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.footer__main-title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.info__title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.infrastructures-hero__title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.main-title--h1,,,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.pageStories__title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.paper__main-title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.papers-hero__title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.search-hero__title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.story__main-title,Noto Serif,400,32.0,72.0,38.0,76.0,--step-h1,32,72,0.0,0.0
+.infrastructure__header,Noto Serif,400,32.0,64.0,38.0,72.0,--step-h1,32,72,0.0,8.0
+.font-small,,,48.0,48.0,,54.0,--step-3xl,36,48,-12.0,0.0
+.expert-card__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.expertTitle--h2,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.font-mini,,,36.0,36.0,,42.0,--step-2xl,28,36,-8.0,0.0
+.header__center,Noto Serif,400,22.0,36.0,0.0,42.0,--step-h2,20,36,-2.0,0.0
+.heading--h2,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.help-form__title,Noto Serif,400,32.0,36.0,38.0,42.0,--step-2xl,28,36,-4.0,0.0
+.infrastructures-card__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.list-card__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.main-title--h2,,,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.nothing__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.paper-card__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.person-card__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.project-card__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.quote__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.stories__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.story-card__title,Noto Serif,400,20.0,36.0,28.0,42.0,--step-h2,20,36,0.0,0.0
+.heading--h3,Noto Serif,400,17.0,24.0,22.0,30.0,--step-h3,15,22,-2.0,-2.0
+.footer__subtitle,IBM Plex Mono,400,15.0,22.0,18.0,28.0,--step-h3,15,22,0.0,0.0
+.footer__title,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.header__lang-btn,,400,18.0,22.0,23.0,28.0,--step-lg,20,22,2.0,0.0
+.header__link,,400,22.0,22.0,28.0,28.0,--step-lg,20,22,-2.0,0.0
+.header__nav-link,,400,22.0,22.0,28.0,28.0,--step-lg,20,22,-2.0,0.0
+.help-form__text,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.hero__link-item,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.hero__list-link,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.hero__text,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.info__info-text,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.info__link,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.infrastructures-hero__text,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.main-text--monoBig,IBM Plex Mono,,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.main-text--ukraineBig,e-Ukraine,300,15.0,22.0,20.0,26.0,--step-h3,15,22,0.0,0.0
+.main-title--h3,,,15.0,22.0,20.0,28.0,--step-h3,15,22,0.0,0.0
+.pagination__next,,400,22.0,22.0,28.0,28.0,--step-lg,20,22,-2.0,0.0
+.pagination__numbers,,,16.0,22.0,0.0,0.0,--step-h3,15,22,-1.0,0.0
+.pagination__prev,,400,22.0,22.0,28.0,28.0,--step-lg,20,22,-2.0,0.0
+.papers-hero__text,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.search-hero__column input,e-Ukraine,300,15.0,22.0,20.0,26.0,--step-h3,15,22,0.0,0.0
+.search-hero__column label,,300,13.0,22.0,18.0,26.0,--step-h3,15,22,2.0,0.0
+.search__text,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.stories__navigation,IBM Plex Mono,400,15.0,22.0,18.0,26.0,--step-h3,15,22,0.0,0.0
+.heading--h4,IBM Plex Mono,400,18.0,20.0,24.0,30.0,--step-read,18,20,0.0,0.0
+.aside__item-link,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.aside__lang-text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.aside__link,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.aside__title,IBM Plex Mono,400,13.0,18.0,18.0,28.0,--step-text1,14,18,1.0,0.0
+.btn,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.data,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.errors__text,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.expert-card__subtitle,,400,15.0,18.0,20.0,28.0,--step-text1,14,18,-1.0,0.0
+.expert-card__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.expertParagraph,IBM Plex Mono,400,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.expertTitle.expertTitle--h4,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.footer__link,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.help__text,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.infrastructure__help,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.infrastructure__nav-btn,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.infrastructure__navigation,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.infrastructure__sec-text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.infrastructure__sec-title,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.infrastructure__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.infrastructures-card__right,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.infrastructures-card__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.infrastructures__header,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.infrastructures__text-left,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.infrastructures__text-right,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.link__item a,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.link__title,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.list-card__price,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.list-card__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.loader__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.main-text,,400,18.0,18.0,,28.0,--step-md,16,18,-2.0,0.0
+.main-text--mono,IBM Plex Mono,,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.main-text--ukraine,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.nothing__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.paper .paragraph,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.paper-aside__text,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.paper-card__right-text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.paper__section-text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.paper__section-title,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.person-card__link,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.person-card__position,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.popular-requests__tags,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.popular-requests__text,,400,16.0,18.0,22.0,26.0,--step-md,16,18,0.0,0.0
+.project-card__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.quote__name,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.quote__position,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.riskCustom-select__link,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.search-hero .input_filled + label,,,12.0,18.0,16.0,26.0,--step-text1,14,18,2.0,0.0
+.search-hero__column input:focus + label,,,12.0,18.0,16.0,26.0,--step-text1,14,18,2.0,0.0
+.stories__suptitle,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.stories__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.story .paragraph,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.story-card__data,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.story-card__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.storyAside__text,e-Ukraine,300,14.0,18.0,22.0,26.0,--step-text1,14,18,0.0,0.0
+.storyAside__title,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.storySlider__nav-btn,IBM Plex Mono,400,16.0,18.0,22.0,28.0,--step-md,16,18,0.0,0.0
+.tag,IBM Plex Mono,400,13.0,18.0,18.0,28.0,--step-text1,14,18,1.0,0.0
+body,IBM Plex Mono,400,18.0,18.0,,,--step-md,16,18,-2.0,0.0
+html,IBM Plex Mono,400,18.0,18.0,,,--step-md,16,18,-2.0,0.0
+.tag__number,,400,14.0,16.0,0.0,0.0,--step-text2,14,16,0.0,0.0
+.image__figcaption,IBM Plex Mono,400,14.0,14.0,20.0,20.0,--step-xs,14,15,0.0,1.0
+.storyAside__add-text,,400,14.0,14.0,20.0,20.0,--step-xs,14,15,0.0,1.0
+.breadcrumbs span,,400,12.0,12.0,16.0,16.0,--step-xs,14,15,2.0,3.0
+.breadcrumbs__divider,,400,12.0,12.0,16.0,16.0,--step-xs,14,15,2.0,3.0
+.breadcrumbs__link,,400,12.0,12.0,16.0,16.0,--step-xs,14,15,2.0,3.0
+.column .input_filled + label,,,12.0,12.0,16.0,16.0,--step-xs,14,15,2.0,3.0
+.column input:focus + label,,,12.0,12.0,16.0,16.0,--step-xs,14,15,2.0,3.0
+.column textarea:focus + label,,,12.0,12.0,16.0,16.0,--step-xs,14,15,2.0,3.0
+.column__counter,,,12.0,12.0,14.0,14.0,--step-xs,14,15,2.0,3.0
+.column__err-text,,,12.0,12.0,14.0,14.0,--step-xs,14,15,2.0,3.0
