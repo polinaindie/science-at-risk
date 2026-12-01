@@ -443,8 +443,8 @@
         "letterSpacing": "-0.03em"
       },
       "css": {
-        "size": "22px",
-        "lh": "28px",
+        "size": "1.2222rem",
+        "lh": "1.5556rem",
         "ls": "-0.03em"
       },
       "use": "header menu and pagination: 22px at every width"
@@ -531,8 +531,8 @@
         "letterSpacing": "-0.03em"
       },
       "css": {
-        "size": "16px",
-        "lh": "24px",
+        "size": "0.8889rem",
+        "lh": "1.3333rem",
         "ls": "-0.03em"
       },
       "use": "chips and tags"
@@ -575,8 +575,8 @@
         "letterSpacing": "-0.03em"
       },
       "css": {
-        "size": "14px",
-        "lh": "19.6px",
+        "size": "0.7778rem",
+        "lh": "1.0889rem",
         "ls": "-0.03em"
       },
       "use": "the breadcrumb trail: 14px at every width"
@@ -614,6 +614,7 @@
     "2026-12-01: e-Ukraine (role text) is used only for the body of an article and for typed field text; every other sentence, lede and description is ui (IBM Plex Mono).",
     "2026-12-01 (correction): the prose paragraphs of scientist (expert) pages and of society pages are e-Ukraine too, like articles; short lines on those pages (position, institution, place, tags, languages) stay ui.",
     "2026-12-01 (extension): e-Ukraine also on the descriptions of scientist, society, infrastructure and story cards, the authors line of research cards, and the prose of an institution (infrastructure) page; labels, tags, amounts and card lines stay ui.",
+    "2026-12-01: large desktops: the root grows from 18px at 1280px to 20.7px (+15%) at 1920px and stays; everything is in rem so text and line heights grow together, smoothly. The old +20% jump at 1920px (hand-written values) is gone.",
     "2026-12-01: footer block titles (\"The project is supported by:\", \"Responsible for project implementation:\") are small grey ui text; footer link names are underlined on every line they wrap to."
   ]
 }

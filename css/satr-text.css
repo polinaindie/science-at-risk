@@ -407,44 +407,9 @@ button, input, select, textarea { font-family: inherit; }
 /* Story headings run the width of the text and wrap only when they are longer than it (they were capped at 24em / 28em and balanced). */
 .story .col-md-9 :is(.heading--h2, .heading--h3):not(#_):not(#__) { max-width: var(--satr-measure); text-wrap: wrap; }
 
-/* Wide desktops (1920px and up): the type of the stories, research (list and articles) and the scientists list grows by a fifth, because the
-   scale stops at 1280px and the text looked small in a 1744px column. The values are the 1280px ones of the scale times 1.2 (1rem = 18px
-   here); they are set on the page, so the header and footer are not touched. */
-@media (min-width: 1920px) {
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card)) {
-    --step-xs: 1rem;        /* 18   (was 15) */
-    --step-sm: 1.0667rem;   /* 19.2 (16) */
-    --step-md: 1.2rem;      /* 21.6 (18) */
-    --step-read: 1.3333rem; /* 24   (20) */
-    --step-lg: 1.4667rem;   /* 26.4 (22) */
-    --step-xl: 1.8667rem;   /* 33.6 (28) */
-    --step-2xl: 2.4rem;     /* 43.2 (36) */
-    --step-3xl: 3.2rem;     /* 57.6 (48) */
-    --step-name: 2.1333rem; /* 38.4 (32) */
-    --step-text2: 1.0667rem;/* 19.2 (16) */
-    --text-ui: 19.2px;      /* (16) */
-  }
-}
-
-/* ...and the pieces that had a fixed size in the main stylesheet follow the same step up on a wide desktop. */
-@media (min-width: 1920px) {
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card)) .tag:not(.satr-chrome *):not(#_) { font-size: var(--step-md); }
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card)) .tag .tag__number:not(#_) { font-size: var(--text-ui); }
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card)) .expert-card__subtitle:not(#_) { font-size: var(--step-md); }
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card)) .expert-card__text:not(#_) { font-size: var(--step-xs); }
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card)) .expert-card__tag:not(.satr-chrome *):not(#_) { font-size: var(--step-md); }
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card)) .satr-float__label:not(.satr-chrome *):not(#_) { font-size: var(--step-lg); }
-}
-
 /* Gallery in an article: the photo, its caption, a rule, and Back / counter / Next under the rule. */
 .story .col-md-9 .infrastructure__slider-wrap .infra-caption:not(#_) { margin: 0.75em 0 1.25rem; }
 .story .col-md-9 .infrastructure__slider-wrap .infrastructure__navigation:not(#_) { margin-top: 0; padding-top: 0.75rem; border-top: 2px solid var(--color-black); }
-
-@media (min-width: 1920px) {
-  .page.papers .research-filter__tip:not(#_) { font-size: var(--text-ui); }
-  .page.papers .research-filter__status:not(#_), .page.paper .paper-aside__text:not(#_) { font-size: var(--step-md); }
-  .page.paper .mb-5:not(#_) { font-size: var(--text-ui); }
-}
 
 /* Infrastructures list: the lede at reading size, as on the research and societies lists. */
 .infrastructures-hero__text.infrastructures-hero__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
@@ -466,15 +431,6 @@ button, input, select, textarea { font-family: inherit; }
 /* Infrastructure page: every running text is the story's body text (reading size, 1.55, a one-em gap between paragraphs). */
 :is(.infrastructure__text, .infra-fullname, .infrastructure__sec-text):is(*, *):not(#_):not(#__) { font-size: var(--step-read); line-height: 1.55; }
 .infrastructure__text.infrastructure__text:not(#_) { margin-bottom: 1em; }
-
-/* 1920px and up: the infrastructure page and its list step up like the stories (same values as the block above). */
-@media (min-width: 1920px) {
-  :is(.page.infrastructure, .page.infrastructures) {
-    --step-xs: 1rem; --step-sm: 1.0667rem; --step-md: 1.2rem; --step-read: 1.3333rem; --step-lg: 1.4667rem;
-    --step-xl: 1.8667rem; --step-2xl: 2.4rem; --step-3xl: 3.2rem; --step-name: 2.1333rem; --step-text2: 1.0667rem; --text-ui: 19.2px;
-  }
-  :is(.page.infrastructure, .page.infrastructures) :is(.tag, .expert-card__tag):not(.satr-chrome *):not(#_) { font-size: var(--step-md); }
-}
 
 /* The full name under the infrastructure title: a softer grey and closer to the title. */
 .infra-fullname.infra-fullname:not(#_) { color: var(--color-grey-700); margin-top: 0; }
@@ -501,85 +457,10 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
 /* List page: the card's labels and amount sit in <p>, where the general paragraph rule (1.55) won over 1.3. */
 .infrastructures__text-left.infrastructures__text-left:not(#_):not(#__):not(#___), .infrastructures__text-right.infrastructures__text-right:not(#_):not(#__):not(#___), .infrastructures-card__text-right p:not(#_):not(#__):not(#___) { line-height: 1.3; }
 
-/* 1920px and up: the line heights of the scale grow with the sizes above. Without this the card titles (43px) kept the 1280px line of 42px,
-   the lines overlapped and the hover underline (drawn at the bottom of the text box) fell onto the next line. Values: the 1280px ones times 1.2. */
-@media (min-width: 1920px) {
-  :is(.page.story, .page.paper, .page.papers, .page:has(.expert-card), .page.infrastructure, .page.infrastructures) {
-    --step-xs-lh: 1.4667rem; --step-sm-lh: 1.7333rem; --step-md-lh: 1.8667rem; --step-read-lh: 2rem; --step-lg-lh: 1.8667rem;
-    --step-xl-lh: 2.2667rem; --step-2xl-lh: 2.8rem; --step-3xl-lh: 3.6rem; --step-name-lh: 2.5333rem; --step-text2-lh: 1.7333rem;
-  }
-}
-
 /* The contact and help-form buttons are 48px tall on every desktop width: the type and the padding change with the width (the
    border and a 28px line gave 49px from 1440px), the height does not. */
 .person-card__btn.btn:not(#_):not(#__), .help-form__submit.btn:not(#_):not(#__) {
   box-sizing: border-box; height: 48px; min-height: 48px; padding-top: 0; padding-bottom: 0; line-height: 1.2;
-}
-
-/* Every page, not only the stories, research and infrastructure ones: from 1920px the text of the scale grows by a fifth (the scale stops
-   at 1280px and the type looks small in a 1744px column). The values are the ones of the blocks above; they are set on the page, so the
-   header and footer are not touched. Page titles (h1-h3) keep their own scale, which is large already. */
-@media (min-width: 1920px) {
-  .page {
-    --step-xs: 1rem; --step-sm: 1.0667rem; --step-md: 1.2rem; --step-read: 1.3333rem; --step-lg: 1.4667rem;
-    --step-xl: 1.8667rem; --step-2xl: 2.4rem; --step-3xl: 3.2rem; --step-name: 2.1333rem; --step-text2: 1.0667rem; --text-ui: 19.2px;
-    --step-xs-lh: 1.4667rem; --step-sm-lh: 1.7333rem; --step-md-lh: 1.8667rem; --step-read-lh: 2rem; --step-lg-lh: 1.8667rem;
-    --step-xl-lh: 2.2667rem; --step-2xl-lh: 2.8rem; --step-3xl-lh: 3.6rem; --step-name-lh: 2.5333rem; --step-text2-lh: 1.7333rem;
-  }
-}
-
-/* The headings too: from 1920px the page's h1-h3 grow by a fifth with the rest (the 1440px+ values of the scale times 1.2). The roles that point at
-   the steps are declared again on the page, because a custom property is resolved where it is declared. */
-@media (min-width: 1920px) {
-  .page {
-    --step-h1: 4.8rem; --step-h1-lh: 5.0667rem; --step-h2: 2.4rem; --step-h2-lh: 2.8rem; --step-h3: 1.4667rem; --step-h3-lh: 1.8667rem;
-    --heading-1: var(--step-h1);
-    --heading-1-lh: var(--step-h1-lh);
-    --heading-1-ls: var(--step-h1-ls);
-    --heading-entity: var(--step-3xl);
-    --heading-entity-lh: var(--step-3xl-lh);
-    --heading-entity-ls: var(--step-3xl-ls);
-    --heading-2: var(--step-h2);
-    --heading-2-lh: var(--step-h2-lh);
-    --heading-2-ls: var(--step-h2-ls);
-    --heading-3: var(--step-xl);
-    --heading-3-lh: var(--step-xl-lh);
-    --heading-3-ls: var(--step-xl-ls);
-    --text-h1: var(--step-h1);
-    --text-h1-lh: var(--step-h1-lh);
-    --text-h1-ls: var(--step-h1-ls);
-    --text-h2: var(--step-h2);
-    --text-h2-lh: var(--step-h2-lh);
-    --text-h2-ls: var(--step-h2-ls);
-    --text-h3: var(--step-h3);
-    --text-h3-lh: var(--step-h3-lh);
-    --text-h3-ls: var(--step-h3-ls);
-    --text-name: var(--step-name);
-    --text-name-lh: var(--step-name-lh);
-    --text-name-ls: var(--step-name-ls);
-    --text-body: var(--step-md);
-    --text-body-lh: var(--step-md-lh);
-    --text-body-ls: var(--step-md-ls);
-    --text-small: var(--step-xs);
-    --text-small-lh: var(--step-xs-lh);
-    --text-small-ls: var(--step-xs-ls);
-    --text-label: var(--step-text1);
-    --text-label-lh: var(--step-text1-lh);
-    --text-label-ls: var(--step-text1-ls);
-    --text-breadcrumbs: var(--step-text2);
-    --text-button: var(--step-md);
-    --text-button-lh: var(--step-md-lh);
-    --text-button-ls: var(--step-md-ls);
-    --text-field: var(--step-md);
-    --text-field-lh: var(--step-md-lh);
-  }
-}
-
-/* Fields of the forms (login, contact, help): the typed text and the resting hint are 18px and grow by a fifth from 1920px, with the rest of the text.
-   The search fields have their own sizes (css/pages/search-field.css). */
-@media (min-width: 1920px) {
-  .satr-float > :is(input, textarea):not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
-  .satr-float > :is(input, textarea):placeholder-shown:not(:focus) + .satr-float__label:not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
 }
 
 /* Weights (decided 2026-12-01): IBM Plex Mono is loaded in 400 and 700 only, so a label set in Plex is 400, not Light.

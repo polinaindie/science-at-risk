@@ -57,8 +57,8 @@
   --type-field-value-ls: var(--step-read-ls);
   --type-ui-nav-font: var(--font-ui);
   --type-ui-nav-weight: 400;
-  --type-ui-nav-size: 22px;
-  --type-ui-nav-lh: 28px;
+  --type-ui-nav-size: 1.2222rem;
+  --type-ui-nav-lh: 1.5556rem;
   --type-ui-nav-ls: -0.03em;
   --type-ui-button-font: var(--font-ui);
   --type-ui-button-weight: 400;
@@ -77,8 +77,8 @@
   --type-ui-meta-ls: -0.03em;
   --type-ui-chip-font: var(--font-ui);
   --type-ui-chip-weight: 400;
-  --type-ui-chip-size: 16px;
-  --type-ui-chip-lh: 24px;
+  --type-ui-chip-size: 0.8889rem;
+  --type-ui-chip-lh: 1.3333rem;
   --type-ui-chip-ls: -0.03em;
   --type-ui-small-font: var(--font-ui);
   --type-ui-small-weight: 400;
@@ -87,8 +87,8 @@
   --type-ui-small-ls: -0.03em;
   --type-ui-breadcrumbs-font: var(--font-ui);
   --type-ui-breadcrumbs-weight: 400;
-  --type-ui-breadcrumbs-size: 14px;
-  --type-ui-breadcrumbs-lh: 19.6px;
+  --type-ui-breadcrumbs-size: 0.7778rem;
+  --type-ui-breadcrumbs-lh: 1.0889rem;
   --type-ui-breadcrumbs-ls: -0.03em;
   --type-ui-text-font: var(--font-ui);
   --type-ui-text-weight: 400;

@@ -142,15 +142,15 @@
   --text-body: var(--step-md);            --text-body-lh: var(--step-md-lh);         --text-body-ls: var(--step-md-ls);
   --text-small: var(--step-xs);           --text-small-lh: var(--step-xs-lh);        --text-small-ls: var(--step-xs-ls);
   --text-label: var(--step-text1);        --text-label-lh: var(--step-text1-lh);     --text-label-ls: var(--step-text1-ls);
-  --text-breadcrumbs: 14px;               --text-breadcrumbs-lh: 1.4;               --text-breadcrumbs-ls: -0.03em;  /* 14px at every width, same as the React site (globals.css --text-breadcrumbs). The live site has 12px; decided 2026-12-01: no 12px step */
-  --text-nav: 22px;                       --text-nav-lh: 28px;                       --text-nav-ls: -0.03em;          /* header menu and pagination: 22px at every width, as on the live site (decided 2026-12-01) */
+  --text-breadcrumbs: 0.7778rem;               --text-breadcrumbs-lh: 1.4;               --text-breadcrumbs-ls: -0.03em;  /* 14px at every width, same as the React site (globals.css --text-breadcrumbs). The live site has 12px; decided 2026-12-01: no 12px step */
+  --text-nav: 1.2222rem;                       --text-nav-lh: 1.5556rem;                       --text-nav-ls: -0.03em;          /* header menu and pagination: 22px at every width, as on the live site (decided 2026-12-01) */
   /* ---- display sizes outside the scale (decided 2026-12-01): the live site's .font-small 48px and .font-mini 36px map to --step-3xl and --step-2xl; the 404 numerals get their own token ---- */
   --text-display-404: clamp(6.6667rem, 5.7435rem + 4.42vw, 8.8889rem);   --text-display-404-lh: clamp(7.7778rem, 6.8566rem + 4.42vw, 10rem);   /* 120 to 160px (live .errors__title) */
   --text-button: var(--step-md);          --text-button-lh: var(--step-md-lh);       --text-button-ls: var(--step-md-ls);
   --text-field: var(--step-md);           --text-field-lh: var(--step-md-lh);        --text-field-ls: 0;              /* typed text in an input */
   --text-chip: 0.8889rem;                 --text-chip-lh: 1.3333rem;                 /* [P] 16px chips (research-filter, stories-tags) */
   --text-chip-count: 0.7778rem;                                                      /* [P] 14px count inside a chip */
-  --text-ui: 16px;                        /* fixed 16px for secondary UI text: lede, alert, link, aside, project-card text, quote position. px on purpose: same size under the 16px (React) and 18px (static) root */
+  --text-ui: 0.8889rem;                  /* 16px (grows with the root on large desktops) for secondary UI text: lede, alert, link, aside, project-card text, quote position. px on purpose: same size under the 16px (React) and 18px (static) root */
 --text-prose: 1rem;                     --text-prose-lh: 1.65;                     /* [P] story-text: 18px/1.65 article body */
   --text-prose-h2: 1.4444rem;             --text-prose-h2-lh: 1.25;                  /* [P] 26px; 30px from 768px (see prose.css) */
   --text-prose-h3: 1.25rem;               --text-prose-h3-lh: 1.3;                   /* [P] 22.5px; 24px from 768px */
