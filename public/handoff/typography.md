@@ -20,8 +20,8 @@ Components never name a font. They ask for a **role**; the role is defined once 
 | Role | Variable | Tailwind class (React) | Font | Use for |
 |---|---|---|---|---|
 | heading | `--font-heading` | `font-heading` | Noto Serif 400 | h1–h4, person names, big numbers, pull quotes |
-| text | `--font-text` (+ `--font-weight-text`) | `font-text` | e-Ukraine Light 300 | **only** the body of an article (stories, research articles), the prose paragraphs of a scientist's page and of a society's page, and the text typed into a field |
-| ui | `--font-ui` | `font-ui` | IBM Plex Mono | everything else: nav, buttons, chips, tags, labels, breadcrumbs, dates, counts, card lines, ledes, descriptions, profile text, hints, errors |
+| text | `--font-text` (+ `--font-weight-text`) | `font-text` | e-Ukraine Light 300 | **only** the body of an article (stories, research articles), the prose paragraphs of a scientist's, a society's and an institution's page, the descriptions on scientist / society / infrastructure / story cards and the authors line of research cards, and the text typed into a field |
+| ui | `--font-ui` | `font-ui` | IBM Plex Mono | everything else: nav, buttons, chips, tags, labels, breadcrumbs, dates, counts, amounts, short card lines, ledes, profile text, hints, errors, footer block titles |
 
 Rule of thumb (decided 2026-12-01): only an article's body, the prose paragraphs of a scientist's or a society's page, and what the user types are `text`; every other line is `ui`.
 The families themselves (`--font-serif`, `--font-ukraine`, `--font-mono`) are primitives: only `tokens.css` and the

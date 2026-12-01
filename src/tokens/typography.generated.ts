@@ -138,5 +138,7 @@ export const typeDecisions: string[] = [
   "2026-12-01: breadcrumbs 14px fixed; header menu and pagination 22px fixed; 404 numerals have their own display token.",
   "2026-12-01: the Home deck keeps its --satr-fit scaling, so Home sizes can be fractional on screen.",
   "2026-12-01: e-Ukraine (role text) is used only for the body of an article and for typed field text; every other sentence, lede and description is ui (IBM Plex Mono).",
-  "2026-12-01 (correction): the prose paragraphs of scientist (expert) pages and of society pages are e-Ukraine too, like articles; short lines on those pages (position, institution, place, tags, languages) stay ui."
+  "2026-12-01 (correction): the prose paragraphs of scientist (expert) pages and of society pages are e-Ukraine too, like articles; short lines on those pages (position, institution, place, tags, languages) stay ui.",
+  "2026-12-01 (extension): e-Ukraine also on the descriptions of scientist, society, infrastructure and story cards, the authors line of research cards, and the prose of an institution (infrastructure) page; labels, tags, amounts and card lines stay ui.",
+  "2026-12-01: footer block titles (\"The project is supported by:\", \"Responsible for project implementation:\") are small grey ui text; footer link names are underlined on every line they wrap to."
 ];

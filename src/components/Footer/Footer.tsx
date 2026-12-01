@@ -50,9 +50,12 @@ const partnersFor = (locale: FooterLocale): FooterPartner[] =>
  *  measure — the reference caps them at 280px so a supporter's full legal name
  *  breaks into a stack rather than running the width of the screen. */
 const RIGHT_TITLE =
-  'mb-4 max-w-[280px] font-heading text-heading-3 text-white xl:max-w-[383px] min-[1440px]:max-w-[280px]';
+  'mb-4 max-w-[280px] font-ui text-(length:--text-ui) leading-[1.5] text-white/60 xl:max-w-[383px] min-[1440px]:max-w-[280px]';
 const RIGHT_LINK =
-  'satr-hover-underline satr-hover-underline--white mt-4 block font-ui text-h3-mobile text-white no-underline xl:text-h3-desktop';
+  'group mt-4 block font-ui text-h3-mobile text-white no-underline xl:text-h3-desktop';
+/* The underline sits on an inline span, so a name that wraps is underlined on every line (a block would underline the last line only). */
+const RIGHT_LINK_TEXT =
+  'satr-hover-underline satr-hover-underline--white group-hover:[background-size:100%_var(--satr-ul,1px)]';
 
 /**
  * The foot of the page, as scienceatrisk.org has it: the ask across the top,
@@ -188,7 +191,7 @@ export function Footer({
                   rel="nofollow noopener noreferrer"
                   className={RIGHT_LINK}
                 >
-                  {partner.label}
+                  <span className={RIGHT_LINK_TEXT}>{partner.label}</span>
                 </a>
               ))}
             </div>
@@ -201,7 +204,7 @@ export function Footer({
                 rel="nofollow noopener noreferrer"
                 className={RIGHT_LINK}
               >
-                {implementerLabel}
+                <span className={RIGHT_LINK_TEXT}>{implementerLabel}</span>
               </a>
             </div>
           </div>
