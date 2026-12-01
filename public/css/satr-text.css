@@ -18,7 +18,9 @@ body { font-family: var(--font-ui); }
   .directions__text, /* About, "Directions of work": kept in e-Ukraine on purpose */
   .page.expert :is(.expertParagraph, .expertParagraph--lead, .project-card__text, .aside__lang-text), /* a scientist's research text, publications and working languages */
   .expert-card__content .paragraph, /* the description on a scientist's card */
-  .page:has(._searchSocieties) .infrastructures-card__text, /* the description on a society's card */
+  .story-card__text, /* the description on a story's card */
+  .infrastructures-card__text, /* the description on a society's and an infrastructure's card */
+  .infrastructure__text, .infrastructure__sec-text, /* the prose on an institution's page */
   input, textarea, select
 ):not(#_) {
   font-family: var(--font-text);
@@ -42,10 +44,9 @@ body { font-family: var(--font-ui); }
    so the tracking stays 0. */
 :is(
   .page:not(.story):not(.paper) .paragraph:not(.expert-card__content *), .main-text, .help-form__text,
-  .story-card__text, .storyAside__text, .storyAside__text-wrap, .stories__text,
-  .infrastructure__text, .infrastructure__sec-text,
+  .storyAside__text, .storyAside__text-wrap, .stories__text,
   .infrastructures__text-left, .infrastructures__text-right,
-  .page:not(:has(._searchSocieties)) .infrastructures-card__text, .infrastructures-card__text-left, .infrastructures-card__text-right,
+  .infrastructures-card__text-left, .infrastructures-card__text-right,
   .popular-requests__text, .nothing__text, .card-work__texts, [class*="-hero__text"],
   .infra-plate__purpose, .infra-help-note, .satr-auth__lede, .satr-auth p, .person-card__position,
   .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
@@ -379,9 +380,8 @@ button, input, select, textarea { font-family: inherit; }
 /* Buttons (.btn, black and white): one size everywhere, a step of the type scale. */
 .btn.btn.btn:not(.satr-chrome *):not(#_) { font-size: var(--step-md); }
 
-/* Research page: the lede and the card's author line follow the other pages (lede and links at reading size, text at md). */
+/* Research page: the lede follows the other pages (reading size); the card's author line is text at md, linked authors too. */
 .papers-hero__text.papers-hero__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
-a.research-card__author.research-card__author.research-card__author:not(.satr-chrome *):not(#_) { font-size: var(--step-read); line-height: 1.5; }
 .paper-card__text.paper-card__text:not(#_) { font-size: var(--step-md); line-height: 1.55; }
 
 /* Stories list: the card text at md (as on the research cards), the date at the fixed UI size (as the research card's date),
@@ -482,6 +482,9 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
 /* Buttons: one height everywhere, 48px (the search buttons on the scientists and societies lists were already). The close cross, the filter chips and the gallery arrows are not buttons of this kind. */
 .btn:not(.help-form__btn-close):not(.research-filter__tag):not(.satr-chrome *):not(#_), .paper-card__link-btn:not(#_) { min-height: 48px; box-sizing: border-box; }
 .paper-card__btn.paper-card__btn:not(#_) { height: 48px; }
+/* A linked author is the same text as an author without a link. */
+a.research-card__author.research-card__author.research-card__author:not(.satr-chrome *):not(#_), .paper-card__text a.hover:not(#_) { font: inherit; letter-spacing: inherit; }
+.paper-card__link-btn.paper-card__link-btn:not(#_) { display: flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
 /* The full name under the title is the line of an expert's institution: 16px, black. */
 .infra-fullname.infra-fullname:not(#_):not(#__) { font-size: var(--text-ui); line-height: 1.4; color: var(--color-black); }
 .infra-fullname.infra-fullname:not(#_):not(#__) { margin-top: 12px; }
@@ -583,3 +586,10 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
 .satr-float__label:is(.font-ukraine, .font-mono, .font-ui):not(#_),
 .popular-requests__text.popular-requests__text:not(#_),
 .loader__text.loader__text:not(#_) { font-weight: var(--font-weight-normal); }
+
+/* The amount ("Required amount" and the sum) stands at the right edge of the card on every card, from a tablet up. */
+@media (min-width: 768px) {
+  .infrastructures-card__right, .infrastructures__right { padding-left: 0; justify-content: flex-end; text-align: right; }
+  .infrastructures-card__right [class*="infrastructures__text-"], .infrastructures__right [class*="infrastructures__text-"], .infrastructures-card__text-right, .infrastructures-card__text-right p { text-align: right; }
+  .infrastructures-card__right { align-items: flex-end; }
+}

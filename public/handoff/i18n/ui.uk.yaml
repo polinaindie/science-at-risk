@@ -383,4 +383,4 @@ auth.email.link_fallback: "Якщо кнопка не працює, скопію
 auth.email.not_you: "Якщо ви не просили цього листа, просто проігноруйте його. Нічого не зміниться, а без пароля ніхто не зможе увійти."
 auth.email.signature: "Команда Science At Risk"
 auth.email.footer: "Science At Risk! Допомога українським вченим, які постраждали від війни."
-reconstruction.fundraising_note: "Проєкт Science at Risk не збирає кошти та не несе відповідальності за збори, які організовують наукові установи. Ми допомагаємо встановити зв’язок з установами, що потребують підтримки. Щоб допомогти, звертайтеся до них напряму."  # disclaimer on the reconstruction list and every institution page
+reconstruction.fundraising_note: "Ми не збираємо кошти. Щоб допомогти, зверніться до установи."  # disclaimer on the reconstruction list and every institution page
