@@ -71,7 +71,7 @@ export function ExpertCard({
             <p className="mb-4 font-ui text-h3-mobile md:text-text1-desktop">{subtitle}</p>
           ) : null}
           {organization ? (
-            <p className="mb-2 font-ui text-text2-mobile md:text-text2-desktop">
+            <p className="mb-2 font-ui text-[length:var(--step-xs)] leading-[var(--step-xs-lh)] tracking-[-0.03em]">
               {organization}
             </p>
           ) : null}

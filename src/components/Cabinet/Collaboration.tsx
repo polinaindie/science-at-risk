@@ -43,7 +43,7 @@ export function MatchCard({
             <p className="mt-3 font-ui text-h3-mobile md:text-text1-desktop">
               {scientist.subtitle}
             </p>
-            <p className="mt-2 font-ui text-text2-mobile md:text-text2-desktop">
+            <p className="mt-2 font-ui text-[length:var(--step-xs)] leading-[var(--step-xs-lh)] tracking-[-0.03em]">
               {scientist.organization}
             </p>
 

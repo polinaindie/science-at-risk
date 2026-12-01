@@ -38,10 +38,12 @@ import { societies, societyBySlug, societyName } from './societies';
 
 /** Every heading inside the profile, left column and right: 24px. */
 const H4 = 'font-heading font-normal text-[length:var(--st-h2)] leading-[var(--st-h2-lh)] tracking-[-0.02em]';
-/** The site's running text on an expert's page: IBM Plex Mono, 16 on a phone and 18 above. */
-const SITE_P = 'font-ui text-[length:var(--st-read)] leading-[var(--st-read-lh)]';
-/** The small text in the site's project and publication cards: IBM Plex Mono, 15. */
-const SITE_SMALL = 'font-ui text-[length:var(--text-ui)] leading-[1.55]';
+/** The prose of an expert's page (languages, research field, duties): e-Ukraine, as on the site's scientist page. */
+const SITE_P = 'font-text font-light text-[length:var(--st-read)] leading-[1.55]';
+/** The text in the site's project and publication cards (description, citation, role): e-Ukraine, as on the site. */
+const SITE_SMALL = 'font-text font-light text-[length:var(--text-ui)] leading-[1.55]';
+/** A short list line (the societies): IBM Plex Mono. */
+const SITE_LINE = 'font-ui text-[length:var(--text-ui)] leading-[1.55]';
 /** A project's or publication's title: serif, 20 on a phone and 22 above. */
 const CARD_TITLE = 'm-0 font-heading font-normal text-[length:var(--st-xl)] leading-[var(--st-xl-lh)]';
 /** The post is IBM Plex Mono 16, the place it belongs to is IBM Plex Mono: the same on every profile. */
@@ -586,7 +588,7 @@ export function ProfileView({
             return (
               <Section title={t.headings.societies} action={change('societies', sec('societies'), mine.length > 0)}>
                 {mine.length ? (
-                  <ul className={`m-0 list-none p-0 ${SITE_SMALL}`}>
+                  <ul className={`m-0 list-none p-0 ${SITE_LINE}`}>
                     {mine.map((x, i) => (
                       <li key={x.slug} className="inline">
                         <a
