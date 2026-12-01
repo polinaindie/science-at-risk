@@ -103,9 +103,10 @@
   --font-text: var(--font-sans);
   --font-ui: var(--font-mono);
   --font-weight-text: var(--font-weight-light);                       /* e-Ukraine Light: the running-text weight */
-  --font-weight-light: 300;                                         /* IBM Plex Mono body, field text, IBM Plex labels */
-  --font-weight-normal: 400;                                        /* everything else */
-  --font-weight-bold: 700;                                          /* strong, "!" marks, IBM Plex Mono */
+  /* Weights (decided 2026-12-01): IBM Plex Mono 400 and 700 only; Noto Serif 400; e-Ukraine 300 (text) and 700 (strong). No 500, and no 300 on Plex. */
+  --font-weight-light: 300;                                         /* e-Ukraine only: the running-text weight (Plex Mono has no 300 any more) */
+  --font-weight-normal: 400;                                        /* IBM Plex Mono (ui), Noto Serif (headings) */
+  --font-weight-bold: 700;                                          /* strong, "!" marks, in IBM Plex Mono or e-Ukraine */
   --tracking-tight: -0.03em;                                        /* [G] mono text and h3 */
   --tracking-display: -0.02em;                                      /* [G] serif headings */
   --tracking-normal: 0;

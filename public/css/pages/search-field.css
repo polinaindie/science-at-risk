@@ -70,7 +70,7 @@
     pointer-events: none;
     font-family: var(--font-ui, "IBM Plex Mono", monospace);
     font-size: 0.7222rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1rem;
     color: var(--color-grey-700); /* the live site's 40% black is 2.6:1 on this blue; this is the lightest grey that reaches AA */
     transition: 0.5s;

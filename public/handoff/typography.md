@@ -45,8 +45,9 @@ Known exception: an infrastructure page with a very long name keeps its `font-mi
 
 ## Weights
 
-`text` has one weight, Light 300 (the only IBM Plex Mono file shipped, see open question 26), and Bold 700 for `strong`.
-`heading` is 400. `ui` uses 400 and 500 (tabs) and 300 for field labels.
+Decided 2026-12-01: **IBM Plex Mono is loaded in 400 and 700 only** (Google Fonts link `wght@400;700`; there is no 300 or 500).
+`text` is e-Ukraine Light 300 (its only text weight) with Bold 700 for `strong`. `heading` is Noto Serif 400. `ui` is IBM Plex Mono 400: the
+tabs (Scientists / Societies) and the field labels, which used 500 and 300, are 400 now; bold is 700.
 
 ## One size scale (updated 2026-11-25)
 

@@ -248,7 +248,7 @@ export function SettingsScreen({ locale, email, onChangePassword, onChangeEmail,
       <Block title={t.delete.title} text={t.delete.text} last>
         {deleted ? (
           <p role="status" className="max-w-[620px] bg-brand-accent-yellow px-4 py-3 font-text text-text2-mobile">
-            <strong className="font-medium">{t.delete.doneTitle}.</strong> {t.delete.doneText}
+            <strong className="font-bold">{t.delete.doneTitle}.</strong> {t.delete.doneText}
           </p>
         ) : (
           <Button variant="bordered" className="satr-squircle--danger" onClick={() => setAsk(true)}>

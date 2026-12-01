@@ -320,7 +320,7 @@ export function HomeHeroV4Final({
   const step = (by: number) => setIndex((i) => (i + by + stories.length) % stories.length);
 
   const current = (
-    <span className="font-medium underline underline-offset-4">{isUk ? 'УКР' : 'ENG'}</span>
+    <span className="font-bold underline underline-offset-4">{isUk ? 'УКР' : 'ENG'}</span>
   );
   const other = (
     <a href={localeHref} className={`satr-hover-underline text-brand-black no-underline ${focusRing}`}>

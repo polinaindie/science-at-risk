@@ -549,3 +549,9 @@ a.research-card__author.research-card__author.research-card__author:not(.satr-ch
   .satr-float > :is(input, textarea):not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
   .satr-float > :is(input, textarea):placeholder-shown:not(:focus) + .satr-float__label:not(.search-field *):not(#_):not(#__) { font-size: 1.2rem; line-height: 1.7333rem; }
 }
+
+/* Weights (decided 2026-12-01): IBM Plex Mono is loaded in 400 and 700 only, so a label set in Plex is 400, not Light.
+   The Light 300 weight belongs to e-Ukraine (the `text` role), where it is the only text weight. */
+.satr-float__label:is(.font-ukraine, .font-mono, .font-ui):not(#_),
+.popular-requests__text.popular-requests__text:not(#_),
+.loader__text.loader__text:not(#_) { font-weight: var(--font-weight-normal); }

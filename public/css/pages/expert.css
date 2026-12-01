@@ -147,7 +147,7 @@
     font-weight: 400;
 }
 
-/* IBM Plex Mono ships Light (300) and Bold (700) only; its 400 file does not load, so 400 renders heavy. */
+/* Running text: e-Ukraine Light 300 (the role `text`). IBM Plex Mono is loaded in 400 and 700 only. */
 .project-card__text {
     font-size: var(--text-ui);
     font-weight: 300;
