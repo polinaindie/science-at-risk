@@ -66,7 +66,7 @@ export const typeStyles: TypeStyle[] = [
     id: "text-read", role: "text", font: "e-Ukraine", weight: 300, step: "read",
     mobile: { size: 18, lineHeight: 28, letterSpacing: "0" },
     desktop: { size: 20, lineHeight: 30, letterSpacing: "0" },
-    use: "article body: story and research article text", className: "type-text-read",
+    use: "article body and the prose of scientist and society pages: story and research article text, a scientist's research text and publications, a society's description", className: "type-text-read",
   },
   {
     id: "text-body", role: "text", font: "e-Ukraine", weight: 300, step: "md",
@@ -137,5 +137,6 @@ export const typeDecisions: string[] = [
   "2026-12-01: big statistic numbers are Noto Serif (stat); sub-headings and block subtitles are Noto Serif (heading-3), not Plex.",
   "2026-12-01: breadcrumbs 14px fixed; header menu and pagination 22px fixed; 404 numerals have their own display token.",
   "2026-12-01: the Home deck keeps its --satr-fit scaling, so Home sizes can be fractional on screen.",
-  "2026-12-01: e-Ukraine (role text) is used only for the body of an article and for typed field text; every other sentence, lede and description is ui (IBM Plex Mono)."
+  "2026-12-01: e-Ukraine (role text) is used only for the body of an article and for typed field text; every other sentence, lede and description is ui (IBM Plex Mono).",
+  "2026-12-01 (correction): the prose paragraphs of scientist (expert) pages and of society pages are e-Ukraine too, like articles; short lines on those pages (position, institution, place, tags, languages) stay ui."
 ];
