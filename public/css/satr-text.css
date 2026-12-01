@@ -19,6 +19,7 @@ body { font-family: var(--font-ui); }
   .page.expert :is(.expertParagraph, .expertParagraph--lead, .project-card__text, .aside__lang-text), /* a scientist's research text, publications and working languages */
   .expert-card__content .paragraph, /* the description on a scientist's card */
   .story-card__text, /* the description on a story's card */
+  .paper-card__text, /* the authors line on a research card */
   .infrastructures-card__text, /* the description on a society's and an infrastructure's card */
   .infrastructure__text, .infrastructure__sec-text, /* the prose on an institution's page */
   input, textarea, select
@@ -31,7 +32,7 @@ body { font-family: var(--font-ui); }
 /* Short lines in a card or a profile (institution, position, place, file type, authors) are `ui` (IBM Plex Mono), not running text
    (decided 2026-12-01; library styles ui-meta / ui-small). Sizes stay; only the family, weight and tracking change. */
 :is(
-  .expert-card__text, .expert-card__subtitle, .paper-card__text, .paper-card__right-text, .paper-aside__text,
+  .expert-card__text, .expert-card__subtitle, .paper-card__right-text, .paper-aside__text,
   .list-card__text, .exp-place, .exp-pos, .aside-mini__line, .expert__affiliation, .research-card__author
 ):not(#_):not(#__) {
   font-family: var(--font-ui);
@@ -483,7 +484,7 @@ button, input, select, textarea { font-family: inherit; }
 .btn:not(.help-form__btn-close):not(.research-filter__tag):not(.satr-chrome *):not(#_), .paper-card__link-btn:not(#_) { min-height: 48px; box-sizing: border-box; }
 .paper-card__btn.paper-card__btn:not(#_) { height: 48px; }
 /* A linked author is the same text as an author without a link. */
-a.research-card__author.research-card__author.research-card__author:not(.satr-chrome *):not(#_), .paper-card__text a.hover:not(#_) { font: inherit; letter-spacing: inherit; }
+a.research-card__author.research-card__author.research-card__author:not(.satr-chrome *):not(#_):not(#__):not(#___), .paper-card__text a.hover:not(#_):not(#__):not(#___) { font: inherit; letter-spacing: inherit; }
 .paper-card__link-btn.paper-card__link-btn:not(#_) { display: flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
 /* The full name under the title is the line of an expert's institution: 16px, black. */
 .infra-fullname.infra-fullname:not(#_):not(#__) { font-size: var(--text-ui); line-height: 1.4; color: var(--color-black); }
