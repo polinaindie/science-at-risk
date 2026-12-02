@@ -1,6 +1,7 @@
 import type { HomeHeroV4FinalProps } from '@/sandbox/HomeHeroV4Final';
 import { defaultHomeHeroV4FinalStories } from '@/sandbox/HomeHeroV4Final';
 import type { InfrastructuresSectionProps, ResearchSectionProps } from '@/components/InfoSection';
+import { researchPaperProps } from '@/components/PaperCard/researchPaper';
 import type { HomeScientistsBlockProps } from './HomeScientistsBlock';
 
 export type HomeLocale = 'en' | 'uk';
@@ -126,34 +127,33 @@ const researchUk: ResearchSectionProps = {
     linkLabel: 'Усі дослідження',
     linkHref: live('research.html'),
   },
+  // Dates, links and the file come from the Research page's data; only the Ukrainian titles and spellings are here.
   papers: [
-    {
+    researchPaperProps('impact-of-the-war-on-different-categories-of-ukrainian-scholars', 'uk', {
+      base: import.meta.env.BASE_URL,
       title: 'Вплив війни на різні категорії українських науковців',
-      description: 'Автор(и): Олена Козак, Лідія Куземська, Євгенія Поліщук, Катерина Чуєва',
-      href: live('research/impact-of-the-war-on-different-categories-of-ukrainian-scholars.html'),
-      downloadHref: '/research/impact-of-the-war-on-different-categories-of-ukrainian-scholars.pdf',
-      ctaLabel: 'Докладніше',
-      downloadLabel: 'Завантажити',
-    },
-    {
-      title:
-        'Механізми підтримки науковців, які опинилися під загрозою: історичний розвиток, дані опитування та уроки політики з воєнної України',
-      description: 'Автор(и): Ілона Свєженцева, Ігор Лиман',
-      href: live('research/support-mechanisms-for-researchers-at-risk-historical-development-survey-evidence-and-policy-lessons-from-wartimeukraine.html'),
-      downloadHref: '/research/support-mechanisms-for-researchers-at-risk.pdf',
-      ctaLabel: 'Докладніше',
-      downloadLabel: 'Завантажити',
-    },
-    {
-      title:
-        'Стратегічне визначення пріоритетів у дослідженнях під час кризи: як оптимізувати ухвалення рішень заради стійкості суспільства',
-      description:
-        'Автор(и): Павло Гольдін, Олексій Колежук, Віталій Омельяненко, Анна Воронцова, Світлана Тарасенко',
-      href: live('research/strategic-priority-setting-in-research-in-times-of-crisis-how-to-optimise-decision-making-for-societal-resilience.html'),
-      downloadHref: '/research/strategic-priority-setting-in-research.pdf',
-      ctaLabel: 'Докладніше',
-      downloadLabel: 'Завантажити',
-    },
+      names: [['Олена Козак', 'Olena Kozak'], 'Лідія Куземська', 'Євгенія Поліщук', 'Катерина Чуєва'],
+    }),
+    researchPaperProps(
+      'support-mechanisms-for-researchers-at-risk-historical-development-survey-evidence-and-policy-lessons-from-wartimeukraine',
+      'uk',
+      {
+        base: import.meta.env.BASE_URL,
+        title:
+          'Механізми підтримки науковців, які опинилися під загрозою: історичний розвиток, дані опитування та уроки політики з воєнної України',
+        names: [['Ілона Свєженцева', 'Ilona Sviezhentseva'], ['Ігор Лиман', 'Igor Lyman']],
+      },
+    ),
+    researchPaperProps(
+      'strategic-priority-setting-in-research-in-times-of-crisis-how-to-optimise-decision-making-for-societal-resilience',
+      'uk',
+      {
+        base: import.meta.env.BASE_URL,
+        title:
+          'Стратегічне визначення пріоритетів у дослідженнях під час кризи: як оптимізувати ухвалення рішень заради стійкості суспільства',
+        names: [['Павло Гольдін', 'Pavel Gol’din'], 'Олексій Колежук', 'Віталій Омельяненко', ['Анна Воронцова', 'Anna Vorontsova'], ['Світлана Тарасенко', 'Svitlana Tarasenko']],
+      },
+    ),
   ],
 };
 

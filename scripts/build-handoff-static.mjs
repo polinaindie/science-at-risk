@@ -49,7 +49,7 @@ const SPECS = [
     note: 'One card per type. Each is one stretched link; hover and focus are the real pseudo-classes (move the pointer, press Tab).',
     items: [
       { cap: 'Scientist (scientists.html)', file: 'scientists.html', cls: 'experts__item', wrap: ['div class="page"', 'section class="experts"', 'div class="wrapper"', 'ul class="experts__list"'] },
-      { cap: 'Research paper (research.html)', file: 'research.html', cls: 'paper-card', wrap: ['div class="page papers"', 'section class="papers-hero__wrapper"', 'div class="wrapper"', 'div class="papers-hero__list"'] },
+      { cap: 'Research paper (research.html)', file: 'research.html', cls: 'satr-chrome--card', wrap: ['div class="page papers"', 'section class="papers-hero__wrapper"', 'div class="wrapper"', 'div class="papers-hero__list"'] },
       { cap: 'Story (stories.html)', file: 'stories.html', cls: 'story-card', wrap: ['div class="page pageStories"', 'article class="pageStories__wrapper"', 'div class="wrapper"', 'div class="row"', 'div class="col-lg-4 col-md-6 col-12"'] },
       { cap: 'Infrastructure (infrastructures.html)', file: 'infrastructures.html', cls: 'infrastructures-card', wrap: ['div class="page infrastructures"', 'section class="infrastructures__wrapper"', 'div class="wrapper"', 'div class="infrastructures__list"'] },
       { cap: 'Society (societies.html)', file: 'societies.html', cls: 'infrastructures-card', wrap: ['div class="page infrastructures"', 'section class="infrastructures__wrapper"', 'div class="wrapper"', 'div class="infrastructures__list"'] },

@@ -122,3 +122,33 @@
 
 /* The gap between the last card (or the pagination) and the footer is the large section gap, 96px (--space-7). */
 .page.papers { padding-bottom: var(--space-7, 96px); }
+
+/* The cards are the site's PaperCard (React), rendered to markup by scripts/build-research-cards.mjs and styled by the
+   utilities in satr-chrome.css. Those utilities read theme variables the chrome file does not declare (it only declares what
+   the header and footer use), so the ones the card needs are here; the ground stays the page's, not the chrome's white. */
+.satr-chrome.satr-chrome--card {
+  background-color: transparent;
+  --text-h2-mobile: var(--step-h2);
+  --text-h2-mobile--line-height: var(--step-h2-lh);
+  --text-h2-mobile--letter-spacing: -0.02em;
+  --text-h2-desktop: var(--step-h2);
+  --text-h2-desktop--line-height: var(--step-h2-lh);
+  --text-h2-desktop--letter-spacing: -0.02em;
+  --text-text2-mobile: var(--step-text2, 0.8889rem);
+  --text-text2-mobile--line-height: 1.4;
+}
+
+/* The chrome stylesheet draws a black button's ground from its text colour and does not set that colour white
+   (satr-components.css does, and is not loaded here), so the card's "Download" is white type on a black squircle. */
+.satr-chrome.satr-chrome--card .satr-squircle--black { color: var(--color-white); }
+.satr-chrome.satr-chrome--card .satr-squircle--black .satr-squircle__bg { background-color: var(--color-black); }
+.satr-chrome.satr-chrome--card .satr-squircle--black:hover .satr-squircle__bg { background-color: var(--color-grey-900, #333); }
+
+/* The list opens with the same 2px rule the cards close with (the home page passes `borderedTop` to its first card). */
+.papers-hero__list > .satr-chrome--card:first-child article { border-top: 2px solid var(--color-black); }
+
+/* "More details": the ring's ground is black at rest and on hover (white type on it); the chrome file takes the ground from
+   the text colour, which turns white on hover and would leave white type on a white ground. */
+.satr-chrome.satr-chrome--card .satr-squircle--bordered { color: var(--color-black); }
+.satr-chrome.satr-chrome--card .satr-squircle--bordered .satr-squircle__bg { background-color: var(--color-black); }
+.satr-chrome.satr-chrome--card .satr-squircle--bordered:hover { color: var(--color-white); }

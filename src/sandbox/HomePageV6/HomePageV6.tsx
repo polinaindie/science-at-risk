@@ -9,6 +9,7 @@ import {
   type InfrastructuresSectionProps,
 } from '@/components/InfoSection';
 import { Footer, type FooterProps } from '@/components/Footer';
+import { researchPaperProps } from '@/components/PaperCard/researchPaper';
 import { homeCopyUk, homeHeroEn, type HomeLocale } from './homeCopy';
 
 export interface HomePageV6Props {
@@ -37,29 +38,12 @@ export const defaultResearchV6: ResearchSectionProps = {
     linkLabel: 'Show all studies',
     linkHref: live('research.html'),
   },
+  // The same three documents, dates, authors and links as on the Research page.
   papers: [
-    {
-      title: 'Impact of the War on Different Categories of Ukrainian Scholars',
-      description: 'Author(-s): Olena Kozak, Lidia Kuzemska, Yevheniia Polishchuk, Kateryna Chuyeva',
-      href: live('research/impact-of-the-war-on-different-categories-of-ukrainian-scholars.html'),
-      downloadHref: '/research/impact-of-the-war-on-different-categories-of-ukrainian-scholars.pdf',
-    },
-    {
-      title:
-        'Support Mechanisms for Researchers at Risk: Historical Development, Survey Evidence, and Policy Lessons from Wartime Ukraine',
-      description: 'Author(-s): Ilona Sviezhentseva, Igor Lyman',
-      href: live('research/support-mechanisms-for-researchers-at-risk-historical-development-survey-evidence-and-policy-lessons-from-wartimeukraine.html'),
-      downloadHref: '/research/support-mechanisms-for-researchers-at-risk.pdf',
-    },
-    {
-      title:
-        'Strategic priority-setting in research in times of crisis: how to optimise decision-making for societal resilience',
-      description:
-        'Author(-s): Pavel Gol’din, Oleksiy Kolezhuk, Vitaliy Omelyanenko, Anna Vorontsova, Svitlana Tarasenko',
-      href: live('research/strategic-priority-setting-in-research-in-times-of-crisis-how-to-optimise-decision-making-for-societal-resilience.html'),
-      downloadHref: '/research/strategic-priority-setting-in-research.pdf',
-    },
-  ],
+    'impact-of-the-war-on-different-categories-of-ukrainian-scholars',
+    'support-mechanisms-for-researchers-at-risk-historical-development-survey-evidence-and-policy-lessons-from-wartimeukraine',
+    'strategic-priority-setting-in-research-in-times-of-crisis-how-to-optimise-decision-making-for-societal-resilience',
+  ].map((slug) => researchPaperProps(slug, 'en', { base: import.meta.env.BASE_URL })),
 };
 
 export const defaultInfrastructureV6: InfrastructuresSectionProps = {
