@@ -138,7 +138,7 @@ export function PaperCard({
           ) : null}
           {proof ? <p className="mt-2 font-ui text-breadcrumbs text-brand-muted">{proof}</p> : null}
         </div>
-        <p className="order-first whitespace-nowrap font-ui text-[length:var(--step-read)] leading-[var(--step-read-lh)] md:order-none md:text-right">
+        <p className="order-first whitespace-nowrap font-ui text-[length:var(--text-ui)] leading-[1.3] md:order-none md:text-right">
           {date ? (
             <>
               <time dateTime={dateTime}>{date}</time>
