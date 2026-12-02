@@ -16,21 +16,22 @@
     if (!root || !list) return;
     var script = document.currentScript;
     var base = (script && script.getAttribute('data-base')) || '';
+    var CARDS = {};
 
     var params = new URLSearchParams(location.search);
     var lang = (params.get('lang') || document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
 
     Promise.all([
         fetch(base + 'js/research-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
-        fetch(base + 'js/research-i18n.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-    ]).then(function (res) { init(res[0], res[1][lang] || res[1].en); })
+        fetch(base + 'js/research-i18n.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
+        fetch(base + 'js/research-cards.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+    ]).then(function (res) { CARDS = res[2]; init(res[0], res[1][lang] || res[1].en); })
       .catch(function () { /* data did not load: the static list stays as it is */ });
 
     function init(data, t) {
         var THEMES = data.themes;
         /* the file is in newest-first order, and that is the order on the page */
         var DOCS = data.docs;
-        var PEOPLE = data.people || {};
         /* "Recent": a document published in the last six months (the date in research-index.json does it, no flag to keep up) */
         var RECENT_MONTHS = 6;
         var isNew = function (d) {
@@ -43,16 +44,6 @@
 
         var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
         var fmt = function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
-        /* 2026-07-30 -> 30.07.26, the way the stories list writes a date */
-        var fmtDate = function (iso) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1].slice(2) : ''; };
-        /* "A, B and C": a name that is a scientist on the site becomes a link to the profile */
-        var authorsHtml = function (text) {
-            return text.split(/(,\s*|\s+and\s+)/).map(function (part, i) {
-                if (i % 2) return esc(part);
-                var slug = PEOPLE[part.trim()];
-                return slug ? '<a class="research-card__author hover hover--underline" href="' + base + 'expert/' + slug + '.html">' + esc(part) + '</a>' : esc(part);
-            }).join('');
-        };
         var count = function (theme) { return DOCS.filter(function (d) { return d.theme === theme; }).length; };
 
         /* the page is no longer paged: all documents are on it */
@@ -128,29 +119,14 @@
             render();
         }
 
-        /* the card as the list always had it (.paper-card) */
+        /* The card is the site's one PaperCard (src/components/PaperCard), rendered by scripts/build-research-cards.mjs
+           into js/research-cards.json; the home page draws the same component. Links in it are from the site root. */
         function card(d) {
-            var href = base + 'research/' + d.slug + '.html', pdf = base + d.pdf;
-            return '<div class="paper-card"><article class="paper-card__wrap"><div class="row align-items-start justify-content-between">' +
-                '<div class="col-xl-6 col-md-7"><div class="paper-card__info">' +
-                /* date, "New" and, on a phone, the file type at the right end of the same line; a card with no date or
-                   "New" still has the line there, only for the file type, and it is hidden from tablet up */
-                '<div class="research-card__meta' + (d.date || isNew(d) ? '' : ' research-card__meta--pdf-only') + '">' +
-                (d.date ? '<time class="research-card__date" datetime="' + esc(d.date) + '">' + esc(fmtDate(d.date)) + '</time>' : '') +
-                (isNew(d) ? '<span class="tag research-card__new">' + esc(t.recent) + '</span>' : '') +
-                '<span class="research-card__pdf" aria-hidden="true">' + esc(t.pdf) + '</span>' +
-                '</div>' +
-                '<h2 class="paper-card__title"><span>' + esc(d.title) + '</span></h2>' +
-                (d.authors ? '<p class="paper-card__text">' + esc(t.authors) + ' ' + authorsHtml(d.authors) + '</p>' : '') +
-                '</div></div>' +
-                '<div class="offset-xl-3 offset-md-2 col-md-3"><div class="paper-card__right"><p class="paper-card__right-text">' + esc(t.pdf) + '</p></div></div>' +
-                '</div></article>' +
-                '<a class="absoluteLink" href="' + href + '" aria-label="' + esc(fmt(t.detailsAria, { title: d.title })) + '"></a>' +
-                '<div class="paper-card__wrap-btn d-md-flex d-none">' +
-                '<div class="paper-card__btn btn btn--bordered"><a href="' + href + '" class="paper-card__link-btn">' + esc(t.details) + '</a></div>' +
-                '<div class="paper-card__btn btn btn--black position-relative">' + esc(t.download) +
-                '<a class="absoluteLink" href="' + pdf + '" target="_blank" rel="noopener" aria-label="' + esc(fmt(t.pdfAria, { title: d.title })) + '"></a></div>' +
-                '</div></div>';
+            var c = CARDS[d.slug] && (CARDS[d.slug][lang] || CARDS[d.slug].en);
+            if (!c) return '';
+            var html = isNew(d) ? c.recent : c.plain;
+            return '<div class="satr-chrome satr-chrome--card">' +
+                html.replace(/href="(?!https?:|#|\/)/g, 'href="' + base) + '</div>';
         }
 
         /* In the sideways row on a phone the chosen chip is always in view: on the way in (a link with ?theme=) as well as
@@ -178,6 +154,7 @@
             var shown = all ? DOCS : DOCS.filter(function (d) { return chosen.indexOf(d.theme) > -1; });
             if (shown.length) {
                 list.innerHTML = shown.map(card).join('');
+                if (window.satrShape) window.satrShape.init(list); /* draws the squircle buttons of the new cards */
             } else {
                 list.innerHTML = '<div class="research-filter__empty"><p>' + esc(t.noResults) + '</p>' +
                     '<button type="button" class="btn btn--bordered' + '">' + esc(t.reset) + '</button></div>';
