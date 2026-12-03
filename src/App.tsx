@@ -23,6 +23,8 @@ export function App() {
         section={section}
         // `/cabinet/welcome` is where the first sign-in lands: an empty profile and the wizard.
         firstLogin={match[1] === 'welcome'}
+        // `?submitted` is the return from choosing a password at the end of the invitation.
+        submitted={new URLSearchParams(window.location.search).has('submitted')}
         // `?controls` shows the review strip: statuses, empty and many-record states, language.
         controls={new URLSearchParams(window.location.search).has('controls')}
         onSectionChange={(s) =>
@@ -30,6 +32,10 @@ export function App() {
         }
       />
     );
+  }
+  // `/invite/<token>` is the link from the letter: the profile first, the password after it.
+  if (/^\/invite(?:\/.*)?$/.test(path)) {
+    return <CabinetDemo section="profile" firstLogin invite controls={false} />;
   }
   // `/uk` is the Ukrainian home page: the same page, in Ukrainian.
   const uk = /^\/uk\/?$/.test(path);

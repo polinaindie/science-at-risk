@@ -24,6 +24,8 @@ import { OnboardingWizard } from './Onboarding/OnboardingWizard';
 
 /** Where the demo keeps the half-filled profile, as the backend will. */
 const WIZARD_KEY = 'satr-first-fill';
+/** The finished profile waits here while the password is chosen on the next page. */
+const INVITE_KEY = 'satr-invite-profile';
 
 export interface CabinetDemoProps {
   locale?: CabinetLocale;
@@ -32,6 +34,10 @@ export interface CabinetDemoProps {
   editing?: boolean;
   /** The first sign-in: an empty profile and the fill-in wizard instead of the cabinet. */
   firstLogin?: boolean;
+  /** Opened from the invitation link: after the last step the password is chosen, then the cabinet. */
+  invite?: boolean;
+  /** Back from choosing the password: the profile is already sent, the cabinet says so. */
+  submitted?: boolean;
   /** Show the review controls (status, empty states) above the cabinet. */
   controls?: boolean;
   /** Keep the real site header and footer around it. */
@@ -51,6 +57,8 @@ export function CabinetDemo({
   status: initialStatus = 'approved',
   editing: initialEditing = false,
   firstLogin = false,
+  invite = false,
+  submitted = false,
   controls = false,
   chrome = true,
   onSectionChange,
@@ -58,18 +66,28 @@ export function CabinetDemo({
 }: CabinetDemoProps) {
   const [locale, setLocaleState] = useState(initialLocale);
   const [section, setSectionState] = useState(initialSection);
-  const [status, setStatus] = useState(initialStatus);
+  const [status, setStatus] = useState<ProfileStatus>(submitted ? 'pending' : initialStatus);
   const [editing, setEditing] = useState(initialEditing);
   // The wizard is on until the first send; `wizardKey` starts it over from the welcome screen.
   const [onboarding, setOnboarding] = useState(firstLogin);
   const [wizardKey, setWizardKey] = useState(0);
   // Which part is being changed; none means the whole form.
   const [part, setPart] = useState<SectionId | undefined>();
-  const [profile, setProfile] = useState<ProfileData>(sampleProfile[initialLocale]);
+  const [profile, setProfile] = useState<ProfileData>(() => {
+    if (submitted) {
+      try {
+        const kept = localStorage.getItem(INVITE_KEY);
+        if (kept) return JSON.parse(kept) as ProfileData;
+      } catch {
+        /* nothing kept: the sample stands in */
+      }
+    }
+    return sampleProfile[initialLocale];
+  });
   // Saved changes that are not sent yet; several sections can add to them before one send.
   const [unsent, setUnsent] = useState<ProfileData | null>(null);
   const [sending, setSending] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
+  const [confirmed, setConfirmed] = useState(submitted);
   const [banner, setBanner] = useState(false);
   const [noMatches, setNoMatches] = useState(false);
   const [noGrants, setNoGrants] = useState(false);
@@ -356,6 +374,19 @@ export function CabinetDemo({
           sending={sending}
           onSubmit={(next) => {
             setSending(true);
+            if (invite) {
+              // The invitation: the profile is done, now the password, then the cabinet.
+              try {
+                localStorage.setItem(INVITE_KEY, JSON.stringify(next));
+                localStorage.removeItem(WIZARD_KEY);
+              } catch {
+                /* the demo cannot keep it */
+              }
+              setTimeout(() => {
+                window.location.href = `${base}${locale === 'uk' ? 'uk/' : ''}set-password.html?then=submitted`;
+              }, 600);
+              return;
+            }
             setTimeout(() => {
               setProfile(next);
               setUnsent(null);
