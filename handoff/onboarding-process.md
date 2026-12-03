@@ -19,8 +19,13 @@ are in `cabinet/`.
    A rejection needs a **reason** (required, free text, kept with the application).
 3. **Admins fill in the profile first.** Before the scientist ever logs in, an admin creates
    the profile from the accepted application.
-4. **Invitation and cabinet.** The scientist gets the invitation (`cabinet/invite.html`),
-   opens the cabinet and checks the profile in the first-fill wizard.
+4. **Invitation and cabinet.** The scientist gets the invitation and opens its link
+   (`/invite/{token}`). The link starts with the profile, not with a password: the first-fill
+   wizard opens at once and the draft is saved as they go. After the last step the page asks
+   for a password of their own (`cabinet/invite.html`, at `/invite/{token}/password`), and only
+   then the cabinet opens, with the profile already sent for review. The token must stay valid
+   through the whole wizard (14 days, used up when the password is saved), and the draft belongs
+   to the token, so a person can leave and come back to the same link.
 5. **Changes go through a moderator.** The scientist proposes edits in the cabinet; a
    moderator approves them before they appear on the public profile.
 
