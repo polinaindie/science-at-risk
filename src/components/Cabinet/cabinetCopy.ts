@@ -129,6 +129,7 @@ export interface CabinetCopy {
     another: string;
     tipsTitle: string;
     tips: string[];
+    example: string;
     save: string;
     cancel: string;
     errType: string;
@@ -264,6 +265,7 @@ export interface OnboardingCopy {
     missing: Record<string, string>;
   };
   exited: { title: string; text: string; back: string };
+  received: { title: string; text: string };
 }
 
 const en: CabinetCopy = {
@@ -410,6 +412,7 @@ const en: CabinetCopy = {
       'JPEG or PNG up to 10 MB, at least 420×420 px (ideally 840×840): the site crops it to a centred square.',
       'A recent photo of you: face in the middle, shoulders visible, looking at the camera, plain light background, no collages or filters. Every visitor will see it.',
     ],
+    example: 'Example of a good photo',
     save: 'Save photo',
     cancel: 'Cancel',
     errType: 'The file must be a JPEG or PNG.',
@@ -630,6 +633,10 @@ const en: CabinetCopy = {
       blocked: 'Fill in the required fields and give both confirmations to send.',
       missing: { about: 'About you', work: 'Where you work', activity: 'What you do', field: 'Your field', career: 'Your career', publications: 'Key publications', recommenders: 'Recommendations' },
     },
+    received: {
+      title: 'Thank you. Your application is received',
+      text: 'Our team will review it and check the details. If everything is in order, we will send an invitation to the cabinet to the email address you gave.',
+    },
     exited: {
       title: 'Saved. Come back whenever you like',
       text: 'Everything you have filled in is kept. Sign in again and you will continue from where you stopped.',
@@ -782,6 +789,7 @@ const uk: CabinetCopy = {
       'JPEG або PNG до 10 MB, від 420×420 px (краще 840×840): сайт обріже фото до квадрата по центру.',
       'Ваше свіже фото: обличчя посередині, плечі видно, погляд у камеру, однотонний світлий фон без колажів і фільтрів. Його побачать усі відвідувачі.',
     ],
+    example: 'Приклад доброго фото',
     save: 'Зберегти фото',
     cancel: 'Скасувати',
     errType: 'Потрібен файл JPEG або PNG.',
@@ -1017,6 +1025,10 @@ const uk: CabinetCopy = {
       sending: 'Надсилаємо',
       blocked: 'Щоб надіслати, заповніть обов’язкові поля й надайте обидві згоди.',
       missing: { about: 'Основна інформація та контакти', work: 'Де ви працюєте', activity: 'Чим ви займаєтесь', field: 'Ваша галузь', career: 'Ваш шлях', publications: 'Основні публікації', recommenders: 'Рекомендації' },
+    },
+    received: {
+      title: 'Дякуємо. Заявку отримано',
+      text: 'Команда перегляне її й перевірить дані. Якщо все гаразд, ми надішлемо запрошення до кабінету на вказану вами пошту.',
     },
     exited: {
       title: 'Збережено. Повертайтеся, коли зручно',

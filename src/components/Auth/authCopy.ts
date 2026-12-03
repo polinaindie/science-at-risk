@@ -188,8 +188,8 @@ export const authCopy: Record<AuthLocale, AuthCopy> = {
         'You asked for a new link to the Science At Risk cabinet. The old one-time password no longer works.',
       steps: [
         'Open the link below.',
-        'Fill in your profile: the form saves as you go.',
-        'Choose a password of your own and log in.',
+        'Enter this email and the one-time password.',
+        'Choose a password of your own.',
       ],
       otpLabel: 'Your one-time password',
       cta: 'Log in',
@@ -292,8 +292,8 @@ export const authCopy: Record<AuthLocale, AuthCopy> = {
         'Ви попросили нове посилання до кабінету Science At Risk. Попередній одноразовий пароль уже не діє.',
       steps: [
         'Відкрийте посилання нижче.',
-        'Заповніть свій профіль: форма зберігається по ходу.',
-        'Придумайте власний пароль і увійдіть.',
+        'Введіть цей email і одноразовий пароль.',
+        'Придумайте власний пароль.',
       ],
       otpLabel: 'Ваш одноразовий пароль',
       cta: 'Увійти',

@@ -237,7 +237,7 @@ export function OnboardingWizard({
           <p className="m-0 font-ui text-text1-mobile text-brand-muted">{t.progress(index + 1, STEP_ORDER.length)}</p>
           {tick}
         </div>
-        <h1 ref={headingRef} tabIndex={-1} className="font-heading text-h1-mobile outline-none md:text-h2-desktop lg:text-h1-desktop">
+        <h1 ref={headingRef} tabIndex={-1} className="font-heading text-h2-mobile outline-none md:text-h2-desktop">
           {copy.title}
         </h1>
         <p className="mt-4 max-w-[760px] font-ui text-text2-mobile md:text-text2-desktop">{copy.lede}</p>
@@ -249,7 +249,7 @@ export function OnboardingWizard({
       return (
         <div>
           {heading}
-          <div className="max-w-[820px]">
+          <div>
           <ProfileEditForm
             key={`${locale}-${id}`}
             locale={locale}
@@ -280,7 +280,7 @@ export function OnboardingWizard({
     return (
       <div>
         {heading}
-        <div ref={missingRef} className={`mb-10 max-w-[820px] border-2 border-brand-black p-5 ${missing.length ? 'bg-brand-accent-yellow' : 'bg-white'}`}>
+        <div ref={missingRef} className={`mb-10 border-2 border-brand-black p-5 ${missing.length ? 'bg-brand-accent-yellow' : 'bg-white'}`}>
           <h2 className="m-0 font-ui text-h3-mobile md:text-h3-desktop">
             {missing.length ? t.review.missingTitle : t.review.missingOk}
           </h2>
@@ -313,7 +313,7 @@ export function OnboardingWizard({
           />
         </div>
 
-        <div className="max-w-[820px]">
+        <div>
           <h2 className="font-heading text-h2-mobile md:text-h2-desktop">{t.review.consentsTitle}</h2>
           <p className="mb-8 mt-2 font-ui text-breadcrumbs text-brand-muted">{t.review.consentsLede}</p>
           <ProfileEditForm
@@ -360,7 +360,7 @@ export function OnboardingWizard({
                   disabled={locked}
                   aria-current={current ? 'step' : undefined}
                   onClick={() => goTo(i)}
-                  className={`flex w-full cursor-pointer items-center gap-3 border-0 bg-transparent p-0 py-2.5 text-left font-ui text-text1-mobile text-brand-black md:text-text1-desktop disabled:cursor-default disabled:opacity-45 ${current ? 'font-bold' : ''}`}
+                  className={`flex w-full cursor-pointer items-start gap-3 border-0 bg-transparent p-0 py-2.5 text-left font-ui text-text1-mobile text-brand-black md:text-text1-desktop disabled:cursor-default disabled:opacity-45 ${current ? 'font-bold' : ''}`}
                 >
                   <StepMark state={done ? 'done' : current ? 'current' : 'todo'}>
                     {done ? (
@@ -371,7 +371,7 @@ export function OnboardingWizard({
                       i + 1
                     )}
                   </StepMark>
-                  <span className={current ? 'satr-underlined [--satr-ul:2px]' : ''}>{t.steps[id].title}</span>
+                  <span>{current ? <span className="satr-underlined [--satr-ul:2px]">{t.steps[id].title}</span> : t.steps[id].title}</span>
                   {done ? <span className="sr-only"> ✓</span> : null}
                 </button>
               </li>

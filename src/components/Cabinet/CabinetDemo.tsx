@@ -24,8 +24,6 @@ import { OnboardingWizard } from './Onboarding/OnboardingWizard';
 
 /** Where the demo keeps the half-filled profile, as the backend will. */
 const WIZARD_KEY = 'satr-first-fill';
-/** The finished profile waits here while the password is chosen on the next page. */
-const INVITE_KEY = 'satr-invite-profile';
 
 export interface CabinetDemoProps {
   locale?: CabinetLocale;
@@ -34,10 +32,8 @@ export interface CabinetDemoProps {
   editing?: boolean;
   /** The first sign-in: an empty profile and the fill-in wizard instead of the cabinet. */
   firstLogin?: boolean;
-  /** Opened from the invitation link: after the last step the password is chosen, then the cabinet. */
-  invite?: boolean;
-  /** Back from choosing the password: the profile is already sent, the cabinet says so. */
-  submitted?: boolean;
+  /** The open application form (`/apply`): the wizard, and after the last step a "received" screen. No sign-in, no password. */
+  apply?: boolean;
   /** Show the review controls (status, empty states) above the cabinet. */
   controls?: boolean;
   /** Keep the real site header and footer around it. */
@@ -57,8 +53,7 @@ export function CabinetDemo({
   status: initialStatus = 'approved',
   editing: initialEditing = false,
   firstLogin = false,
-  invite = false,
-  submitted = false,
+  apply = false,
   controls = false,
   chrome = true,
   onSectionChange,
@@ -66,28 +61,19 @@ export function CabinetDemo({
 }: CabinetDemoProps) {
   const [locale, setLocaleState] = useState(initialLocale);
   const [section, setSectionState] = useState(initialSection);
-  const [status, setStatus] = useState<ProfileStatus>(submitted ? 'pending' : initialStatus);
+  const [status, setStatus] = useState<ProfileStatus>(initialStatus);
   const [editing, setEditing] = useState(initialEditing);
   // The wizard is on until the first send; `wizardKey` starts it over from the welcome screen.
   const [onboarding, setOnboarding] = useState(firstLogin);
   const [wizardKey, setWizardKey] = useState(0);
+  const [received, setReceived] = useState(false);
   // Which part is being changed; none means the whole form.
   const [part, setPart] = useState<SectionId | undefined>();
-  const [profile, setProfile] = useState<ProfileData>(() => {
-    if (submitted) {
-      try {
-        const kept = localStorage.getItem(INVITE_KEY);
-        if (kept) return JSON.parse(kept) as ProfileData;
-      } catch {
-        /* nothing kept: the sample stands in */
-      }
-    }
-    return sampleProfile[initialLocale];
-  });
+  const [profile, setProfile] = useState<ProfileData>(sampleProfile[initialLocale]);
   // Saved changes that are not sent yet; several sections can add to them before one send.
   const [unsent, setUnsent] = useState<ProfileData | null>(null);
   const [sending, setSending] = useState(false);
-  const [confirmed, setConfirmed] = useState(submitted);
+  const [confirmed, setConfirmed] = useState(false);
   const [banner, setBanner] = useState(false);
   const [noMatches, setNoMatches] = useState(false);
   const [noGrants, setNoGrants] = useState(false);
@@ -299,7 +285,8 @@ export function CabinetDemo({
             accountName={onboarding ? '' : locale === 'uk' ? profile.nameUk : profile.nameEn}
             unread={onboarding ? 0 : unread}
           />
-          <div className="h-[64px]" aria-hidden />
+          {/* The wizard fills the viewport itself and centres its welcome block: no spacer under the header. */}
+          {onboarding || received ? null : <div className="h-[64px]" aria-hidden />}
         </>
       ) : null}
 
@@ -365,7 +352,13 @@ export function CabinetDemo({
         </div>
       ) : null}
 
-      {onboarding ? (
+      {received ? (
+        <div className="mx-auto flex min-h-[calc(100dvh-68px)] w-full max-w-[760px] flex-col items-center justify-center px-4 py-12 text-center">
+          <p className="m-0 mb-6 font-ui text-text1-mobile text-brand-muted md:text-text1-desktop">Science at Risk</p>
+          <h1 className="font-heading text-h1-mobile md:text-h2-desktop lg:text-h1-desktop">{t.onboarding.received.title}</h1>
+          <p className="mt-5 max-w-[620px] font-ui text-text2-mobile md:text-text2-desktop">{t.onboarding.received.text}</p>
+        </div>
+      ) : onboarding ? (
         <OnboardingWizard
           key={`${locale}${wizardKey}`}
           locale={locale}
@@ -374,16 +367,16 @@ export function CabinetDemo({
           sending={sending}
           onSubmit={(next) => {
             setSending(true);
-            if (invite) {
-              // The invitation: the profile is done, now the password, then the cabinet.
+            if (apply) {
+              // The application is sent: the team reviews it, the invitation to the cabinet comes later.
               try {
-                localStorage.setItem(INVITE_KEY, JSON.stringify(next));
                 localStorage.removeItem(WIZARD_KEY);
               } catch {
-                /* the demo cannot keep it */
+                /* nothing to clear */
               }
               setTimeout(() => {
-                window.location.href = `${base}${locale === 'uk' ? 'uk/' : ''}set-password.html?then=submitted`;
+                setSending(false);
+                setReceived(true);
               }, 600);
               return;
             }

@@ -118,7 +118,7 @@ export function CabinetLayout({
       {name ? (
         <p className="m-0 font-heading text-h2-mobile md:text-h2-desktop">{name}</p>
       ) : null}
-      <div className={`${name ? 'mt-6' : ''} ${name ? 'lg:mt-10' : ''} lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-[42px]`}>
+      <div className={`${name ? 'mt-6' : ''} ${name ? 'lg:mt-10' : ''} lg:grid ${sideNav ? 'lg:grid-cols-[30fr_65fr] lg:gap-x-[5%]' : 'lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-[42px]'}`}>
       <div className="min-w-0">
       {sideNav ? (
         <div className="lg:sticky lg:top-[calc(68px+2rem)]">{sideNav}</div>

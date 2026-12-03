@@ -30,8 +30,6 @@ git worktree add -q -b gp-pub "$TMP/gp" origin/gh-pages
 
 cd "$TMP/gp"
 rm -f assets/index-*
-# /invite/<token> is served by the app (404.html), so an old static invite page must not shadow it.
-rm -rf invite
 # --checksum: the build and the worktree can agree on size and time (index.html differs only by the asset hashes), and a skipped
 # index.html points at assets that no longer exist.
 rsync -a --checksum --exclude storybook --exclude handoff "$TMP/build/" ./

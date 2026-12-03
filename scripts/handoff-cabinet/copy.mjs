@@ -71,7 +71,7 @@ N('pwd.useCode', 'Get a code by email instead', 'Отримати код на п
 A('pwd.errors.required', 'login.errors.passwordRequired');
 A('pwd.errors.invalid', 'login.errors.invalid');
 
-sec('Invitation, last step: choose your own password');
+sec('Invitation: choose your own password');
 A('invite.title', 'setPassword.title');
 A('invite.lede', 'setPassword.lede');
 N('invite.for', 'This invitation is for {email}.', 'Це запрошення для {email}.');
@@ -262,8 +262,8 @@ N('email.invitation.subject', 'You are invited to the Science At Risk cabinet', 
 N('email.invitation.preheader', 'Your personal link to choose a password. It works once, for 14 days.', 'Ваше особисте посилання, щоб створити пароль. Діє один раз, 14 днів.');
 A('email.invitation.lead', 'email.inviteLead');
 N('email.invitation.steps.1', 'Open the link below.', 'Відкрийте посилання нижче.');
-N('email.invitation.steps.2', 'Fill in your profile: the form saves as you go.', 'Заповніть свій профіль: форма зберігається по ходу.');
-N('email.invitation.steps.3', 'Choose a password of your own and log in.', 'Придумайте власний пароль і увійдіть.');
+N('email.invitation.steps.2', 'Choose a password of your own.', 'Придумайте власний пароль.');
+N('email.invitation.steps.3', 'Log in to your cabinet and check your profile.', 'Увійдіть до кабінету й перевірте свій профіль.');
 N('email.invitation.cta', 'Choose a password', 'Створити пароль');
 N('email.invitation.expiry', 'The link works once and is valid for 14 days.', 'Посилання діє один раз і 14 днів.');
 N('email.invitation.expired', 'If the link has expired, ask for a new invitation:', 'Якщо строк дії посилання минув, попросіть нове запрошення:');
