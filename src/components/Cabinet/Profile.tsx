@@ -1561,12 +1561,12 @@ export function ProfileEditForm({
             {/* on a phone the two buttons share the whole width of the bar, side by side */}
             <div className="flex flex-wrap items-center gap-3 max-md:w-full max-md:flex-nowrap">
               {step.onBack ? (
-                <Button variant="bordered" type="button" onClick={step.onBack} className="min-w-[180px] justify-center max-md:flex-1">
+                <Button variant="bordered" type="button" onClick={step.onBack} className="w-[220px] justify-center max-md:w-auto max-md:flex-1">
                   {step.backLabel}
                 </Button>
               ) : null}
               {step.hideNext ? null : (
-                <Button variant="black" type="submit" disabled={step.nextDisabled} aria-busy={step.nextDisabled || undefined} className="min-w-[220px] justify-center disabled:opacity-60 max-md:flex-1">
+                <Button variant="black" type="submit" disabled={step.nextDisabled} aria-busy={step.nextDisabled || undefined} className="w-[220px] justify-center disabled:opacity-60 max-md:w-auto max-md:flex-1">
                   {step.nextLabel}
                 </Button>
               )}
