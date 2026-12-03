@@ -3,3 +3,8 @@
  * Link it after tokens.css and type-scale.css on pages that follow the scale (the hand-off pages). WCAG 1.4.4: never px.
  */
 html { font-size: 112.5%; }
+/* Large desktops: the root grows from 18px at 1280px to 20.7px (+15%) at 1920px and stays there. Every size is in rem, so the whole site grows
+   together, smoothly, with no jump: text, line heights and the spacing set in rem. (The Home deck scales on its own with --satr-fit.) */
+@media (min-width: 1280px) {
+  html { font-size: clamp(18px, calc(18px + (100vw - 1280px) * 0.00421875), 20.7px); }
+}

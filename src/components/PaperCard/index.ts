@@ -1,1 +1,1 @@
-export { PaperCard, type PaperCardProps } from './PaperCard';
+export { PaperCard, type PaperCardProps, type PaperAuthor } from './PaperCard';

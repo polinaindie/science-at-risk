@@ -97,7 +97,7 @@ scientists.title: "Знайдіть партнерів в українській
 scientists.scope_aria: "Шукати серед"
 scientists.scope_scientists: "Науковці"
 scientists.scope_societies: "Товариства"
-scientists.search_placeholder: "Введіть ім’я, наукову галузь або спеціальність"  # DRAFT-UK
+scientists.search_placeholder: "Введіть наукову галузь або ім’я"  # as the home block
 scientists.search_button: "Знайти науковців"
 scientists.popular: "Популярні спеціальності"  # DRAFT-UK
 scientists.popular_requests: "Популярні запити"
@@ -122,7 +122,7 @@ scientists.all_link: "До повної бази науковців"
 # Societies list (public/societies.html, public/js/societies-filter.js)
 # ----------------------------------------------------------------------
 societies.title: "Знайдіть партнерів в українській науці"
-societies.search_placeholder: "Назва товариства або галузь, наприклад: Медицина"  # DRAFT-UK
+societies.search_placeholder: "Введіть галузь або назву товариства"  # as the home block
 societies.search_button: "Знайти товариства"
 societies.popular: "Популярні галузі"
 societies.domain_aria: "Галузі"  # DRAFT-UK
@@ -147,6 +147,7 @@ society.projects: "Основні проєкти товариства"  # DRAFT-
 society.collaboration: "Яка співпраця була б найцікавішою або пріоритетною?"  # DRAFT-UK
 society.donors: "Основні донори товариства"  # DRAFT-UK
 society.members: "Кількість членів"  # DRAFT-UK
+society.write_to: "Написати: {{ .Name }}"  # DRAFT-UK  # button in the aside that opens the contact modal (also on the scientist page)
 society.website: "Вебсайт"  # DRAFT-UK
 society.facebook: "Facebook"
 
@@ -188,6 +189,7 @@ stories.type_all: "Усі"  # DRAFT-UK
 stories.type_stories: "Історії"
 stories.type_blogs: "Блоги"  # DRAFT-UK
 stories.type_news: "Новини"  # DRAFT-UK
+stories.toc_title: "У цій статті"  # right-column menu of an article, from three sections up
 stories.read: "Читати"
 stories.read_story: "Читати історію"
 stories.other_stories: "Інші історії"
@@ -296,7 +298,7 @@ date.short: "02.01.06"
 date.long: "2 January 2006"  # DRAFT-UK
 date.published: "Опубліковано {{ .Date }}"  # DRAFT-UK
 number.thousands_separator: " "  # DRAFT-UK
-number.currency: "{{ .Amount }} грн"
+number.currency: "{{ .Amount }} USD"
 
 # ----------------------------------------------------------------------
 # Auth pages (public/login.html etc.; src/components/Auth/authCopy.ts, both languages exist there)
@@ -309,7 +311,6 @@ auth.login.show: "Показати"
 auth.login.hide: "Сховати"
 auth.login.submit: "Увійти"
 auth.login.forgot: "Забули пароль?"
-auth.login.first_time: "Вперше тут? Увійдіть з одноразовим паролем із листа."
 auth.login.no_invite_title: "Вхід лише за запрошенням"
 auth.login.no_invite: "Кабінет призначений для учасників закритої спільноти."
 auth.login.errors.email_required: "Введіть email."
@@ -382,3 +383,4 @@ auth.email.link_fallback: "Якщо кнопка не працює, скопію
 auth.email.not_you: "Якщо ви не просили цього листа, просто проігноруйте його. Нічого не зміниться, а без пароля ніхто не зможе увійти."
 auth.email.signature: "Команда Science At Risk"
 auth.email.footer: "Science At Risk! Допомога українським вченим, які постраждали від війни."
+reconstruction.fundraising_note: "Ми не збираємо кошти. Щоб допомогти, зверніться до установи."  # disclaimer on the reconstruction list and every institution page

@@ -180,7 +180,7 @@ export function HomeHeroV4Final({
   localeHref = live('uk'),
   tagline = 'Centre of Excellence on Science at Risk, Ukraine',
   stories = defaultHomeHeroV4FinalStories,
-  storiesLabel = 'Stories',
+  storiesLabel = 'Feature',
   storiesTagHref = live('stories-theme-stories.html'),
   readLabel = 'Read Story',
   otherLabel = 'Other stories',
@@ -320,7 +320,7 @@ export function HomeHeroV4Final({
   const step = (by: number) => setIndex((i) => (i + by + stories.length) % stories.length);
 
   const current = (
-    <span className="font-medium underline underline-offset-4">{isUk ? 'УКР' : 'ENG'}</span>
+    <span className="font-bold underline underline-offset-4">{isUk ? 'УКР' : 'ENG'}</span>
   );
   const other = (
     <a href={localeHref} className={`satr-hover-underline text-brand-black no-underline ${focusRing}`}>
@@ -409,7 +409,7 @@ export function HomeHeroV4Final({
               className="block h-auto w-full"
             />
           </h1>
-          <p className="m-0 font-text text-h3-mobile text-brand-black md:text-h3-desktop">
+          <p className="m-0 font-ui text-h3-mobile text-brand-black md:text-h3-desktop">
             {tagline}
           </p>
         </div>
@@ -480,7 +480,7 @@ export function HomeHeroV4Final({
                         </a>
                       </h2>
                       {item.description ? (
-                        <p className="m-0 font-text text-[0.9375rem] leading-[1.5rem] text-brand-black md:text-[1rem] md:leading-[1.625rem]">
+                        <p className="m-0 font-ui text-[clamp(0.8125rem,0.55rem+1.1vw,1rem)] leading-[1.45] text-brand-black">
                           {item.description}
                         </p>
                       ) : null}
@@ -601,7 +601,7 @@ export function HomeHeroV4Final({
                       </a>
                     </h2>
                     {item.description ? (
-                      <p className="m-0 max-w-[395px] font-text text-[1rem] leading-[1.6] text-brand-muted">
+                      <p className="m-0 max-w-[395px] font-ui text-[1rem] leading-[1.6] text-brand-muted">
                         {item.description}
                       </p>
                     ) : null}

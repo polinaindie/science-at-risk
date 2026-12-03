@@ -139,16 +139,10 @@
           showAlert(form, code === 'expired' ? 'expired' : 'invalid');
           return;
         }
-        // The password from the invitation letter ("firstpassword" in the demo): first choose a
-        // password of your own, then the cabinet opens on an empty profile (the fill-in wizard).
+        // The password from the invitation letter ("firstpassword" in the demo): first choose a password
+        // of your own, then the cabinet opens on the profile the person filled in earlier.
         if (code === 'firstpassword') {
-          // A new invitation starts from nothing: drop any half-filled draft the demo kept in this browser.
-          try {
-            localStorage.removeItem('satr-first-fill');
-          } catch (e) {
-            /* nothing stored, nothing to drop */
-          }
-          go('set-password.html?then=welcome');
+          go('set-password.html?then=cabinet');
           return;
         }
         go(form.dataset.next);
@@ -225,10 +219,10 @@
       }
       if (first) return first.focus();
       busy(button, true);
-      // Coming from the invitation letter the next thing is the cabinet, not a new sign-in.
-      const toWelcome = new URLSearchParams(location.search).get('then') === 'welcome';
-      const welcome = location.pathname.replace(/[^/]*$/, '').replace(/uk\/$/, '') + 'cabinet/welcome';
-      setTimeout(() => go(toWelcome ? welcome : form.dataset.next || 'password-saved.html'), 900);
+      // Coming from the invitation the next thing is the cabinet, with the profile already filled in, not a new sign-in.
+      const toCabinet = new URLSearchParams(location.search).get('then') === 'cabinet';
+      const cabinet = location.pathname.replace(/[^/]*$/, '').replace(/uk\/$/, '') + 'cabinet';
+      setTimeout(() => go(toCabinet ? cabinet : form.dataset.next || 'password-saved.html'), 900);
     });
   });
 

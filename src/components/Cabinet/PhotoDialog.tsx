@@ -121,12 +121,18 @@ export function PhotoDialog({
         {error}
       </p>
 
-      <h3 className="mt-4 mb-2 font-ui text-[1rem] font-bold">{t.tipsTitle}</h3>
-      <ul className="m-0 list-disc space-y-1 pl-5 text-[1rem] leading-[1.375rem]">
-        {t.tips.map((x) => (
-          <li key={x}>{x}</li>
-        ))}
-      </ul>
+      <h3 className="mt-4 mb-2 font-ui text-[length:var(--text-ui)] font-bold">{t.tipsTitle}</h3>
+      <div className="flex items-start gap-5">
+        <figure className="m-0 shrink-0">
+          <img src={`${import.meta.env.BASE_URL}img/cabinet/photo-example.webp`} alt="" className="block aspect-square w-[132px] object-cover" />
+          <figcaption className="mt-2 max-w-[132px] font-ui text-breadcrumbs text-brand-muted">{t.example}</figcaption>
+        </figure>
+        <ul className="m-0 list-disc space-y-1 pl-5 text-[length:var(--text-ui)] leading-[1.5]">
+          {t.tips.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </div>
     </Modal>
   );
 }

@@ -37,17 +37,19 @@ import { Modal, StatusBadge } from './parts';
 import { societies, societyBySlug, societyName } from './societies';
 
 /** Every heading inside the profile, left column and right: 24px. */
-const H4 = 'font-heading text-heading-2 font-normal';
-/** The site's running text on an expert's page: IBM Plex Mono, 16 on a phone and 18 above. */
-const SITE_P = 'font-text text-[1rem] leading-[1.625rem] md:text-[1.125rem] md:leading-[1.875rem]';
-/** The small text in the site's project and publication cards: IBM Plex Mono, 15. */
-const SITE_SMALL = 'font-text text-[0.9375rem] leading-[1.5625rem]';
+const H4 = 'font-heading font-normal text-[length:var(--st-h2)] leading-[var(--st-h2-lh)] tracking-[-0.02em]';
+/** The prose of an expert's page (languages, research field, duties): e-Ukraine, as on the site's scientist page. */
+const SITE_P = 'font-text font-light text-[length:var(--st-read)] leading-[1.55]';
+/** The text in the site's project and publication cards (description, citation, role): e-Ukraine, as on the site. */
+const SITE_SMALL = 'font-text font-light text-[length:var(--text-ui)] leading-[1.55]';
+/** A short list line (the societies): IBM Plex Mono. */
+const SITE_LINE = 'font-ui text-[length:var(--text-ui)] leading-[1.55]';
 /** A project's or publication's title: serif, 20 on a phone and 22 above. */
-const CARD_TITLE = 'm-0 font-heading text-heading-3 font-normal';
+const CARD_TITLE = 'm-0 font-heading font-normal text-[length:var(--st-xl)] leading-[var(--st-xl-lh)]';
 /** The post is IBM Plex Mono 16, the place it belongs to is IBM Plex Mono: the same on every profile. */
-const POST = 'font-text text-[1rem] leading-[1.5rem]';
-const PLACE = 'font-ui text-[0.875rem] leading-[1.375rem] md:text-[0.9375rem]';
-const PARA = 'font-text text-text2-mobile md:text-text2-desktop';
+const POST = 'font-ui text-[length:var(--st-read)] leading-[var(--st-read-lh)]';
+const PLACE = 'font-ui text-[length:var(--text-ui)] leading-[1.55]';
+const PARA = 'font-ui text-text2-mobile md:text-text2-desktop';
 
 /* ------------------------------------------------------------------ view */
 
@@ -127,7 +129,7 @@ const ExperienceList = ({ items }: { items: ExperienceItem[] }) => (
       .filter((x) => !isExperienceEmpty(x))
       .map((x, i) => (
         <li key={i} className="grid grid-cols-[3.5rem_1fr] gap-x-2 md:grid-cols-[5rem_1fr] md:gap-x-3">
-          <span className="pt-[2px] text-[0.875rem] leading-[1.375rem] md:pt-[3px] md:text-[1rem]">{x.year}</span>
+          <span className="pt-[2px] text-[length:var(--st-read)] leading-[var(--st-read-lh)] md:pt-[3px]">{x.year}</span>
           <span>
             <span className={`block ${POST}`}>{x.position.charAt(0).toUpperCase() + x.position.slice(1)}</span>
             {x.place ? <span className={`mt-1 block ${PLACE}`}>{x.place}</span> : null}
@@ -148,15 +150,39 @@ function changeButton(
 ) {
   const t = cabinetCopy[locale].profile;
   if (locked || !onEdit) return null;
+  if (!filled) {
+    return (
+      <button
+        type="button"
+        onClick={() => onEdit(id)}
+        aria-label={`${t.add}: ${part}`}
+        className="satr-underlined-box inline-flex shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 font-ui text-[length:var(--step-xs)] leading-[var(--step-xs-lh)] tracking-[-0.03em] text-brand-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
+      >
+        <span className="satr-underlined">{t.add}</span>
+      </button>
+    );
+  }
+  /* A pencil with a tooltip ("Edit"); the tooltip shows on hover and keyboard focus. */
   return (
-    <button
-      type="button"
-      onClick={() => onEdit(id)}
-      aria-label={`${filled ? t.change : t.add}: ${part}`}
-      className="satr-underlined-box inline-flex shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 font-ui text-[0.875rem] leading-[1.25rem] tracking-[-0.03em] text-brand-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
-    >
-      <span className="satr-underlined">{filled ? t.change : t.add}</span>
-    </button>
+    <span className="group relative inline-flex shrink-0">
+      <button
+        type="button"
+        onClick={() => onEdit(id)}
+        aria-label={`${t.change}: ${part}`}
+        className="inline-grid size-[32px] cursor-pointer place-items-center border-0 bg-transparent p-0 text-brand-black hover:bg-brand-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
+      >
+        <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter">
+          <path d="M4 20h4L19 9l-4-4L4 16v4Z" />
+          <path d="M13 7l4 4" />
+        </svg>
+      </button>
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute right-0 top-full z-20 mt-1 hidden whitespace-nowrap bg-brand-black px-2 py-1 font-ui text-breadcrumbs text-white group-focus-within:block group-hover:block"
+      >
+        {t.change}
+      </span>
+    </span>
   );
 }
 
@@ -189,7 +215,7 @@ function ProfilePhoto({
           className="group relative block w-full cursor-pointer p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
         >
           {photo}
-          <span className="absolute inset-0 flex items-end justify-center bg-brand-black/45 p-4 font-ui text-[1rem] leading-[1.5rem] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:bg-transparent [@media(hover:none)]:opacity-100">
+          <span className="absolute inset-0 flex items-end justify-center bg-brand-black/45 p-4 font-ui text-[length:var(--text-ui)] leading-[1.5] text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:bg-transparent [@media(hover:none)]:opacity-100">
             <span className="[@media(hover:none)]:bg-brand-black/70 [@media(hover:none)]:px-2">
               {cabinetCopy[locale].photoDialog.title}
             </span>
@@ -240,8 +266,8 @@ function ProfileName({
           <h1
             className={`m-0 font-heading tracking-[-0.02em] ${
               compact
-                ? 'text-[1.75rem] leading-[2.125rem]'
-                : 'text-heading-entity'
+                ? 'text-[length:var(--st-xl)] leading-[var(--st-xl-lh)]'
+                : 'text-[length:var(--st-3xl)] leading-[var(--st-3xl-lh)] tracking-[-0.02em]'
             }`}
           >
             {name}
@@ -250,12 +276,12 @@ function ProfileName({
         {show !== 'name' ? (
           <>
             {position ? (
-              <p className={`m-0 ${POST} md:text-[1.125rem] md:leading-[1.625rem] ${show === 'both' ? 'mt-4' : ''}`}>
+              <p className={`m-0 ${POST} ${show === 'both' ? 'mt-4' : ''}`}>
                 {position.charAt(0).toUpperCase() + position.slice(1)}
               </p>
             ) : null}
             {profile.institution ? (
-              <p className={`m-0 mt-1 text-brand-muted ${PLACE}`}>{profile.institution}</p>
+              <p className={`m-0 mt-1 text-brand-black ${PLACE}`}>{profile.institution}</p>
             ) : null}
           </>
         ) : null}
@@ -341,7 +367,7 @@ export function ProfileView({
       <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
         {links.map((l) => (
           <li key={l.href}>
-            <a href={l.href} className="satr-hover-underline font-ui text-[1rem] leading-[1.625rem]">
+            <a href={l.href} className="satr-hover-underline font-ui text-[length:var(--st-read)] leading-[var(--st-read-lh)]">
               {l.label}
             </a>
           </li>
@@ -357,7 +383,7 @@ export function ProfileView({
         <ul className="m-0 flex list-none flex-wrap gap-x-2.5 gap-y-2.5 p-0">
           {keywords.map((k) => (
             <li key={k}>
-              <Tag as="span" className="text-[0.875rem]! leading-[1.375rem]! tracking-[-0.03em]! transition-colors hover:bg-brand-black hover:text-white">{k}</Tag>
+              <Tag as="span" className="text-breadcrumbs! leading-[22px]! transition-colors hover:bg-brand-black hover:text-white">{k}</Tag>
             </li>
           ))}
         </ul>
@@ -370,12 +396,12 @@ export function ProfileView({
     <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
       <StatusBadge status={unsentNow ? 'draft' : status} locale={locale}>
         {status === 'approved' && !unsentNow ? (
-          <Link href={siteHref} className="self-center text-[0.875rem]! leading-[1.25rem]!">
+          <Link href={siteHref} className="self-center text-[length:var(--text-ui)]! leading-[1.5]!">
             {t.openOnSite}
           </Link>
         ) : null}
         {status === 'pending' && onWithdraw ? (
-          <Link as="button" onClick={onWithdraw} className="self-center text-[0.875rem]! leading-[1.25rem]!">
+          <Link as="button" onClick={onWithdraw} className="self-center text-[length:var(--text-ui)]! leading-[1.5]!">
             {t.withdraw}
           </Link>
         ) : null}
@@ -384,7 +410,7 @@ export function ProfileView({
   );
 
   return (
-    <div className={unsentNow ? 'pb-28' : undefined}>
+    <div className={`satr-static-scale${unsentNow ? ' pb-28' : ''}`}>
       {discardOpen ? (
         <Modal
           title={t.unsent.discardTitle}
@@ -541,7 +567,7 @@ export function ProfileView({
                 .filter((x) => !isPublicationEmpty(x))
                 .map((x) => (
                   <li key={formatPublication(x)} className={`${CARD} grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-6`}>
-                    <span className="font-ui text-[1rem] leading-[1.75rem]">{x.year}</span>
+                    <span className="font-ui text-[length:var(--st-read)] leading-[var(--st-read-lh)]">{x.year}</span>
                     <div className="col-start-2">
                       <h3 className={CARD_TITLE}>{x.title}</h3>
                       {x.authors || x.journal || x.year || x.pages ? (
@@ -549,7 +575,7 @@ export function ProfileView({
                       ) : null}
                       {x.role ? (
                         <p className={`m-0 mt-4 ${SITE_SMALL}`}>
-                          {pub.roleIs}: {pub.roles[x.role]}
+                          {pub.roleIs}: {x.role === 'other' && x.roleOther ? x.roleOther : pub.roles[x.role]}
                         </p>
                       ) : null}
                     </div>
@@ -562,7 +588,7 @@ export function ProfileView({
             return (
               <Section title={t.headings.societies} action={change('societies', sec('societies'), mine.length > 0)}>
                 {mine.length ? (
-                  <ul className={`m-0 list-none p-0 ${SITE_SMALL}`}>
+                  <ul className={`m-0 list-none p-0 ${SITE_LINE}`}>
                     {mine.map((x, i) => (
                       <li key={x.slug} className="inline">
                         <a
@@ -659,6 +685,7 @@ const REQUIRED: (keyof ProfileData)[] = [
   'nameEn',
   'institution',
   'languages',
+  'orcid',
   'activity',
   'researchArea',
   'field',
@@ -744,7 +771,8 @@ export function ProfileEditForm({
     });
     if (!p.year.trim()) out.year = t.errors.required;
     else if (!isYear(p.year)) out.year = t.errors.year;
-    if (p.url.trim() && !isUrl(p.url)) out.url = t.errors.url;
+    if (!p.url.trim()) out.url = t.errors.required;
+    else if (!isUrl(p.url)) out.url = t.errors.url;
     return out;
   };
 
@@ -764,7 +792,7 @@ export function ProfileEditForm({
     const r = draft[key][i] ?? emptyProject;
     const out: Partial<Record<keyof Project, string>> = {};
     if (isProjectEmpty(r)) return out;
-    (['title', 'description', 'role'] as const).forEach((k) => {
+    (['title', 'description', 'role', 'url'] as const).forEach((k) => {
       if (!r[k].trim()) out[k] = t.errors.required;
     });
     if (r.url.trim() && !isUrl(r.url)) out.url = t.errors.url;
@@ -865,6 +893,8 @@ export function ProfileEditForm({
   const experienceRows = (key: 'experience' | 'expertExperience', title: string, addLabel: string) => {
     const list = draft[key];
     const rows: ExperienceItem[] = list.length ? list : [{ ...emptyExperience }];
+    const max = 7;
+    const atLimit = max > 0 && rows.length >= max;
     const change = (i: number, patch: Partial<ExperienceItem>) => {
       const next = rows.map((r) => ({ ...r }));
       next[i] = { ...next[i], ...patch };
@@ -909,7 +939,7 @@ export function ProfileEditForm({
                   <Link
                     as="button"
                     onClick={() => set(key, rows.filter((_, n) => n !== i))}
-                    className="text-[1rem]! leading-[1.5rem]!"
+                    className="text-[length:var(--text-ui)]! leading-[1.5]!"
                   >
                     {pub.remove}
                   </Link>
@@ -919,9 +949,17 @@ export function ProfileEditForm({
           );
         })}
         <div>
-          <Button variant="bordered" type="button" onClick={() => set(key, [...rows, { ...emptyExperience }])}>
+          <Button
+            variant="bordered"
+            type="button"
+            disabled={atLimit}
+            onClick={() => set(key, [...rows, { ...emptyExperience }])}
+          >
             + {addLabel}
           </Button>
+          {max ? (
+            <p className="mt-2 font-ui text-breadcrumbs text-brand-muted">{t.experience.expertLimit}</p>
+          ) : null}
         </div>
       </div>
     );
@@ -955,7 +993,7 @@ export function ProfileEditForm({
                 />
               ) : (
                 <TextField
-                  label={pr.fields[part] + (part === 'url' ? '' : ' *')}
+                  label={pr.fields[part] + ' *'}
                   value={r[part]}
                   type={part === 'url' ? 'url' : undefined}
                   onChange={(e) => change(i, { [part]: e.currentTarget.value })}
@@ -979,7 +1017,7 @@ export function ProfileEditForm({
               <Link
                 as="button"
                 onClick={() => set(key, rows.filter((_, n) => n !== i))}
-                className="text-[1rem]! leading-[1.5rem]!"
+                className="text-[length:var(--text-ui)]! leading-[1.5]!"
               >
                 {pub.remove}
               </Link>
@@ -1104,7 +1142,7 @@ export function ProfileEditForm({
                   {draft.imageSrc ? f.photoChange : f.photoAdd}
                 </Button>
                 {draft.imageSrc ? (
-                  <Link as="button" onClick={() => set('imageSrc', '')} className="text-[1rem]! leading-[1.5rem]!">
+                  <Link as="button" onClick={() => set('imageSrc', '')} className="text-[length:var(--text-ui)]! leading-[1.5]!">
                     {t.photoRemove}
                   </Link>
                 ) : null}
@@ -1220,7 +1258,7 @@ export function ProfileEditForm({
             const field = (k: 'title' | 'authors' | 'journal' | 'year' | 'pages' | 'url', note?: string) => (
               <div>
                 <TextField
-                  label={pub.fields[k] + (i === 0 && k !== 'pages' && k !== 'url' ? ' *' : '')}
+                  label={pub.fields[k] + (i === 0 && k !== 'pages' ? ' *' : '')}
                   value={cur[k]}
                   onChange={(e) => {
                     let v = e.currentTarget.value;
@@ -1245,7 +1283,7 @@ export function ProfileEditForm({
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-heading text-h2-mobile font-normal md:text-h2-desktop">{pub.titles[i]}</h3>
                   {i > 0 ? (
-                    <Link as="button" onClick={() => removePub(i)} className="text-[1rem]! leading-[1.5rem]!">
+                    <Link as="button" onClick={() => removePub(i)} className="text-[length:var(--text-ui)]! leading-[1.5]!">
                       {pub.remove}
                     </Link>
                   ) : null}
@@ -1259,7 +1297,7 @@ export function ProfileEditForm({
                 </div>
                 <FieldSelect
                   label={pub.fields.role}
-                  options={(['author', 'lead', 'coauthor'] as const).map((r) => ({
+                  options={(['author', 'lead', 'coauthor', 'other'] as const).map((r) => ({
                     value: r,
                     label: pub.roles[r],
                   }))}
@@ -1267,6 +1305,18 @@ export function ProfileEditForm({
                   onChange={(v) => setPub(i, { role: v as Publication['role'] })}
                   placeholder={t.select}
                 />
+                {cur.role === 'other' ? (
+                  <div>
+                    <TextField
+                      label={pub.roleOther + ' *'}
+                      value={cur.roleOther ?? ''}
+                      onChange={(e) => setPub(i, { roleOther: e.currentTarget.value })}
+                      aria-invalid={tried && !(cur.roleOther ?? '').trim() ? true : undefined}
+                      className="max-w-none"
+                    />
+                    {err(tried && !(cur.roleOther ?? '').trim() && t.errors.required)}
+                  </div>
+                ) : null}
                 {field('url', pub.hints.url)}
               </div>
             );
@@ -1313,7 +1363,7 @@ export function ProfileEditForm({
                 <Link
                   as="button"
                   onClick={() => set('extraKnowledge', draft.extraKnowledge.filter((_, n) => n !== i))}
-                  className="text-[1rem]! leading-[1.5rem]!"
+                  className="text-[length:var(--text-ui)]! leading-[1.5]!"
                 >
                   {t.picker.removeField}
                 </Link>
@@ -1366,7 +1416,7 @@ export function ProfileEditForm({
                         set('activities', draft.activities.filter((_, n) => n !== i));
                         setActCount((n) => Math.max(1, n - 1));
                       }}
-                      className="text-[1rem]! leading-[1.5rem]!"
+                      className="text-[length:var(--text-ui)]! leading-[1.5]!"
                     >
                       {pub.remove}
                     </Link>
@@ -1423,6 +1473,9 @@ export function ProfileEditForm({
 
         {on('recommenders') ? (
           <Group bare={!!want} title={t.groups.recommenders} note={t.recommenders.lede}>
+            <p className="m-0 border-l-4 border-brand-black pl-4 font-ui text-[length:var(--text-ui)] leading-[1.5]">
+              {t.recommenders.privateNote}
+            </p>
             {[0, 1, 2].map((i) => {
               const r = recAt(i);
               const issue = recIssues(i);
@@ -1460,14 +1513,13 @@ export function ProfileEditForm({
                 </div>
               );
             })}
-            <p className="font-ui text-breadcrumbs text-brand-muted">{t.recommenders.privateNote}</p>
           </Group>
         ) : null}
 
         {on('consents') ? (
           <Group bare={!!want} title={t.groups.consents}>
             <div>
-              <label className="flex cursor-pointer items-start gap-3 font-text text-text2-mobile md:text-text2-desktop">
+              <label className="flex cursor-pointer items-start gap-3 font-ui text-text2-mobile md:text-text2-desktop">
                 <input
                   type="checkbox"
                   checked={draft.consents.personalData}
@@ -1480,10 +1532,10 @@ export function ProfileEditForm({
               {err(tried && !draft.consents.personalData && t.errors.consent)}
             </div>
             <fieldset className="m-0 min-w-0 border-0 p-0">
-              <legend className="font-text text-text2-mobile md:text-text2-desktop">{t.consents.publish} *</legend>
+              <legend className="font-ui text-text2-mobile md:text-text2-desktop">{t.consents.publish} *</legend>
               <div className="mt-4 flex flex-wrap gap-6">
                 {(['yes', 'no'] as const).map((v) => (
-                  <label key={v} className="flex cursor-pointer items-center gap-3 font-text text-text2-mobile md:text-text2-desktop">
+                  <label key={v} className="flex cursor-pointer items-center gap-3 font-ui text-text2-mobile md:text-text2-desktop">
                     <input
                       type="radio"
                       name="consent-publish"
@@ -1505,21 +1557,16 @@ export function ProfileEditForm({
 
       {step ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-brand-black bg-brand-white">
-          <div className="mx-auto flex max-w-[1744px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 xl:px-10">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              <Link as="button" onClick={() => step.onExit?.(draft)} className="text-[1rem]! leading-[1.5rem]!">
-                {step.exitLabel}
-              </Link>
-            </div>
+          <div className="mx-auto flex max-w-[1744px] flex-wrap items-center justify-end gap-x-6 gap-y-3 px-4 pt-4 pb-10 xl:px-10">
             {/* on a phone the two buttons share the whole width of the bar, side by side */}
             <div className="flex flex-wrap items-center gap-3 max-md:w-full max-md:flex-nowrap">
               {step.onBack ? (
-                <Button variant="bordered" type="button" onClick={step.onBack} className="max-md:flex-1">
+                <Button variant="bordered" type="button" onClick={step.onBack} className="w-[220px] justify-center max-md:w-auto max-md:flex-1">
                   {step.backLabel}
                 </Button>
               ) : null}
               {step.hideNext ? null : (
-                <Button variant="black" type="submit" disabled={step.nextDisabled} aria-busy={step.nextDisabled || undefined} className="disabled:opacity-60 max-md:flex-1">
+                <Button variant="black" type="submit" disabled={step.nextDisabled} aria-busy={step.nextDisabled || undefined} className="w-[220px] justify-center disabled:opacity-60 max-md:w-auto max-md:flex-1">
                   {step.nextLabel}
                 </Button>
               )}
@@ -1701,7 +1748,7 @@ function SocietyPicker({
             {shown.length ? (
               shown.map((x) => (
                 <li key={x.slug} role="option" aria-selected={value.includes(x.slug)}>
-                  <label className="flex cursor-pointer items-start gap-3 px-4 py-2.5 font-text text-[1rem] leading-[1.375rem] hover:bg-brand-black/5">
+                  <label className="flex cursor-pointer items-start gap-3 px-4 py-2.5 font-ui text-[length:var(--text-ui)] leading-[1.5] hover:bg-brand-black/5">
                     <input
                       type="checkbox"
                       checked={value.includes(x.slug)}
@@ -1730,7 +1777,7 @@ function SocietyPicker({
                 variant="accent"
                 onClick={() => toggle(x.slug)}
                 aria-label={`${societyName(x, locale)} ✕`}
-                className="min-h-[36px]! py-1.5! text-[0.875rem]! leading-[1.25rem]! tracking-[-0.03em]!"
+                className="min-h-[36px]! py-1.5! text-[length:var(--step-xs)]! leading-[var(--step-xs-lh)]! tracking-[-0.03em]!"
               >
                 {x.name} ✕
               </Tag>

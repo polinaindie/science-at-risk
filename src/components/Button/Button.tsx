@@ -6,6 +6,10 @@ export type ButtonVariant = 'black' | 'white' | 'bordered';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
+  /** Draws the same button as a link (a card's "More details" / "Download"). */
+  href?: string;
+  target?: string;
+  rel?: string;
   children?: ReactNode;
 }
 
@@ -26,6 +30,9 @@ export function Button({
   className = '',
   children = 'Детальніше',
   type = 'button',
+  href,
+  target,
+  rel,
   onMouseEnter,
   onMouseLeave,
   ...props
@@ -34,9 +41,12 @@ export function Button({
   const strokeWidth = variant === 'bordered' && !hovered ? 2 : 0;
   const squircle = useSquircleClipPath({ radius: 16, smoothing: 0.9, strokeWidth });
 
+  // The same element drawn as a link when it has an href (typed as the button it otherwise is).
+  const Root = (href ? 'a' : 'button') as 'button';
+  const own = href ? { href, target, rel } : { type };
   return (
-    <button
-      type={type}
+    <Root
+      {...own}
       className={`satr-squircle ${variantClass[variant]} ${className}`.trim()}
       // Read by public/js/satr-shape.js on the static pages; React draws the shape itself.
       data-squircle="bg"
@@ -54,7 +64,7 @@ export function Button({
       <span ref={squircle.ref} className="satr-squircle__bg" style={squircle.style} aria-hidden />
       <SquircleDefs clipId={squircle.clipId} pathD={squircle.pathD} />
       {children}
-    </button>
+    </Root>
   );
 }
 

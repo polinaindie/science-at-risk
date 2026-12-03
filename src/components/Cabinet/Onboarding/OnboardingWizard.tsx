@@ -83,7 +83,7 @@ function StepMark({ state, children }: { state: 'done' | 'current' | 'todo'; chi
   const sq = useSquircleClipPath({ radius: 10, smoothing: 0.9, strokeWidth: state === 'todo' ? 2 : 0 });
   const fill = state === 'done' ? 'bg-brand-accent-green' : state === 'current' ? 'bg-brand-accent-yellow' : 'bg-brand-black';
   return (
-    <span aria-hidden className="relative grid size-[32px] shrink-0 place-items-center text-[0.75rem] leading-none text-brand-black">
+    <span aria-hidden className="relative grid size-[32px] shrink-0 place-items-center text-[length:var(--step-xs)] leading-none text-brand-black">
       <span ref={sq.ref} className={`absolute inset-0 ${fill}`} style={sq.style} />
       <SquircleDefs clipId={sq.clipId} pathD={sq.pathD} />
       <span className="relative grid place-items-center">{children}</span>
@@ -203,7 +203,7 @@ export function OnboardingWizard({
           <h1 ref={headingRef} tabIndex={-1} className="font-heading text-h1-mobile outline-none md:text-h2-desktop lg:text-h1-desktop">
             {t.exited.title}
           </h1>
-          <p className="mt-4 font-text text-text2-mobile md:text-text2-desktop">{t.exited.text}</p>
+          <p className="mt-4 font-ui text-text2-mobile md:text-text2-desktop">{t.exited.text}</p>
           <div className="mt-8">
             <Button variant="black" type="button" onClick={() => setExited(false)}>
               {t.exited.back}
@@ -219,7 +219,7 @@ export function OnboardingWizard({
           <h1 ref={headingRef} tabIndex={-1} className="mx-auto max-w-[760px] font-heading text-h1-mobile outline-none md:text-h2-desktop lg:text-h1-desktop">
             {t.welcome.title}
           </h1>
-          <p className="mx-auto mt-5 max-w-[620px] font-text text-text2-mobile md:text-text2-desktop">{t.welcome.lede}</p>
+          <p className="mx-auto mt-5 max-w-[620px] font-ui text-text2-mobile md:text-text2-desktop">{t.welcome.lede}</p>
           <div className="mt-14 flex flex-col items-center gap-4">
             <Button variant="black" type="button" onClick={() => goTo(0)} className="min-w-[240px] justify-center">
               {t.welcome.start}
@@ -237,10 +237,10 @@ export function OnboardingWizard({
           <p className="m-0 font-ui text-text1-mobile text-brand-muted">{t.progress(index + 1, STEP_ORDER.length)}</p>
           {tick}
         </div>
-        <h1 ref={headingRef} tabIndex={-1} className="font-heading text-h1-mobile outline-none md:text-h2-desktop lg:text-h1-desktop">
+        <h1 ref={headingRef} tabIndex={-1} className="font-heading text-h2-mobile outline-none md:text-h2-desktop">
           {copy.title}
         </h1>
-        <p className="mt-4 max-w-[760px] font-text text-text2-mobile md:text-text2-desktop">{copy.lede}</p>
+        <p className="mt-4 max-w-[760px] font-ui text-text2-mobile md:text-text2-desktop">{copy.lede}</p>
         <p className="mt-3 font-ui text-breadcrumbs text-brand-muted">{edit.required}</p>
       </header>
     );
@@ -249,7 +249,7 @@ export function OnboardingWizard({
       return (
         <div>
           {heading}
-          <div className="max-w-[820px]">
+          <div>
           <ProfileEditForm
             key={`${locale}-${id}`}
             locale={locale}
@@ -280,16 +280,16 @@ export function OnboardingWizard({
     return (
       <div>
         {heading}
-        <div ref={missingRef} className={`mb-10 max-w-[820px] border-2 border-brand-black p-5 ${missing.length ? 'bg-brand-accent-yellow' : 'bg-white'}`}>
+        <div ref={missingRef} className={`mb-10 border-2 border-brand-black p-5 ${missing.length ? 'bg-brand-accent-yellow' : 'bg-white'}`}>
           <h2 className="m-0 font-ui text-h3-mobile md:text-h3-desktop">
             {missing.length ? t.review.missingTitle : t.review.missingOk}
           </h2>
           {missing.length ? (
             <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">
               {missing.map((m) => (
-                <li key={m} className="flex flex-wrap items-baseline justify-between gap-x-4 font-text text-text2-mobile md:text-text2-desktop">
+                <li key={m} className="flex flex-wrap items-baseline justify-between gap-x-4 font-ui text-text2-mobile md:text-text2-desktop">
                   <span>{t.review.missing[m] ?? t.steps[m].title}</span>
-                  <Link as="button" onClick={() => goTo(STEP_ORDER.indexOf(m))} className="text-[1rem]! leading-[1.5rem]!">
+                  <Link as="button" onClick={() => goTo(STEP_ORDER.indexOf(m))} className="text-[length:var(--text-ui)]! leading-[1.5]!">
                     {t.review.fix}
                   </Link>
                 </li>
@@ -313,7 +313,7 @@ export function OnboardingWizard({
           />
         </div>
 
-        <div className="max-w-[820px]">
+        <div>
           <h2 className="font-heading text-h2-mobile md:text-h2-desktop">{t.review.consentsTitle}</h2>
           <p className="mb-8 mt-2 font-ui text-breadcrumbs text-brand-muted">{t.review.consentsLede}</p>
           <ProfileEditForm
@@ -360,7 +360,7 @@ export function OnboardingWizard({
                   disabled={locked}
                   aria-current={current ? 'step' : undefined}
                   onClick={() => goTo(i)}
-                  className={`flex w-full cursor-pointer items-center gap-3 border-0 bg-transparent p-0 py-2.5 text-left font-ui text-text1-mobile text-brand-black md:text-text1-desktop disabled:cursor-default disabled:opacity-45 ${current ? 'font-bold' : ''}`}
+                  className={`flex w-full cursor-pointer items-start gap-3 border-0 bg-transparent p-0 py-2.5 text-left font-ui text-text1-mobile text-brand-black md:text-text1-desktop disabled:cursor-default disabled:opacity-45 ${current ? 'font-bold' : ''}`}
                 >
                   <StepMark state={done ? 'done' : current ? 'current' : 'todo'}>
                     {done ? (
@@ -371,7 +371,7 @@ export function OnboardingWizard({
                       i + 1
                     )}
                   </StepMark>
-                  <span className={current ? 'satr-underlined [--satr-ul:2px]' : ''}>{t.steps[id].title}</span>
+                  <span>{current ? <span className="satr-underlined [--satr-ul:2px]">{t.steps[id].title}</span> : t.steps[id].title}</span>
                   {done ? <span className="sr-only"> ✓</span> : null}
                 </button>
               </li>

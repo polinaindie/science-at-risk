@@ -9,6 +9,7 @@ import {
   type InfrastructuresSectionProps,
 } from '@/components/InfoSection';
 import { Footer, type FooterProps } from '@/components/Footer';
+import { researchPaperProps } from '@/components/PaperCard/researchPaper';
 import { homeCopyUk, homeHeroEn, type HomeLocale } from './homeCopy';
 
 export interface HomePageV6Props {
@@ -37,49 +38,32 @@ export const defaultResearchV6: ResearchSectionProps = {
     linkLabel: 'Show all studies',
     linkHref: live('research.html'),
   },
+  // The same three documents, dates, authors and links as on the Research page.
   papers: [
-    {
-      title: 'Impact of the War on Different Categories of Ukrainian Scholars',
-      description: 'Author(-s): Olena Kozak, Lidia Kuzemska, Yevheniia Polishchuk, Kateryna Chuyeva',
-      href: live('research/impact-of-the-war-on-different-categories-of-ukrainian-scholars.html'),
-      downloadHref: '/research/impact-of-the-war-on-different-categories-of-ukrainian-scholars.pdf',
-    },
-    {
-      title:
-        'Support Mechanisms for Researchers at Risk: Historical Development, Survey Evidence, and Policy Lessons from Wartime Ukraine',
-      description: 'Author(-s): Ilona Sviezhentseva, Igor Lyman',
-      href: live('research/support-mechanisms-for-researchers-at-risk-historical-development-survey-evidence-and-policy-lessons-from-wartimeukraine.html'),
-      downloadHref: '/research/support-mechanisms-for-researchers-at-risk.pdf',
-    },
-    {
-      title:
-        'Strategic priority-setting in research in times of crisis: how to optimise decision-making for societal resilience',
-      description:
-        'Author(-s): Pavel Gol’din, Oleksiy Kolezhuk, Vitaliy Omelyanenko, Anna Vorontsova, Svitlana Tarasenko',
-      href: live('research/strategic-priority-setting-in-research-in-times-of-crisis-how-to-optimise-decision-making-for-societal-resilience.html'),
-      downloadHref: '/research/strategic-priority-setting-in-research.pdf',
-    },
-  ],
+    'impact-of-the-war-on-different-categories-of-ukrainian-scholars',
+    'support-mechanisms-for-researchers-at-risk-historical-development-survey-evidence-and-policy-lessons-from-wartimeukraine',
+    'strategic-priority-setting-in-research-in-times-of-crisis-how-to-optimise-decision-making-for-societal-resilience',
+  ].map((slug) => researchPaperProps(slug, 'en', { base: import.meta.env.BASE_URL })),
 };
 
 export const defaultInfrastructureV6: InfrastructuresSectionProps = {
   cards: [
     {
       title: 'Institute for Problems of Cryobiology and Cryomedicine',
-      amount: '~ 500 000 UAH',
+      amount: '~ 11 000 USD',
       href: live('infrastructure/instytut-problem-kriobiolohii-i-kriomedytsyny.html'),
       showMetaLabels: true,
     },
     {
       title:
         'Danilevsky Institute for Endocrine Pathology Problems of the National Academy of Medical Sciences of Ukraine',
-      amount: '~ 3 478 972 UAH',
+      amount: '~ 77 000 USD',
       href: live('infrastructure/instytut-problem-endokrynnoi-patolohii-im-vya-danylevskoho-namn-ukrainy.html'),
       showMetaLabels: true,
     },
     {
       title: 'Institute for Safety Problems of Nuclear Power Plants',
-      amount: '~ 366 627 780 UAH',
+      amount: '~ 8 100 000 USD',
       href: live('infrastructure/instytut-problem-bezpeky-atomnykh-elektrostantsii.html'),
       showMetaLabels: true,
     },
@@ -173,11 +157,11 @@ const FLOW_PAD_FOOTER = 'max-lg:[&>footer>div]:pb-20 max-lg:[&>footer>div]:pt-[1
  *  it: at 1024x820 Research comes out at 0.63, which put the papers' authors
  *  and file types at 11px. From `lg` — where the deck can be on — the body
  *  type in a block's cards is held at 16px on screen at the least, by growing
- *  it as far as the scale takes it back. Unscaled, `--satr-fit` is 1 and this
+ *  it as far as the scale takes it back. The card lines in `ui` (text2-desktop) are held to the same floor. Unscaled, `--satr-fit` is 1 and this
  *  is their usual 18px. The fit then solves for the taller block; the
  *  headings, which have size to spare, give up the difference. */
 const FIT_FLOOR =
-  'lg:[&_p.font-text]:text-[length:max(18px,calc(16px/var(--satr-fit,1)))] lg:[&_p.font-text]:leading-[max(26px,calc(23px/var(--satr-fit,1)))] lg:[&_p[class*=text1-desktop]]:text-[length:max(18px,calc(16px/var(--satr-fit,1)))] lg:[&_p[class*=text1-desktop]]:leading-[max(28px,calc(25px/var(--satr-fit,1)))]';
+  'lg:[&_p.font-text:not(.satr-fit-text)]:text-[length:max(18px,calc(16px/var(--satr-fit,1)))] lg:[&_p.font-text:not(.satr-fit-text)]:leading-[max(26px,calc(23px/var(--satr-fit,1)))] lg:[&_p[class*=text1-desktop]]:text-[length:max(18px,calc(16px/var(--satr-fit,1)))] lg:[&_p[class*=text1-desktop]]:leading-[max(28px,calc(25px/var(--satr-fit,1)))] min-[1920px]:[&_p.font-text:not(.satr-fit-text)]:text-[length:max(21.6px,calc(19.2px/var(--satr-fit,1)))] min-[1920px]:[&_p.font-text:not(.satr-fit-text)]:leading-[max(31px,calc(27.6px/var(--satr-fit,1)))] min-[1920px]:[&_p[class*=text1-desktop]]:text-[length:max(21.6px,calc(19.2px/var(--satr-fit,1)))] min-[1920px]:[&_p[class*=text1-desktop]]:leading-[max(33.6px,calc(30px/var(--satr-fit,1)))] lg:[&_p.font-ui[class*=text2-desktop]]:text-[length:max(18px,calc(16px/var(--satr-fit,1)))] lg:[&_p.font-ui[class*=text2-desktop]]:leading-[max(26px,calc(23px/var(--satr-fit,1)))] min-[1920px]:[&_p.font-ui[class*=text2-desktop]]:text-[length:max(21.6px,calc(19.2px/var(--satr-fit,1)))] min-[1920px]:[&_p.font-ui[class*=text2-desktop]]:leading-[max(31px,calc(27.6px/var(--satr-fit,1)))]';
 
 /** These blocks stand on the foot of the screen rather than in the middle of
  *  it: the title sits at the bottom of its column and the list's last rule is

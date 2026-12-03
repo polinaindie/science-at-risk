@@ -8,10 +8,10 @@
 .breadcrumbs__divider,
 .breadcrumbs span {
     font-family: var(--font-ui, "IBM Plex Mono", monospace);
-    font-size: 0.7778rem;
+    font-size: var(--text-breadcrumbs, 14px);
     font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: -0.03em;
+    line-height: var(--text-breadcrumbs-lh, 1.4);
+    letter-spacing: var(--text-breadcrumbs-ls, -0.03em);
 }
 
 /* A long last crumb (the title of a research paper or a story) is cut with an ellipsis instead of running off the screen. */
@@ -19,3 +19,6 @@
 .breadcrumbs__item, .breadcrumbs__divider { flex: 0 0 auto; }
 .breadcrumbs__item:last-child { flex: 0 1 auto; min-width: 0; }
 .breadcrumbs__item:last-child span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A trail of two steps (Main / Page) is not shown; it appears from three. Items and dividers alternate, so fewer than 4 children = 2 steps. */
+.breadcrumbs:not(:has(> .breadcrumbs__list > :nth-child(4))) { display: none; }

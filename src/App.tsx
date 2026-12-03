@@ -31,6 +31,10 @@ export function App() {
       />
     );
   }
+  // `/apply` is the open application form (not linked from the site, shared by link): the wizard, then "received".
+  if (/^\/apply\/?$/.test(path)) {
+    return <CabinetDemo section="profile" firstLogin apply controls={false} />;
+  }
   // `/uk` is the Ukrainian home page: the same page, in Ukrainian.
   const uk = /^\/uk\/?$/.test(path);
   return <HomePageV6 locale={uk ? 'uk' : 'en'} />;

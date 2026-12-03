@@ -170,7 +170,7 @@ function PopularTags({ label, tags }: { label: string; tags: HomeScientistsTag[]
 
   return (
     <div ref={boxRef} className="max-w-full md:ml-auto" style={{ width }}>
-      <p className="mb-3 font-text text-text1-mobile text-brand-black md:text-[1rem] md:leading-[1.5rem]">
+      <p className="mb-3 font-ui text-text1-mobile text-brand-black md:text-[1rem] md:leading-[1.5rem]">
         {label}
       </p>
       <div ref={listRef} className="flex flex-wrap gap-2.5" role="list">
@@ -201,7 +201,7 @@ function PopularTags({ label, tags }: { label: string; tags: HomeScientistsTag[]
 export function HomeScientistsBlock({
   title = 'Find partners in Ukrainian science',
   scopeLabel = 'Search in',
-  popularLabel = 'Popular domains',
+  popularLabel = 'Popular requests',
   modes = defaultModes,
   defaultScope = 'scientists',
   onSearch,
@@ -317,7 +317,7 @@ export function HomeScientistsBlock({
             />
             {/* Wraps rather than truncates: a reader who widens the letter
                 spacing still gets the whole label, not an ellipsis. */}
-            <span className="satr-float__label max-w-full font-text text-brand-muted">
+            <span className="satr-float__label max-w-full font-ui text-brand-muted">
               {mode.placeholder}
             </span>
           </label>
@@ -343,7 +343,7 @@ export function HomeScientistsBlock({
               className="items-end"
               render={(m) => (
                 <>
-                  <p className={`m-0 font-text text-brand-black ${fitTextClass}`}>{m.note}</p>
+                  <p className={`m-0 font-ui text-brand-black ${fitTextClass}`}>{m.note}</p>
                   <Link href={m.noteHref} className="mt-6">
                     {m.noteLinkLabel}
                   </Link>

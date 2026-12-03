@@ -3,6 +3,7 @@
 @import '../../public/css/tokens.css';
 @import '../../public/css/satr-base.css';
 @import '../../public/css/type-scale.css';
+@import '../../public/css/type-styles.css';
 @import '../../public/css/satr-auth.css';
 @import '../../public/css/satr-squircle.css';
 @import '../../public/css/satr-components.css';
@@ -91,7 +92,7 @@
   --text-heading-3--line-height: var(--heading-3-lh);
   --text-heading-3--letter-spacing: var(--heading-3-ls);
 
-  --text-breadcrumbs: 14px;
+  --text-breadcrumbs: 0.7778rem;
   --text-breadcrumbs--line-height: 1.4;
   --text-breadcrumbs--letter-spacing: -0.03em;
 
@@ -126,7 +127,7 @@
   body {
     font-family: var(--font-ui);
     font-weight: 400;
-    font-size: 18px;
+    font-size: 1rem;
     color: var(--color-brand-black);
     background-color: var(--color-brand-white);
     line-height: 1;
@@ -160,3 +161,52 @@
 .rich-text a { text-decoration: underline; text-underline-offset: 3px; }
 .rich-text strong { font-weight: 700; }
 .rich-text > :first-child { margin-top: 8px; }
+
+/* The profile view reads like the site's expert page: --st-* are only aliases of the one scale (--step-*, public/css/type-scale.css), so they follow
+   the root size on large desktops too. Used by Profile.tsx as var(--st-*). */
+:root {
+  --st-xs: var(--step-xs);
+  --st-xs-lh: var(--step-xs-lh);
+  --st-sm: var(--step-sm);
+  --st-sm-lh: var(--step-sm-lh);
+  --st-md: var(--step-md);
+  --st-md-lh: var(--step-md-lh);
+  --st-read: var(--step-read);
+  --st-read-lh: var(--step-read-lh);
+  --st-lg: var(--step-lg);
+  --st-lg-lh: var(--step-lg-lh);
+  --st-xl: var(--step-xl);
+  --st-xl-lh: var(--step-xl-lh);
+  --st-2xl: var(--step-2xl);
+  --st-2xl-lh: var(--step-2xl-lh);
+  --st-3xl: var(--step-3xl);
+  --st-3xl-lh: var(--step-3xl-lh);
+  --st-name: var(--step-name);
+  --st-name-lh: var(--step-name-lh);
+  --st-h1: var(--step-h1);
+  --st-h1-lh: var(--step-h1-lh);
+  --st-h2: var(--step-h2);
+  --st-h2-lh: var(--step-h2-lh);
+  --st-h3: var(--step-h3);
+  --st-h3-lh: var(--step-h3-lh);
+  --st-text1: var(--step-text1);
+  --st-text1-lh: var(--step-text1-lh);
+  --st-text2: var(--step-text2);
+  --st-text2-lh: var(--step-text2-lh);
+  --st-tab: var(--step-tab);
+  --st-tab-lh: var(--step-tab-lh);
+}
+
+/* The cabinet's pages read like the site: the type is the one scale (--step-*, grows with the root on large desktops); only the spacing
+   stays on a 4px grid (as the site's --space-*), not on the app's 18px root. Put on the <main> of each cabinet page. */
+.satr-cabinet-scale {
+  --spacing: 4px;
+}
+
+/* What a person types in a cabinet field is set at the site's reading size (the label rests on the same line and shrinks from it). */
+.satr-cabinet-scale .satr-float > :is(input, textarea):not(#_),
+.satr-cabinet-scale .satr-float > .satr-float__label:not(#_) {
+  font-size: var(--step-read);
+  line-height: var(--step-read-lh);
+}
+

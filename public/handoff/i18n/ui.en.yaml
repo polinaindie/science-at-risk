@@ -97,7 +97,7 @@ scientists.title: "Find partners in Ukrainian science"  # UK: homeCopy.ts scient
 scientists.scope_aria: "Search in"
 scientists.scope_scientists: "Scientists"
 scientists.scope_societies: "Societies"
-scientists.search_placeholder: "Enter name, scientific field or speciality"  # UK home block has a shorter one: "Введіть наукову галузь або ім’я"
+scientists.search_placeholder: "Enter scientific field or name"  # the same as the home block
 scientists.search_button: "Find scientists"
 scientists.popular: "Popular specialities"  # home block uses "Популярні запити" (Popular requests)
 scientists.popular_requests: "Popular requests"
@@ -120,7 +120,7 @@ scientists.all_link: "To the full database of scientists"
 # Societies list (public/societies.html, public/js/societies-filter.js)
 # ----------------------------------------------------------------------
 societies.title: "Find partners in Ukrainian science"
-societies.search_placeholder: "Society name or domain, e.g. Medicine"  # UK home block: "Введіть галузь або назву товариства"
+societies.search_placeholder: "Enter field or society name"  # the same as the home block
 societies.search_button: "Find societies"
 societies.popular: "Popular domains"
 societies.domain_aria: "Domains"
@@ -143,6 +143,7 @@ society.projects: "Main projects of the society"  # EN page says "of the company
 society.collaboration: "Which collaboration would be the most interesting/priority?"
 society.donors: "The main donors of the society"
 society.members: "Number of members"  # EN page: "The number of members of the society as of filling out the application"
+society.write_to: "Write to {{ .Name }}"  # button in the aside that opens the contact modal (also on the scientist page)
 society.website: "Website"
 society.facebook: "Facebook"
 
@@ -181,9 +182,10 @@ units.kb: "KB"
 stories.title: "Stories"
 stories.type_aria: "Type"
 stories.type_all: "All"
-stories.type_stories: "Stories"
+stories.type_stories: "Feature"  # the type `story` is labelled Feature on the live site
 stories.type_blogs: "Blogs"
 stories.type_news: "News"
+stories.toc_title: "In this article"  # right-column menu of an article, from three sections up
 stories.read: "Read"  # UK home card
 stories.read_story: "Read Story"
 stories.other_stories: "Other stories"
@@ -291,8 +293,8 @@ cookies.decline: "Decline"
 date.short: "02.01.06"  # stories/cards: 20.03.23 (DD.MM.YY); same in both languages
 date.long: "2 January 2006"  # infrastructure "Need updated": EN 12 November 2026; UK is "2 January 2006" too, Hugo prints the month in Ukrainian (genitive)
 date.published: "Published {{ .Date }}"
-number.thousands_separator: " "  # amounts on pages: "~ 3 478 972 UAH" (space); UK "~ 3 478 972 грн"
-number.currency: "{{ .Amount }} UAH"  # ~ prefix is part of the data, not of the string
+number.thousands_separator: " "  # amounts on pages: "~ 77 000 USD" (space); UK "~ 77 000 USD"
+number.currency: "{{ .Amount }} USD"  # ~ prefix is part of the data, not of the string
 
 # ----------------------------------------------------------------------
 # Auth pages (public/login.html etc.; src/components/Auth/authCopy.ts, both languages exist there)
@@ -305,7 +307,6 @@ auth.login.show: "Show"
 auth.login.hide: "Hide"
 auth.login.submit: "Log in"
 auth.login.forgot: "Forgot password?"
-auth.login.first_time: "First time here? Log in with the one-time password from your letter."
 auth.login.no_invite_title: "Entry is by invitation only"
 auth.login.no_invite: "The cabinet is for members of a closed community."
 auth.login.errors.email_required: "Enter your email."
@@ -378,3 +379,4 @@ auth.email.link_fallback: "If the button does not work, copy this address into y
 auth.email.not_you: "If you did not ask for this letter, you can ignore it. Nothing will change, and nobody can log in without the password."
 auth.email.signature: "The Science At Risk team"
 auth.email.footer: "Science At Risk! Help for Ukrainian scientists affected by the war."
+reconstruction.fundraising_note: "We do not collect funds. To help, contact the institution."  # disclaimer on the reconstruction list and every institution page

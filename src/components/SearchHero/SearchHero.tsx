@@ -191,12 +191,12 @@ export function SearchHero({
       </form>
 
       {exampleQuery ? (
-        <p id={exampleId} className="mt-4 font-text text-text2-mobile md:text-text2-desktop">
+        <p id={exampleId} className="mt-4 font-ui text-text2-mobile md:text-text2-desktop">
           <span className="font-ui text-breadcrumbs text-brand-muted">{exampleLabel}: </span>
           <button
             type="button"
             onClick={useExample}
-            className="satr-hover-underline border-0 bg-transparent p-0 text-left font-text text-text2-mobile text-brand-black md:text-text2-desktop"
+            className="satr-hover-underline border-0 bg-transparent p-0 text-left font-ui text-text2-mobile text-brand-black md:text-text2-desktop"
           >
             “{exampleQuery}”
           </button>
@@ -206,7 +206,7 @@ export function SearchHero({
       {note ? (
         <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-4">
-            <p className="font-text text-text2-mobile md:text-text2-desktop">{note}</p>
+            <p className="font-ui text-text2-mobile md:text-text2-desktop">{note}</p>
             {noteHref && noteLinkLabel ? (
               <a
                 href={noteHref}

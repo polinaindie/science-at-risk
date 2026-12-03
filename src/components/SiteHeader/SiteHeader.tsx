@@ -188,7 +188,7 @@ function AccountMenu({
       <ul
         id={menuId}
         hidden={!open}
-        className={`absolute z-10 m-0 min-w-[200px] list-none border-2 border-brand-black bg-white p-0 text-brand-black ${inPanel ? 'bottom-full left-0 mb-2' : 'right-0 top-full mt-2'}`}
+        className={`absolute z-10 m-0 min-w-[11.1111rem] list-none border-2 border-brand-black bg-white p-0 text-brand-black ${inPanel ? 'bottom-full left-0 mb-2' : 'right-0 top-full mt-2'}`}
       >
         <li>
           <a href={cabinetHref} className={item}>
@@ -215,8 +215,9 @@ export const BAR_WORDMARK_H = 18.84;
 
 /** Figma v4_Final (299:7388): the masthead stands 26px off the top and is 42
  *  tall, the same in both states. */
-const PAD_TOP = 26;
-const ROW_H = 42;
+/* in rem (18px root) so the bar grows with the type on large desktops: 26px and 42px at 1280px */
+const PAD_TOP = '1.4444rem';
+const ROW_H = '2.3333rem';
 
 /** The sections of "Stolen museum story" (341:756), in one row — the site's
  *  one menu, for every page. */
@@ -329,17 +330,17 @@ export function SiteHeader({
       <div
         ref={innerRef}
         className={`${wrapperClass} relative flex items-center justify-between gap-3 md:gap-6`}
-        style={{ paddingTop: PAD_TOP, height: PAD_TOP + ROW_H }}
+        style={{ paddingTop: PAD_TOP, height: `calc(${PAD_TOP} + ${ROW_H})` }}
       >
         {/* The mark and the wordmark share one slot, so the sections never
             move when one gives way to the other. The slot is as wide as the
             wordmark at every size — left at nothing below `lg`, the wordmark
             ran on over the language switch on a phone. */}
-        <div className="relative w-[148px] shrink-0 md:w-[197px]" style={{ height: ROW_H }}>
+        <div className="relative w-[8.2222rem] shrink-0 md:w-[10.9444rem]" style={{ height: ROW_H }}>
           <a
             href={homeHref}
             aria-label="Science At Risk"
-            className={`satr-dim absolute left-0 top-1/2 -translate-y-1/2 font-heading text-[1.75rem] leading-[2.625rem] tracking-[-0.02em] no-underline transition-opacity duration-200 ${ink} ${focusRing}`}
+            className={`satr-dim absolute left-0 top-1/2 -translate-y-1/2 font-heading text-[1.3333rem] md:text-[2rem] leading-[2.625rem] tracking-[-0.02em] no-underline transition-opacity duration-200 ${ink} ${focusRing}`}
             style={{ opacity: landed ? 0 : 1, pointerEvents: landed ? 'none' : undefined }}
             tabIndex={landed ? -1 : undefined}
             aria-hidden={landed ? true : undefined}
@@ -358,7 +359,7 @@ export function SiteHeader({
                 18px on a phone, which is what leaves room on a 320px screen
                 for the language switch and the menu beside it. */}
             <span
-              className={`block whitespace-nowrap font-heading text-[1.125rem] font-normal leading-[1.125rem] tracking-[-0.27px] md:text-[1.5rem] md:leading-[1.5rem] md:tracking-[-0.36px] ${ink}`}
+              className={`block whitespace-nowrap font-heading text-[1rem] font-normal leading-[1.125rem] tracking-[-0.015em] md:text-[1.3333rem] md:leading-[1.5rem] ${ink}`}
             >
               SC!ENCE AT R!SK!
             </span>
@@ -366,10 +367,9 @@ export function SiteHeader({
         </div>
 
         <div className="flex shrink-0 items-center gap-4 xl:gap-5">
-          {/* From `md` up the language switch stands in the middle of the bar; on a phone there is no room beside the wordmark, so it keeps to the right. */}
+          {/* The language switch keeps to the right, beside the way in and the menu, at every width. */}
           <p
-            className={`m-0 whitespace-nowrap font-ui text-text1-mobile ${member ? 'max-[399px]:hidden' : 'max-[359px]:hidden'} md:absolute md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:text-[1.125rem] md:leading-[1.5rem] md:tracking-normal`}
-            style={{ top: PAD_TOP + ROW_H / 2 }}
+            className={`m-0 whitespace-nowrap font-ui text-text1-mobile ${member ? 'max-[399px]:hidden' : 'max-[359px]:hidden'} md:text-(length:--text-ui) md:leading-[1.5rem] md:tracking-normal`}
           >
             {isUa ? other : current}
             <span aria-hidden>/</span>
@@ -436,7 +436,7 @@ export function SiteHeader({
                   the right one (6px on a tablet, 12px from 1280px). */}
               <div
                 data-satr-menu-panel=""
-                className="fixed inset-0 z-[60] md:absolute md:inset-auto md:right-[-10px] md:top-[-16px] md:h-auto md:w-[330px] md:max-w-[calc(100vw-2rem)] min-[1280px]:right-[-28px] min-[1280px]:top-[-10px] min-[1753px]:right-[-33px]"
+                className="fixed inset-0 z-[60] md:absolute md:inset-auto md:right-[-10px] md:top-[-16px] md:h-auto md:w-[18.3333rem] md:max-w-[calc(100vw-2rem)] min-[1280px]:right-[-28px] min-[1280px]:top-[-10px] min-[1753px]:right-[-33px]"
               >
                 <MobileNav
             items={items}

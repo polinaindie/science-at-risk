@@ -30,6 +30,7 @@ const sources = [
   'Link/Link.tsx',
   'ScopeTabs/ScopeTabs.tsx',
   'SquircleLink/SquircleLink.tsx',
+  'PaperCard/PaperCard.tsx',
 ].map((f) =>
   path.join(root, 'src/components', f),
 );

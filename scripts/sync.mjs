@@ -27,14 +27,19 @@ const run = (label, script, args = []) => {
 
 let ok = true;
 if (check) {
+  ok = run('type library', 'build-type.mjs', ['--check']) && ok;
+  ok = run('type tokens (no new hand-written sizes or families)', 'check-type-tokens.mjs') && ok;
   ok = run('static pages (header, footer)', 'build-chrome.mjs', ['--check']) && ok;
+  ok = run('research cards', 'build-research-cards.mjs', ['--check']) && ok;
   ok = run('hand-off specimens', 'build-handoff.mjs', ['--check']) && ok;
   ok = run('Hugo partials match React', 'verify-hugo-partials.mjs') && ok;
   if (!ok) console.log('\nStale. Run:  npm run sync');
 } else {
   if (only !== 'handoff') {
+    ok = run('type library', 'build-type.mjs') && ok;
     ok = run('utility CSS', 'build-chrome-css.mjs') && ok;
     ok = run('static pages (header, footer)', 'build-chrome.mjs') && ok;
+    ok = run('research cards', 'build-research-cards.mjs') && ok;
   }
   ok = run('hand-off specimens', 'build-handoff.mjs') && ok;
   ok = run('Hugo partials match React', 'verify-hugo-partials.mjs') && ok;

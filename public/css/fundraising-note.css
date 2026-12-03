@@ -1,0 +1,9 @@
+/* Disclaimer about fundraising on the reconstruction list and on every institution page.
+   Same markup on both: <aside class="fundraising-note"><p>…</p></aside>. Text lives in handoff/i18n (reconstruction.fundraising_note). */
+/* The site's blue with a "!" on the left. */
+.fundraising-note { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 32px; padding: 20px 24px; background: var(--color-blue, #b5c6cd); color: var(--color-text, #000); }
+.fundraising-note::before { content: "!"; flex: none; width: 1ch; font-family: var(--font-ui, "IBM Plex Mono", monospace); font-size: var(--step-md, 18px); font-weight: 700; line-height: 1.2; }
+.fundraising-note p { margin: 0; font-family: var(--font-ui, "IBM Plex Mono", monospace); font-size: var(--step-text2, 14px); line-height: 1.5; letter-spacing: -0.03em; }
+/* On an institution page it stands in the right column, above the yellow plate, as wide as the plate. */
+.infra-contact > .fundraising-note { margin: 0 0 16px; }
+@media (max-width: 767px) { .infra-contact > .fundraising-note { order: 7; align-self: stretch; margin: 1.25rem 0 0; } }

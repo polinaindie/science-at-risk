@@ -50,9 +50,12 @@ const partnersFor = (locale: FooterLocale): FooterPartner[] =>
  *  measure — the reference caps them at 280px so a supporter's full legal name
  *  breaks into a stack rather than running the width of the screen. */
 const RIGHT_TITLE =
-  'mb-4 max-w-[280px] font-ui text-h3-mobile text-white xl:max-w-[383px] xl:text-h3-desktop min-[1440px]:max-w-[280px]';
+  'mb-4 max-w-[280px] font-ui text-(length:--text-ui) leading-[1.5] text-white/60 xl:max-w-[383px] min-[1440px]:max-w-[280px]';
 const RIGHT_LINK =
-  'satr-hover-underline satr-hover-underline--white mt-4 block font-ui text-h3-mobile text-white no-underline xl:text-h3-desktop';
+  'group mt-4 block font-ui text-h3-mobile text-white no-underline xl:text-h3-desktop';
+/* The underline sits on an inline span, so a name that wraps is underlined on every line (a block would underline the last line only). */
+const RIGHT_LINK_TEXT =
+  'satr-hover-underline satr-hover-underline--white group-hover:[background-size:100%_var(--satr-ul,1px)]';
 
 /**
  * The foot of the page, as scienceatrisk.org has it: the ask across the top,
@@ -103,7 +106,7 @@ export function Footer({
       {/* The site's one container, and the reference's own steps down from 60px
           of air to 30px as the screen gets wider and shorter on its hands. */}
       <div
-        className={`${wrapperClass} py-[60px] md:py-[50px] lg:py-[40px] xl:py-[30px] min-[1440px]:py-[40px]`}
+        className={`${wrapperClass} pt-[72px] pb-[60px] md:pt-[96px] md:pb-[50px] lg:pb-[40px] xl:pb-[30px] min-[1440px]:pb-[40px]`}
       >
         <h2 className="mb-4 font-heading text-h1 whitespace-pre-line text-white">{title}</h2>
 
@@ -112,7 +115,7 @@ export function Footer({
               the grid — the fields stay a readable measure however wide the
               screen gets. */}
           <div className="w-full md:max-w-[360px] lg:max-w-[460px] xl:max-w-[486px] min-[1440px]:max-w-[530px]">
-            <p className="font-text text-h3-mobile text-white md:text-h3-desktop">{subtitle}</p>
+            <p className="font-heading text-heading-3 text-white">{subtitle}</p>
 
             <form className="mt-8" onSubmit={handleSubmit} noValidate>
               {/* Name and email share a line from `lg` up, as they do there. */}
@@ -150,7 +153,7 @@ export function Footer({
               {/* The count, and the one thing that can be wrong with it, on the
                   same line — the reference puts the warning on the left and the
                   tally on the right under the field. */}
-              <div className="mt-2 flex items-baseline justify-between gap-4 font-ui text-text1-mobile">
+              <div className="mt-2 flex items-baseline justify-between gap-4 font-ui text-text2-mobile">
                 <p
                   className={over ? 'text-brand-accent-yellow' : 'sr-only'}
                   role={over ? 'alert' : undefined}
@@ -168,7 +171,7 @@ export function Footer({
               </Button>
 
               {status ? (
-                <p role="status" className="mt-4 font-ui text-text1-mobile text-white/85">
+                <p role="status" className="mt-4 font-ui text-text2-mobile text-white/85">
                   {status}
                 </p>
               ) : null}
@@ -188,7 +191,7 @@ export function Footer({
                   rel="nofollow noopener noreferrer"
                   className={RIGHT_LINK}
                 >
-                  {partner.label}
+                  <span className={RIGHT_LINK_TEXT}>{partner.label}</span>
                 </a>
               ))}
             </div>
@@ -201,7 +204,7 @@ export function Footer({
                 rel="nofollow noopener noreferrer"
                 className={RIGHT_LINK}
               >
-                {implementerLabel}
+                <span className={RIGHT_LINK_TEXT}>{implementerLabel}</span>
               </a>
             </div>
           </div>
@@ -210,7 +213,7 @@ export function Footer({
         {/* The base line: a rule, the copyright on the left, OpenTech's wordmark on the right
             (stacked on a phone). */}
         <div className="mt-[48px] flex flex-col gap-6 border-t border-solid border-white pt-6 md:mt-[56px] md:flex-row md:items-center md:justify-between md:gap-8">
-          <p className="font-ui text-text1-mobile text-white/70">
+          <p className="font-ui text-text2-mobile text-white/70">
             © {new Date().getFullYear()} Science at Risk
           </p>
           <img

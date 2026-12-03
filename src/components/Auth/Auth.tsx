@@ -148,7 +148,6 @@ export interface LoginFormProps extends AuthBaseProps {
   /** Where a good sign-in goes next (the static demo reads this). */
   nextHref?: string;
   forgotHref?: string;
-  firstLoginHref?: string;
 }
 
 /** The note for people who were never invited: the entry is by invitation, and that is all it says. */
@@ -171,7 +170,6 @@ export function LoginForm({
   email,
   nextHref = 'cabinet',
   forgotHref = 'forgot-password.html',
-  firstLoginHref = 'first-login.html',
   className,
 }: LoginFormProps) {
   const t = authCopy[locale];
@@ -221,11 +219,6 @@ export function LoginForm({
         <p className="satr-auth__row">
           <a className="satr-auth__link" href={forgotHref}>
             {l.forgot}
-          </a>
-        </p>
-        <p className="satr-auth__row satr-auth__row--quiet">
-          <a className="satr-auth__link" href={firstLoginHref}>
-            {l.firstTime}
           </a>
         </p>
       </form>

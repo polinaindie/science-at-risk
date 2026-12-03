@@ -24,7 +24,7 @@
     "pdfAria": "Завантажити PDF: {title}",
     "download": "Завантажити",
     "authors": "Автор(и):",
-    "new": "Нове"
+    "recent": "Нещодавнє"
   },
   "en": {
     "filterLabel": "Filter by topic",
@@ -50,6 +50,6 @@
     "pdfAria": "Download PDF: {title}",
     "download": "Download",
     "authors": "Author(-s):",
-    "new": "New"
+    "recent": "Recent"
   }
 }

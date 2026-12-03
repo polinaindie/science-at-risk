@@ -2,16 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "scienceatrisk-mirror",
-      "runtimeExecutable": "sh",
-      "runtimeArgs": [
-        "-c",
-        "python3 -m http.server \"$PORT\" --directory scienceatrisk.org/scienceatrisk.org"
-      ],
-      "port": 8123,
-      "autoPort": true
-    },
-    {
       "name": "storybook",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
@@ -27,38 +17,7 @@
         "run",
         "dev"
       ],
-      "port": 5173,
-      "autoPort": true
-    },
-    {
-      "name": "static",
-      "runtimeExecutable": "sh",
-      "runtimeArgs": [
-        "-c",
-        "npx --yes serve dist --single --no-clipboard -l \"$PORT\""
-      ],
-      "port": 4173,
-      "autoPort": true
-    },
-    {
-      "name": "live-site",
-      "runtimeExecutable": "sh",
-      "runtimeArgs": [
-        "-c",
-        "python3 -m http.server \"$PORT\" --directory live-site"
-      ],
-      "port": 8124,
-      "autoPort": true
-    },
-    {
-      "name": "public-static",
-      "runtimeExecutable": "sh",
-      "runtimeArgs": [
-        "-c",
-        "python3 -m http.server \"$PORT\" --directory public"
-      ],
-      "port": 8125,
-      "autoPort": true
+      "port": 5173
     }
   ]
 }

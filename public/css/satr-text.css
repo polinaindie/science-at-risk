@@ -1,8 +1,10 @@
 /*
  * satr-text.css — the type roles applied to the static pages. Needs tokens.css linked first.
  *
- * Three roles (defined in tokens.css): heading = Noto Serif, text = IBM Plex Mono, ui = IBM Plex Mono.
- *   - the page default is `ui`; every running-text element below is `text`;
+ * Three roles (defined in tokens.css): heading = Noto Serif, ui = IBM Plex Mono, text = e-Ukraine. Since 2026-12-01 `text` is used only for
+ * the body of an article (stories, research articles), the prose of a scientist's page and of a society's page, the descriptions on their cards, and for the text
+ * typed into a field; everything else is `ui`.
+ *   - the page default is `ui`; only the article body and the typed text below are `text`;
  *   - sizes are NOT changed here, only the family, the weight and the tracking, so layouts keep their rhythm;
  *   - `:not(#_)` raises specificity above the page stylesheets (some of them nest three classes) without !important.
  *     It is a shim for the mirrored pages: in Hugo templates use the role variable on the component itself.
@@ -11,18 +13,15 @@
 body { font-family: var(--font-ui); }
 
 :is(
-  .paragraph, .story-lead, .paper-lead, .expertParagraph--lead,
-  .main-text, .help-form__text, .project-card__text,
-  .expert-card__text, .expert-card__subtitle,
-  .story-card__text, .storyAside__text, .storyAside__text-wrap, .stories__text,
-  .infrastructure__text, .infrastructure__sec-text,
-  .infrastructures__text-left, .infrastructures__text-right,
-  .infrastructures-card__text, .infrastructures-card__text-left, .infrastructures-card__text-right,
-  .paper-card__text, .paper-card__right-text, .paper-aside__text,
-  .aside__lang-text, .popular-requests__text, .nothing__text, .list-card__text,
-  .card-work__texts, [class*="-hero__text"], .expertParagraph, .infra-plate__purpose, .infra-help-note,
-  .satr-auth__lede, .satr-auth p, .person-card__position, .exp-place,
-  .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
+  .page.story :is(.paragraph, .story-lead),
+  .page.paper :is(.paragraph, .paper-lead, .paper__section-text),
+  .directions__text, /* About, "Directions of work": kept in e-Ukraine on purpose */
+  .page.expert :is(.expertParagraph, .expertParagraph--lead, .project-card__text, .aside__lang-text), /* a scientist's research text, publications and working languages */
+  .expert-card__content .paragraph, /* the description on a scientist's card */
+  .story-card__text, /* the description on a story's card */
+  .paper-card__text, /* the authors line on a research card */
+  .infrastructures-card__text, /* the description on a society's and an infrastructure's card */
+  .infrastructure__text, .infrastructure__sec-text, /* the prose on an institution's page */
   input, textarea, select
 ):not(#_) {
   font-family: var(--font-text);
@@ -30,11 +29,40 @@ body { font-family: var(--font-ui); }
   letter-spacing: 0;
 }
 
+/* Short lines in a card or a profile (institution, position, place, file type, authors) are `ui` (IBM Plex Mono), not running text
+   (decided 2026-12-01; library styles ui-meta / ui-small). Sizes stay; only the family, weight and tracking change. */
+:is(
+  .expert-card__text, .expert-card__subtitle, .paper-card__right-text, .paper-aside__text,
+  .list-card__text, .exp-place, .exp-pos, .aside-mini__line, .expert__affiliation, .research-card__author
+):not(#_):not(#__) {
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Everything else that used to be running text is `ui` (IBM Plex Mono) too. Decided 2026-12-01: e-Ukraine is for the body of an
+   article (stories and research articles) and for the text typed into a field, nothing else. Longer lines than a card line,
+   so the tracking stays 0. */
+:is(
+  .page:not(.story):not(.paper) .paragraph:not(.expert-card__content *), .main-text, .help-form__text,
+  .storyAside__text, .storyAside__text-wrap, .stories__text,
+  .infrastructures__text-left, .infrastructures__text-right,
+  .infrastructures-card__text-left, .infrastructures-card__text-right,
+  .popular-requests__text, .nothing__text, .card-work__texts, [class*="-hero__text"],
+  .infra-plate__purpose, .infra-help-note, .satr-auth__lede, .satr-auth p, .person-card__position,
+  .hero__text, .info__info-text, .search__text, .infrastructures-hero p,
+  .stats__label, .stats__source, .team__role
+):not(#_):not(#__) {
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0;
+}
+
 /* Bold inside running text stays bold (IBM Plex Mono has a real 700). */
 :is(.paragraph, .story-lead, .paper-lead, .main-text, .project-card__text):not(#_) :is(strong, b) { font-weight: 700; }
 
 /* One outlier: this element is a control, so it fell back to the browser's 13.33px, under the 14px floor. */
-.project-card__text:not(#_) { font-size: 16px; line-height: 25px; }
+.project-card__text:not(#_) { font-size: var(--text-ui); line-height: 1.55; }
 
 /* Headings: family is the `heading` role wherever the page draws them (header, menu and footer are components with their own
    classes and are left alone); the SIZE comes from the heading scale in tokens.css, by role, not by page. */
@@ -57,6 +85,14 @@ body { font-family: var(--font-ui); }
     .person-card__title, .aside__title):not(#_) {
   font-size: var(--heading-3); line-height: var(--heading-3-lh); letter-spacing: var(--heading-3-ls);
 }
+/* The name on an expert's card and the title of a society or infrastructure card are one step above the other card titles. */
+.expert-card__title.expert-card__title:not(#_),
+.infrastructures-card__title.infrastructures-card__title:not(#_) { font-size: var(--step-2xl); line-height: var(--step-2xl-lh); letter-spacing: var(--step-2xl-ls); }
+
+/* The languages label in the expert's right column is a section title, like Research field: heading-2 (expert.css says the same). */
+.aside__mobile .aside__title:not(#_) {
+  font-size: var(--heading-2); line-height: var(--heading-2-lh); letter-spacing: var(--heading-2-ls);
+}
 
 /* Controls do not inherit the page font by default (the browser uses Arial/system-ui): make them follow the role. */
 button, input, select, textarea { font-family: inherit; }
@@ -68,7 +104,7 @@ button, input, select, textarea { font-family: inherit; }
   line-height: 1.55;
 }
 @media (max-width: 767px) {
-  :is(.hero__list-link, .hover--underline, .expert-card__tag, .infrastructures__text-left, .satr-float__label):not(.satr-chrome *):not(#_) { font-size: max(14px, 0.7778rem); }
+  :is(.hero__list-link, .hover--underline, .expert-card__tag, .infrastructures__text-left, .satr-float__label):not(.satr-chrome *):not(.search-field *):not(#_) { font-size: max(14px, 0.7778rem); }
   :is(.paragraph, p, li, .content) a:not(.satr-chrome *):not(#_) { font-size: max(14px, 1em); }
   a[href^="mailto:"]:not(.satr-chrome *):not(#_) { font-size: max(14px, 1em); }
 }
@@ -129,3 +165,313 @@ button, input, select, textarea { font-family: inherit; }
   :is(.scientific-societies__link, .scientific-societies .content a, .hero__list-link, .hover--underline):not(.satr-chrome *):not(#_) { font-size: max(14px, 0.7778rem); }
 }
 .scientific-societies { overflow-wrap: anywhere; }
+
+/* Running text takes its size from the --step-read scale (18px on a phone, 20px from 1280px). The line length is set by --satr-measure below, not by the type size. */
+/* The width of the article text: 65% of the screen from a tablet up (never wider than its column); the whole column on a phone. */
+:root { --satr-measure: 100%; }
+@media (min-width: 768px) { :root { --satr-measure: min(65vw, 100%); } }
+
+/* One body size for running text across the site: 20px on desktop, 18px on a phone (was 18px / 16px and different per page).
+   Only long-form text is here; card captions, labels and controls keep their own sizes. */
+:is(.paragraph, .story-lead, .paper-lead, .main-text, .expertParagraph, .expertParagraph--lead,
+    .infrastructure__text, .infrastructure__sec-text, .paper__section-text):not(#_) {
+  font-size: var(--step-read); line-height: 1.55;
+}
+
+/* A line of running text holds no more than ten words: in this mono at 20px, 52 characters (about 8-10 words). */
+:is(.paragraph, .story-lead, .paper-lead, .main-text, .expertParagraph, .expertParagraph--lead,
+    .infrastructure__text, .infrastructure__sec-text, .paper__section-text):not(#_) {
+  max-width: var(--satr-measure);
+}
+
+/* The second text style: a short note set apart from the running text — a disclaimer, a credit line, a footnote.
+   Smaller (16px), italic, in the muted ink, the same measure as the body. Use `.satr-note` in new markup; on the
+   mirrored pages the italic closing line of a story ("The reportage is published with the support of…") and the
+   footnotes are picked up below. */
+:is(.satr-note, .paragraph:has(> i:only-child), .footnotes li):not(#_) {
+  font-family: var(--font-text);
+  font-size: var(--step-text2); line-height: 1.5; font-style: italic;
+  color: var(--color-text-muted, #4d4d4d);
+  max-width: var(--satr-measure);
+}
+
+/* ---- Article type (stories, research): the quote, the lists. The opening paragraph (.story-lead) is set as running text. Headings are set in pages/story-text.css. ---- */
+/* The quote: a pull quote in the heading face, with the bar the pages already have. */
+.story .quote:not(#_) { margin: 2.5rem 0; padding-left: 1.5rem; max-width: 36em; }
+.story .quote .quote__name:not(#_) {
+  font-family: var(--font-heading); font-weight: 400; font-size: var(--step-2xl); line-height: 1.35; letter-spacing: 0;
+}
+.story .quote .quote__position:not(#_) { font-size: var(--text-ui); line-height: 1.5; color: var(--color-text-muted, #4d4d4d); }
+
+/* Lists: running-text size, a marker that reads in black, the same measure as a paragraph. */
+.story .col-md-9 :is(ul, ol):not(.footnotes):not(.link__wrap):not(#_) {
+  margin: 0 0 1.25rem; padding-left: 1.75rem; max-width: var(--satr-measure);
+  font-family: var(--font-text); font-size: var(--step-read); line-height: 1.55;
+}
+.story .col-md-9 ul:not(.footnotes):not(.link__wrap):not(#_) { list-style: disc; }
+.story .col-md-9 ol:not(.footnotes):not(#_) { list-style: decimal; }
+.story .col-md-9 :is(ul, ol):not(.footnotes):not(.link__wrap) li:not(#_) { margin: 0 0 0.5rem; padding-left: 0.25rem; }
+.story .col-md-9 :is(ul, ol):not(.footnotes):not(.link__wrap) li::marker { font-family: var(--font-ui); color: var(--color-black, #000); }
+
+/* A numbered list is indented from the text column (a tab, 3rem), the numbers hang in that indent and wrapped lines align with the first. */
+.story .col-md-9 ol:not(.footnotes):not(.link__wrap):not(#_):not(#__) { padding-left: 3rem; max-width: var(--satr-measure); }
+.story .col-md-9 ol:not(.footnotes) li:not(#_) { padding-left: 0; }
+
+/* The credits beside a story (Author, Photographer) are set like the side block of a society page: a small muted label,
+   the value under it at running-text size in black. */
+.storyAside .storyAside__title:not(#_) {
+  margin: 0 0 0.222rem;
+  font-family: var(--font-ui); font-size: var(--text-ui); font-weight: 400; line-height: 1.5; letter-spacing: 0;
+  color: var(--color-grey-700, #4d4d4d);
+}
+.storyAside .storyAside__text:not(#_) {
+  margin: 0 0 0.444rem; max-width: none; overflow-wrap: break-word;
+  font-size: var(--step-read); line-height: 1.5; color: var(--color-black, #000);
+}
+.storyAside .storyAside__text-wrap:not(#_) { margin-bottom: 1.778rem; }
+
+/* The date stands on the line of the story's type, after a dot: "Stories · 12.08.26", then the title below. The markup keeps
+   its order (type, title, date); the header column is a wrapping flex row and the title takes a line of its own. */
+.story .col-md-9:has(> .story__main-title):not(#_) { display: flex; flex-wrap: wrap; align-items: baseline; }
+.story .col-md-9 > .story__type:not(#_) { order: 1; margin-bottom: 1rem; }
+.story .col-md-9 > .story__main-title:not(#_) { order: 3; flex: 0 0 100%; margin-bottom: 2rem; }
+.story .col-md-9 > .story__main-title ~ .data:not(#_) { order: 2; margin: 0 0 1rem; }
+.story .col-md-9 > .story__main-title ~ .data::before { content: "\00b7"; margin: 0 0.6em; color: var(--color-black, #000); }
+
+/* ---- The top of a story: the page is the header's own height below the bar, the picture is a band, not a wall ---- */
+/* The original reserved 125px under a fixed header; the bar here is 68px tall, so that left a 57px hole above the breadcrumbs: now the bar's 68px plus 1.5rem. */
+.story.indentHeader:not(#_) { padding-top: calc(68px + 1.5rem) !important; }
+.story .breadcrumbs:not(#_) { margin-bottom: 1rem; }
+/* The cover was 46% of the screen width tall (520px at 1130, 880px at 1920): the title was below the fold. It is now the width of the
+   content, 12:5 and never above 460px, cropped to fill, so the title and the opening show on a big screen too. */
+.full-image:not(#_) { margin-left: 0; margin-right: 0; } /* the width of the content, not of the screen */
+.full-image__bg:not(#_) { padding-top: 0; aspect-ratio: 12 / 5; max-height: 460px; min-height: 200px; }
+.full-image img:not(#_) { object-fit: cover; }
+
+/* ---- Reading quality of a story (sizes come from the --step-* scale) ---- */
+/* Rhythm: a taller line for mono at reading size; the gap between paragraphs is one line of type. */
+.story :is(.paragraph, .story-lead):not(#_) { line-height: 1.65; }
+.story .col-md-9 .paragraph:not(#_) { margin-bottom: 1em; }
+.story .col-md-9 :is(ul, ol):not(.footnotes):not(.link__wrap):not(#_) { line-height: 1.65; }
+
+/* Headings keep their proportion to the text instead of staying a fixed size on a big screen. */
+.story .col-md-9 .heading--h2:not(#_) { font-size: var(--step-2xl); line-height: 1.25; margin: 2.2em 0 0.5em; max-width: 24em; }
+.story .col-md-9 .heading--h3:not(#_) { font-size: var(--step-xl); line-height: 1.3; margin: 1.8em 0 0.5em; max-width: 28em; }
+
+/* Line breaks: no one-word last line in text, even lines in the big type. */
+.story :is(.paragraph, li, .satr-note):not(#_) { text-wrap: pretty; }
+.story :is(.story__main-title, .quote__name, .heading--h2, .heading--h3):not(#_) { text-wrap: balance; }
+
+/* Pictures in the text take the whole content column (wider than the 52-character text), caption under in the note size. */
+.story .col-md-9 figure.image:not(#_) { margin: 2em 0; max-width: none; }
+/* the picture box keeps its own ratio and the img fills it (absolute), so the img must keep height: 100% or it overflows onto the text */
+.story .col-md-9 figure.image img:not(#_) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story .col-md-9 figure.image figcaption:not(#_) {
+  margin-top: 0.6em; max-width: var(--satr-measure);
+  font-size: var(--step-text2); line-height: 1.5; color: var(--color-text-muted, #4d4d4d);
+}
+.story .col-md-9 figure.image figcaption:empty { display: none; }
+
+/* Links in the text: a thin underline set off the letters, thicker on hover; visited ones keep the ink. */
+.story .col-md-9 :is(.paragraph, li) a:not(#_) {
+  color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+}
+.story .col-md-9 :is(.paragraph, li) a:hover:not(#_) { text-decoration-thickness: 2px; }
+
+/* The credits stay beside a long read on a desktop. */
+@media (min-width: 768px) {
+  .story .storyAside:not(#_) { position: sticky; top: calc(68px + 1.5rem); }
+}
+
+/* ---- Footnotes: the ¹ ² ³ in the text link to the note, the note links back ---- */
+.footnote-ref { font-size: inherit; line-height: 1; }
+.story .col-md-9 .footnote-ref a:not(#_) {
+  display: inline; padding: 0 0.12em; text-decoration: none; line-height: 1; color: inherit; font-weight: 700;
+}
+/* Noto Serif is loaded in 400 only (decided 2026-12-01): a footnote number inside a heading stays 400 instead of a synthesised bold. */
+:is(h1, h2, h3, h4) .footnote-ref a:not(#_):not(#__) { font-weight: 400; }
+.story .col-md-9 .footnote-ref a:hover:not(#_), .story .col-md-9 .footnote-ref a:focus-visible:not(#_) { background: var(--color-yellow); }
+/* the page has a bar on top: the target must not hide under it */
+:is(.footnotes li, .footnote-ref a)[id] { scroll-margin-top: calc(68px + 2rem); }
+.footnotes li:target:not(#_) { background: var(--color-yellow); }
+.footnotes .footnote-back:not(#_) { margin-left: 0.4em; text-decoration: none; font-style: normal; color: inherit; }
+.footnotes .footnote-back:hover:not(#_) { text-decoration: underline; }
+
+/* ---- Article entities: a picture with a caption, a gallery, a video. Same classes as the hand-off spec (handoff/prose.html):
+   .figure, .gallery, .embed. Pictures and video use the whole content column; their captions use the note size and measure. ---- */
+.story .col-md-9 :is(.figure, .embed):not(#_) { margin: 2em 0; }
+.story .col-md-9 .figure__img:not(#_) { display: block; width: 100%; height: auto; }
+.story .col-md-9 :is(.figure__caption, .embed__fallback):not(#_) {
+  margin: 0.6em 0 0; max-width: var(--satr-measure);
+  font-size: var(--step-text2); line-height: 1.5; color: var(--color-text-muted, #4d4d4d);
+}
+.story .col-md-9 .figure__caption:empty { display: none; }
+
+/* Gallery: the one the infrastructure pages use (Swiper, started by js/client.bundle.js; js/infrastructure-page.js adds the caption from
+   the picture's alt text and writes the counter as "1 / 4"). In an article it takes the whole content column, without the side
+   indent the infrastructure page gives it next to its text. */
+.story .col-md-9 .infrastructure__slider-wrap:not(#_) { margin: 2em 0; padding-left: 0; }
+.story .col-md-9 .infrastructure__navigation:not(#_) { font-family: var(--font-ui); font-size: var(--step-text2); }
+.story .col-md-9 .infra-caption:not(#_) {
+  margin: 0.6em 0 0; max-width: var(--satr-measure);
+  font-size: var(--step-text2); line-height: 1.5; color: var(--color-text-muted, #4d4d4d);
+}
+.story .col-md-9 .infra-caption:empty { display: none; }
+
+/* Video: a 16:9 frame. A third-party video loads only after the visitor presses play (the poster carries the notice and the
+   button); without script the button is a plain link to the video. A self-hosted file goes in the same frame as <video controls>. */
+.story .col-md-9 .embed__frame:not(#_) { position: relative; aspect-ratio: 16 / 9; background: var(--color-black, #000); color: var(--color-white, #fff); }
+.story .col-md-9 .embed__frame :is(iframe, video):not(#_) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.story .col-md-9 .embed__poster:not(#_) {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  padding: 1.5rem; text-align: center; font-family: var(--font-ui);
+}
+.story .col-md-9 .embed__consent:not(#_) { margin: 0; max-width: 34em; font-size: var(--text-ui); line-height: 1.5; color: inherit; }
+.story .col-md-9 a.embed__play:not(#_) {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.5rem; border: 2px solid var(--color-white, #fff);
+  background: var(--color-white, #fff); color: var(--color-black, #000); font: inherit; text-decoration: none; cursor: pointer;
+}
+.story .col-md-9 a.embed__play:hover:not(#_) { background: var(--color-blue); }
+.story .col-md-9 a.embed__play:focus-visible:not(#_) { outline: 3px solid var(--color-white, #fff); outline-offset: 3px; }
+.story .col-md-9 .embed__fallback a:not(#_) { color: inherit; }
+
+/* The ¹ ² ³ are already superscript characters: the <sup> must not raise them a second time. */
+.story .col-md-9 sup.footnote-ref:not(#_) { vertical-align: baseline; }
+
+/* The tag over a story is set in the size of the date beside it (15px, same line), so the pair reads as one line. */
+.story .col-md-9 > .story__type:not(#_), .story .col-md-9 > .story__main-title ~ .data:not(#_) {
+  font-size: var(--text-ui); line-height: 1.5; letter-spacing: 0;
+}
+
+/* Pictures, the gallery and the video are exactly as wide as the text above and below them. */
+.story .col-md-9 :is(figure.image, .figure, .infrastructure__slider-wrap, .embed):not(#_):not(#__) { max-width: var(--satr-measure); }
+.story .col-md-9 .gallery .figure:not(#_):not(#__) { max-width: none; }
+
+/* Footer small print on the static pages: the chrome stylesheet carries no value for this role, so it takes the scale's caption step (same as React's text-text2-mobile). */
+.satr-chrome {
+  --text-text2-mobile: var(--step-text2);
+  --text-text2-mobile--line-height: var(--step-text2-lh);
+  --text-text2-mobile--letter-spacing: 0;
+}
+
+/* Footer title on the static pages: the chrome stylesheet carries the old stepped ramp (32/48/64/72px); React's .text-h1 follows --step-h1, and so does this. */
+.satr-chrome .text-h1 {
+  font-size: var(--step-h1);
+  line-height: var(--step-h1-lh);
+  letter-spacing: var(--step-h1-ls);
+}
+
+/* The institution under the post on an expert's page: one step under the running text, black. */
+.expert-id .expert__affiliation:not(#_) { font-size: var(--text-ui); color: var(--color-black); }
+
+/* The description on a society / infrastructure card is running text, the same size as the one on an expert's card. */
+.infrastructures-card__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
+.infrastructures-card__text-right p:not(.d-md-none):not(#_):not(#__):not(#___) { font-size: var(--step-read); line-height: 1.55; }
+
+/* The label over the popular chips ("Popular requests") is one size on the scientists and the societies lists. */
+.popular-requests__text.popular-requests__text:not(#_) { font-family: var(--font-ui); font-size: var(--step-md); line-height: 1.5; }
+
+/* Society page: body text and links at reading size, same as the expert page. */
+.scientific-societies .content p:not(#_),
+.scientific-societies .content li:not(#_),
+.scientific-societies p.mt-3:not(#_) { font-size: var(--step-read); line-height: 1.55; }
+.scientific-societies .scientific-societies__link.scientific-societies__link.hover:not(.satr-chrome *):not(#_),
+.scientific-societies .hero__list-link.hero__list-link.hover:not(.satr-chrome *):not(#_) { font-size: var(--step-read); line-height: 1.5; }
+
+/* Buttons (.btn, black and white): one size everywhere, a step of the type scale. */
+.btn.btn.btn:not(.satr-chrome *):not(#_) { font-size: var(--step-md); }
+
+/* Research page: the lede follows the other pages (reading size); the card's author line is text at md, linked authors too. */
+.papers-hero__text.papers-hero__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
+.paper-card__text.paper-card__text:not(#_) { font-size: var(--step-md); line-height: 1.55; }
+
+/* Stories list: the card text at md (as on the research cards), the date at the fixed UI size (as the research card's date),
+   the page numbers on the scale (they were 22px, 1.22rem) and the same 96px gap before the footer as the other lists. */
+.story-card__text.story-card__text:not(#_) { font-size: var(--step-md); line-height: 1.55; }
+.story-card__data.story-card__data:not(#_) { font-size: var(--text-ui); line-height: 1.3; }
+.pagination .pagination__numbers:not(#_), .pagination .pagination__prev span:not(#_), .pagination .pagination__next span:not(#_) { font-size: var(--step-lg); }
+.pageStories.pageStories:not(#_) { padding-bottom: var(--space-7, 96px); }
+
+/* Story page: the opening paragraph is the lead: the serif of the headings, a step larger than the text under it. */
+.story .col-md-9 > :is(.paragraph, .story-lead):first-child:not(#_):not(#__),
+.story .col-md-9 > h2:first-child + :is(.paragraph, .story-lead):not(#_):not(#__) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.5;
+  font-size: calc((var(--step-lg) + var(--step-xl)) / 2); /* between the old lead size and the h3 size */
+  margin-bottom: 1.5em;
+}
+/* The share line at the foot of a story: its label and the links at md, like the other small text of the page. */
+.story .link .link__title.link__title:not(#_), .story .link .link__item.link__item a.hover:not(#_) { font-size: var(--step-md); line-height: 1.5; }
+
+/* Story headings run the width of the text and wrap only when they are longer than it (they were capped at 24em / 28em and balanced). */
+.story .col-md-9 :is(.heading--h2, .heading--h3):not(#_):not(#__) { max-width: var(--satr-measure); text-wrap: wrap; }
+
+/* Gallery in an article: the photo, its caption, a rule, and Back / counter / Next under the rule. */
+.story .col-md-9 .infrastructure__slider-wrap .infra-caption:not(#_) { margin: 0.75em 0 1.25rem; }
+.story .col-md-9 .infrastructure__slider-wrap .infrastructure__navigation:not(#_) { margin-top: 0; padding-top: 0.75rem; border-top: 2px solid var(--color-black); }
+
+/* Infrastructures list: the lede at reading size, as on the research and societies lists. */
+.infrastructures-hero__text.infrastructures-hero__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
+/* The column labels ("Science domain", "Required amount") are 16px, as on the societies list. */
+.infrastructures__text-left.infrastructures__text-left:not(#_), .infrastructures__text-right.infrastructures__text-right:not(#_) { font-size: var(--text-ui); line-height: 1.3; }
+.page.infrastructures { padding-bottom: var(--space-7, 96px); } /* gap before the footer, as on the other lists */
+
+/* Infrastructure page: labels and small lines at 16px / the scale, nothing between the steps. */
+.infrastructure__sec-title.infrastructure__sec-title:not(#_), .person-card__position.person-card__position:not(#_) { font-size: var(--text-ui); line-height: 1.3; }
+.help-form__text.help-form__text:not(#_) { font-size: var(--step-read); line-height: 1.55; }
+.infra-plate__purpose.infra-plate__purpose:not(#_):not(#__), .infra-help-note.infra-help-note:not(#_):not(#__) { font-size: var(--text-ui); line-height: 1.55; } /* the plate's purpose and the help note: small text, 16px like the label */
+.column__err-text.column__err-text:not(#_), .column__counter.column__counter:not(#_) { font-size: var(--step-xs); line-height: 1.4; } /* small labels: --step-xs (14 to 15px), decided 2026-12-01. --step-xs, not --text-small: the 1920px override redeclares --step-xs on .page, and an alias on :root would not follow it */
+/* Big display sizes outside the scale (decided 2026-12-01): the 404 numerals have their own token; the live .font-small / .font-mini utilities are the 3xl / 2xl steps. */
+.errors__title.errors__title:not(#_) { font-size: var(--text-display-404); line-height: var(--text-display-404-lh); }
+.font-small.font-small:not(#_) { font-size: var(--step-3xl) !important; line-height: var(--step-3xl-lh) !important; }
+.font-mini.font-mini:not(#_) { font-size: var(--step-2xl) !important; line-height: var(--step-2xl-lh) !important; }
+.page.infrastructure { padding-bottom: 45px; } /* 51px of its own below the last line + 45 = the 96px gap before the footer, as on the lists */
+
+/* Infrastructure page: every running text is the story's body text (reading size, 1.55, a one-em gap between paragraphs). */
+:is(.infrastructure__text, .infra-fullname, .infrastructure__sec-text):is(*, *):not(#_):not(#__) { font-size: var(--step-read); line-height: 1.55; }
+.infrastructure__text.infrastructure__text:not(#_) { margin-bottom: 1em; }
+
+/* The full name under the infrastructure title: a softer grey and closer to the title. */
+.infra-fullname.infra-fullname:not(#_) { color: var(--color-grey-700); margin-top: 0; }
+.infrastructure__header.infrastructure__header:not(#_) { margin-bottom: 0; }
+
+/* Buttons: one height everywhere, 48px (the search buttons on the scientists and societies lists were already). The close cross, the filter chips and the gallery arrows are not buttons of this kind. */
+.btn:not(.help-form__btn-close):not(.research-filter__tag):not(.satr-chrome *):not(#_), .paper-card__link-btn:not(#_) { min-height: 48px; box-sizing: border-box; }
+.paper-card__btn.paper-card__btn:not(#_) { height: 48px; }
+/* A linked author is the same text as an author without a link. */
+a.research-card__author.research-card__author.research-card__author:not(.satr-chrome *):not(#_):not(#__):not(#___), .paper-card__text a.hover:not(#_):not(#__):not(#___) { font: inherit; letter-spacing: inherit; }
+.paper-card__link-btn.paper-card__link-btn:not(#_) { display: flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+/* The full name under the title is the line of an expert's institution: 16px, black. */
+.infra-fullname.infra-fullname:not(#_):not(#__) { font-size: var(--text-ui); line-height: 1.4; color: var(--color-black); }
+.infra-fullname.infra-fullname:not(#_):not(#__) { margin-top: 12px; }
+
+/* The facts list: the label column grows with the label type (the longest label, "Type of infrastructure", is 22 characters of mono), so the value never runs into it on a wide screen. */
+@media (min-width: 768px) {
+  .infrastructure__info .row > div:not(#_) { grid-template-columns: max(12.5rem, calc(var(--text-ui) * 13.5)) 1fr; column-gap: 1.5rem; }
+}
+
+/* The amount is a heading in a paragraph tag: the general paragraph rule (1.55) made its line 54px for 35px type. */
+.infra-plate__amount.infra-plate__amount:not(#_):not(#__) { line-height: 1.15; }
+
+/* List page: the card's labels and amount sit in <p>, where the general paragraph rule (1.55) won over 1.3. */
+.infrastructures__text-left.infrastructures__text-left:not(#_):not(#__):not(#___), .infrastructures__text-right.infrastructures__text-right:not(#_):not(#__):not(#___), .infrastructures-card__text-right p:not(#_):not(#__):not(#___) { line-height: 1.3; }
+
+/* The contact and help-form buttons are 48px tall on every desktop width: the type and the padding change with the width (the
+   border and a 28px line gave 49px from 1440px), the height does not. */
+.person-card__btn.btn:not(#_):not(#__), .help-form__submit.btn:not(#_):not(#__) {
+  box-sizing: border-box; height: 48px; min-height: 48px; padding-top: 0; padding-bottom: 0; line-height: 1.2;
+}
+
+/* Weights (decided 2026-12-01): IBM Plex Mono is loaded in 400 and 700 only, so a label set in Plex is 400, not Light.
+   The Light 300 weight belongs to e-Ukraine (the `text` role), where it is the only text weight. */
+.satr-float__label:is(.font-ukraine, .font-mono, .font-ui):not(#_),
+.popular-requests__text.popular-requests__text:not(#_),
+.loader__text.loader__text:not(#_) { font-weight: var(--font-weight-normal); }
+
+/* The amount ("Required amount" and the sum) stands at the right edge of the card on every card, from a tablet up. */
+@media (min-width: 768px) {
+  .infrastructures-card__right, .infrastructures__right { padding-left: 0; justify-content: flex-end; text-align: right; }
+  .infrastructures-card__right [class*="infrastructures__text-"], .infrastructures__right [class*="infrastructures__text-"], .infrastructures-card__text-right, .infrastructures-card__text-right p { text-align: right; }
+  .infrastructures-card__right { align-items: flex-end; }
+}

@@ -121,7 +121,7 @@ try {
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
     <link href="${base}css/normalize.css" rel="stylesheet">
     <link href="${base}css/style.min.css" rel="stylesheet">
 <!-- satr-chrome:head --><link rel="stylesheet" href="${base}css/satr-chrome.css"><script src="${base}js/satr-chrome.js" defer></script><!-- /satr-chrome:head -->
