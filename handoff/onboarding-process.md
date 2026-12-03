@@ -12,20 +12,20 @@ are in `cabinet/`.
 
 ## Proposed flow
 
-1. **Open hidden form, no login.** Not linked from the site; shared by link only. Collects
+1. **Open hidden form, no login** (the first-fill wizard, `/apply` in the demo). Not linked
+   from the site; Science at Risk sends the link to a scientist or through communities. The
+   scientist fills in the profile (the draft is kept as they go); at the end the page says the
+   application is received. There is no password and no account at this point. Collects
    what the profile needs (see `content-model/scientist.md`). Spam protection: see open
    question 3 (captcha).
 2. **Verifiers' queue (admin database).** Each application is *accepted* or *rejected*.
    A rejection needs a **reason** (required, free text, kept with the application).
 3. **Admins fill in the profile first.** Before the scientist ever logs in, an admin creates
    the profile from the accepted application.
-4. **Invitation and cabinet.** The scientist gets the invitation and opens its link
-   (`/invite/{token}`). The link starts with the profile, not with a password: the first-fill
-   wizard opens at once and the draft is saved as they go. After the last step the page asks
-   for a password of their own (`cabinet/invite.html`, at `/invite/{token}/password`), and only
-   then the cabinet opens, with the profile already sent for review. The token must stay valid
-   through the whole wizard (14 days, used up when the password is saved), and the draft belongs
-   to the token, so a person can leave and come back to the same link.
+4. **Invitation to the cabinet.** Only after the application is accepted and the profile is
+   checked, the scientist gets the invitation to the email they gave (`cabinet/invite.html`).
+   The first thing there is choosing their own password; then the cabinet opens with the
+   profile they filled in earlier, already reviewed by the admins.
 5. **Changes go through a moderator.** The scientist proposes edits in the cabinet; a
    moderator approves them before they appear on the public profile.
 

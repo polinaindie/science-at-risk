@@ -5,8 +5,8 @@ Hello,
 You are invited to the cabinet of Science At Risk, a closed community of Ukrainian scientists and those who support them.
 
 1. Open the link below.
-2. Fill in your profile: the form saves as you go.
-3. Choose a password of your own and log in.
+2. Choose a password of your own.
+3. Log in to your cabinet and check your profile.
 
 Choose a password:
 https://scienceatrisk.org/invite/Xk3p9-sample-token
