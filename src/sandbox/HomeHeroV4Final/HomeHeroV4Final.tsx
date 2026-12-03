@@ -480,7 +480,7 @@ export function HomeHeroV4Final({
                         </a>
                       </h2>
                       {item.description ? (
-                        <p className="m-0 font-ui text-[0.9375rem] leading-[1.5rem] text-brand-black md:text-[1rem] md:leading-[1.625rem]">
+                        <p className="m-0 font-ui text-[clamp(0.8125rem,0.55rem+1.1vw,1rem)] leading-[1.45] text-brand-black">
                           {item.description}
                         </p>
                       ) : null}
