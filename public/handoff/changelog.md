@@ -17,6 +17,9 @@ A reading list for the developers: what moved since the package was first handed
 - **Societies and expert page:** "Write to …" button with a modal (`content-model/society.md`, `content-model/scientist.md`).
 - **Home:** responsive pass on phone and tablet, block text steps up from 1920px.
 
+## Invitation order (2026-12-03)
+- The invitation link starts with the profile (first-fill wizard), and the password is chosen after the last step, not before it. `onboarding-process.md` step 4, the screen map in `cabinet/index.html`, and the letter's three steps changed.
+
 ## Cabinet
 - Notifications as a flat list, collaboration with a lede and "Start a conversation", opportunities with a description, profile with pencil edit and unsent-changes bar (`cabinet/README.md`, "The React cabinet").
 - Dates `dd.mm.yy` everywhere.

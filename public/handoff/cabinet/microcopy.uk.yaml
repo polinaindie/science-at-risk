@@ -60,7 +60,7 @@ pwd.useCode: "Отримати код на пошту" # new
 pwd.errors.required: "Введіть пароль."
 pwd.errors.invalid: "Email або пароль неправильні. Спробуйте ще раз або скиньте пароль."
 
-# ---- Invitation: choose your own password
+# ---- Invitation, last step: choose your own password
 invite.title: "Створіть свій пароль"
 invite.lede: "Ви вперше в кабінеті. Оберіть пароль, яким користуватиметесь надалі."
 invite.for: "Це запрошення для {email}." # new
@@ -251,8 +251,8 @@ email.invitation.subject: "Вас запрошено до кабінету Scien
 email.invitation.preheader: "Ваше особисте посилання, щоб створити пароль. Діє один раз, 14 днів." # new
 email.invitation.lead: "Вас запрошено до кабінету Science At Risk — закритої спільноти українських науковців і тих, хто їх підтримує."
 email.invitation.steps.1: "Відкрийте посилання нижче." # new
-email.invitation.steps.2: "Придумайте власний пароль." # new
-email.invitation.steps.3: "Увійдіть до кабінету й перевірте свій профіль." # new
+email.invitation.steps.2: "Заповніть свій профіль: форма зберігається по ходу." # new
+email.invitation.steps.3: "Придумайте власний пароль і увійдіть." # new
 email.invitation.cta: "Створити пароль" # new
 email.invitation.expiry: "Посилання діє один раз і 14 днів." # new
 email.invitation.expired: "Якщо строк дії посилання минув, попросіть нове запрошення:" # new

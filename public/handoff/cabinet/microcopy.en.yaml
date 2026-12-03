@@ -60,7 +60,7 @@ pwd.useCode: "Get a code by email instead" # new
 pwd.errors.required: "Enter your password."
 pwd.errors.invalid: "The email or the password is not right. Try again, or reset the password."
 
-# ---- Invitation: choose your own password
+# ---- Invitation, last step: choose your own password
 invite.title: "Choose your password"
 invite.lede: "This is your first time in the cabinet. Pick a password you will use from now on."
 invite.for: "This invitation is for {email}." # new
@@ -251,8 +251,8 @@ email.invitation.subject: "You are invited to the Science At Risk cabinet" # new
 email.invitation.preheader: "Your personal link to choose a password. It works once, for 14 days." # new
 email.invitation.lead: "You are invited to the cabinet of Science At Risk, a closed community of Ukrainian scientists and those who support them."
 email.invitation.steps.1: "Open the link below." # new
-email.invitation.steps.2: "Choose a password of your own." # new
-email.invitation.steps.3: "Log in to your cabinet and check your profile." # new
+email.invitation.steps.2: "Fill in your profile: the form saves as you go." # new
+email.invitation.steps.3: "Choose a password of your own and log in." # new
 email.invitation.cta: "Choose a password" # new
 email.invitation.expiry: "The link works once and is valid for 14 days." # new
 email.invitation.expired: "If the link has expired, ask for a new invitation:" # new
